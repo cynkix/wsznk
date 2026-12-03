@@ -2899,6 +2899,80 @@ new MutationObserver(sync).observe(l,{subtree:true,attributes:true,attributeFilt
 car=document.getElementById('ost-car');car.style.cursor='pointer';car.title='Découvrir l’offre';
 car.addEventListener('click',function(){var k=0;[].forEach.call(l.children,function(li,i){if(li.classList.contains('on'))k=i});var g=l.children[k]&&l.children[k].querySelector('.ost-go');if(g)g.click()});
 })();</script>
+<style id="ost-ab-css">
+.ost-dial{position:relative}
+.ost-ab{position:absolute;top:12px;right:14px;z-index:5;display:inline-flex;gap:2px;padding:3px;border-radius:999px;background:rgba(11,15,25,.06);border:1px solid rgba(11,15,25,.12);font:600 11.5px var(--display,inherit)}
+html[data-theme="dark"] .ost-ab{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.16)}
+.ost-ab button{all:unset;cursor:pointer;padding:5px 12px;border-radius:999px;color:#6b7488;letter-spacing:.02em;transition:background .25s,color .25s}
+html[data-theme="dark"] .ost-ab button{color:#9aa3b6}
+.ost-ab button[aria-pressed="true"]{background:#ee2238;color:#fff}
+.ost-ab button:focus-visible{outline:2px solid #ee2238;outline-offset:2px}
+.ost-dial[data-v="a"] .ilb,.ost-dial:not([data-v="b"]) .ilb{display:none}
+.ost-dial[data-v="b"] .il:not(.ilb){display:none}
+.ilb{--il-a:var(--ba);--il-l:var(--ba)}
+html[data-theme="dark"] .ilb{--il-a:var(--ba);--il-l:var(--ba)}
+.ilb .ln{stroke:var(--ba);opacity:.45 !important}
+.ilb .bt{font:700 15px var(--display,inherit);fill:var(--il-tx);text-anchor:start}
+.ilb .bt.c{text-anchor:middle}
+.ilb .big{font:800 26px var(--display,inherit);fill:var(--ba);text-anchor:middle}
+.ilb .wh{fill:#fff;font:800 20px var(--display,inherit)}
+.ilb .pill{fill:var(--ba);fill-opacity:.1;stroke:var(--ba);stroke-opacity:.4;stroke-width:1.4}
+.ilb .tn{fill:var(--ba);fill-opacity:.12;stroke:var(--ba);stroke-opacity:.55;stroke-width:1.8}
+.ilb .sol{fill:var(--ba)}
+.ilb .gry{fill:#9aa3b6;fill-opacity:.35;stroke:#9aa3b6;stroke-opacity:.6;stroke-width:1.6}
+.ilb .win{fill:var(--il-t);stroke:var(--ba);stroke-opacity:.5;stroke-width:2}
+.ilb .tr{fill:none;stroke:var(--ba);stroke-width:2.4;stroke-dasharray:3 7;stroke-linecap:round;animation:ilfl 1.6s linear infinite}
+@keyframes ilpu{0%,100%{transform:scale(1);opacity:.25}50%{transform:scale(1.12);opacity:.5}}
+.ilb .pu{transform-box:fill-box;transform-origin:center;animation:ilpu 2.6s ease-in-out infinite}
+@media(prefers-reduced-motion:reduce){.ilb .tr,.ilb .pu{animation:none}}
+</style>
+<script>(function(){
+var d0=document.querySelector('.ost-dial'),cr=document.getElementById('ost-cr');if(!d0||!cr)return;
+var P=[
+{a:'#a855f7',b:'#6d28d9',o:[['gauge','Accélérer|les opérations'],['flow','Améliorer|les parcours'],['bars','Générer un impact|mesurable']]},
+{a:'#3b82f6',b:'#1d4ed8',o:[['shield','Maîtriser|la gouvernance'],['layers','Bâtir|la plateforme'],['dash','Activer les|usages métier']]},
+{a:'#14b8a6',b:'#0f766e',o:[['loop','Gagner|en agilité'],['shield','Gagner|en résilience'],['coin','Maîtriser|les coûts']]},
+{a:'#f97316',b:'#c2410c',o:[['layers','Valoriser|le legacy'],['flow','Rationaliser|les architectures'],['stairs','Moderniser|étape par étape']]}];
+function ic(n,x,y,s){return '<svg x="'+x+'" y="'+y+'" width="'+s+'" height="'+s+'" viewBox="0 0 48 48" class="ic"><use href="#ic-'+n+'"/></svg>'}
+function lab(x,y,t){var l=t.split('|');return '<text x="'+x+'" y="'+y+'" style="font-size:12.5px"><tspan x="'+x+'">'+l[0]+'</tspan><tspan x="'+x+'" dy="16">'+l[1]+'</tspan></text>'}
+function g(i){return '<linearGradient id="ilbg'+i+'" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="'+P[i].a+'"/><stop offset="1" stop-color="'+P[i].b+'"/></linearGradient>'}
+var S=[
+function(i){/* IA métier : fenêtre applicative, barres qui montent, badge IA */
+var h='<rect class="win" x="110" y="40" width="340" height="250" rx="24"/><circle class="sol" cx="138" cy="66" r="4.5" opacity=".9"/><circle class="sol" cx="154" cy="66" r="4.5" opacity=".55"/><circle class="sol" cx="170" cy="66" r="4.5" opacity=".3"/><path class="ln" d="M130 86H430" style="stroke-dasharray:none;opacity:.2 !important"/>';
+[[150,46],[212,80],[274,118],[336,164]].forEach(function(b,k){h+='<rect x="'+b[0]+'" y="'+(270-b[1])+'" width="46" height="'+b[1]+'" rx="9" '+(k==3?'fill="url(#ilbg'+i+')"':'class="tn"')+'/>'});
+h+='<path class="tr" d="M173 196L235 172L297 136L359 90"/><circle class="sol" cx="359" cy="90" r="5"/>';
+h+='<text class="bt" x="130" y="112" style="font-size:13px;fill:var(--il-tx)">Time-to-value</text>';
+h+='<circle class="pu" cx="436" cy="56" r="40" fill="'+P[i].a+'"/><circle cx="436" cy="56" r="31" fill="url(#ilbg'+i+')"/><text class="wh" x="436" y="63" style="text-anchor:middle">IA</text>';
+return h},
+function(i){/* Data : plateforme en trois couches */
+var L=[['dash','Usages métier',70,.14,170],['layers','Plateforme data',112,.22,125],['shield','Gouvernance',154,.32,80]],h='',y=[48,138,228];
+h+='<path class="tr" d="M225 128V138M335 128V138M225 218V228M335 218V228"/>';
+L.forEach(function(l,k){var w=250+k*70,x=280-w/2;h+='<rect x="'+x+'" y="'+y[k]+'" width="'+w+'" height="76" rx="22" fill="'+P[i].a+'" fill-opacity="'+l[3]+'" stroke="'+P[i].a+'" stroke-opacity=".6" stroke-width="1.8"/>'+ic(l[0],x+22,y[k]+20,36)+'<text class="bt" x="'+(x+70)+'" y="'+(y[k]+44)+'">'+l[1]+'</text>'});
+return h},
+function(i){/* Cloud : nuage + satellites */
+var h='<path class="ln" d="M120 70L215 135M440 70L345 135M280 290V230"/>';
+h+='<path class="pu" d="M170 238C118 238 108 168 166 158C160 96 238 72 280 112C306 66 392 82 396 146C452 146 466 238 408 238Z" fill="'+P[i].a+'" opacity=".18"/><path d="M170 238C118 238 108 168 166 158C160 96 238 72 280 112C306 66 392 82 396 146C452 146 466 238 408 238Z" fill="url(#ilbg'+i+')" fill-opacity=".92"/>';
+h+='<text class="wh" x="282" y="190" style="text-anchor:middle;font-size:30px">Cloud</text>';
+[[120,70,'loop'],[440,70,'shield'],[280,278,'coin']].forEach(function(s){h+='<circle class="tn" cx="'+s[0]+'" cy="'+s[1]+'" r="34"/>'+ic(s[2],s[0]-20,s[1]-20,40)});
+return h},
+function(i){/* Modernisation : escalier legacy → SI cible */
+var h='',X=[60,170,280,390],H=[60,110,160,210];
+X.forEach(function(x,k){var y=290-H[k];h+='<rect x="'+x+'" y="'+y+'" width="104" height="'+H[k]+'" rx="16" '+(k==0?'class="gry"':'fill="'+P[i].a+'" fill-opacity="'+(.18+k*.2)+'" stroke="'+P[i].a+'" stroke-opacity=".6" stroke-width="1.8"')+'/>'});
+h+='<text class="bt c" x="112" y="268">Legacy</text><text class="bt c" x="442" y="268" style="fill:#fff">SI cible</text>';
+h+='<path class="tr" d="M112 214C190 190 260 150 330 118C380 96 420 76 442 52"/><path d="M442 52l-18 4 10 12z" class="sol"/>';
+h+='<circle class="pu" cx="442" cy="52" r="22" fill="'+P[i].a+'"/><circle class="sol" cx="442" cy="52" r="7"/>';
+return h}];
+function slideB(i){var p=P[i],h='<svg class="il ilb" viewBox="0 0 560 450" role="img" aria-hidden="true" style="--ba:'+p.a+'"><defs>'+g(i)+'</defs>'+S[i](i);
+p.o.forEach(function(o,k){var x=6+k*188;h+='<rect class="pill" x="'+x+'" y="346" width="172" height="66" rx="20"/>'+ic(o[0],x+10,363,32)+lab(x+114,376,o[1]).replace('12.5px','12px')});
+return h+'</svg>'}
+[].forEach.call(cr.children,function(c,i){if(P[i])c.insertAdjacentHTML('beforeend',slideB(i))});
+var ab=document.createElement('div');ab.className='ost-ab';ab.setAttribute('role','group');ab.setAttribute('aria-label','Variante des illustrations');
+ab.innerHTML='<button type="button" data-v="a">Version A</button><button type="button" data-v="b">Version B</button>';d0.appendChild(ab);
+function set(v,keep){d0.setAttribute('data-v',v);[].forEach.call(ab.children,function(b){b.setAttribute('aria-pressed',b.dataset.v===v?'true':'false')});if(!keep)try{localStorage.setItem('zk-ost-v',v)}catch(e){}}
+ab.addEventListener('click',function(e){var b=e.target.closest('button');if(b)set(b.dataset.v)});
+var v='a';try{var q=new URLSearchParams(location.search).get('ost');v=(q||localStorage.getItem('zk-ost-v')||'a')==='b'?'b':'a'}catch(e){}
+set(v,true);
+})();</script>
 <style id="md-soft">
 .md-pn{transition:opacity .26s ease,transform .26s ease}
 .md-pn.md-out{opacity:0;transform:translateY(-8px)}
