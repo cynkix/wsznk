@@ -1747,6 +1747,13 @@ html[data-theme="dark"] .tl20-top{background:rgba(14,16,21,.8)}
 
 <main id="top">
 <!-- 1 · Accueil -->
+<style id="hz-intro">
+.hz-intro .zin>*{opacity:0;transform:translateY(22px)}
+.zin>*{animation:none !important;opacity:1;transform:none;transition:opacity 1s cubic-bezier(.22,.8,.24,1),transform 1.1s cubic-bezier(.22,.8,.24,1)}
+.zin>:nth-child(2){transition-delay:.18s}.zin>:nth-child(3){transition-delay:.36s}.zin>:nth-child(4){transition-delay:.54s}
+@media(prefers-reduced-motion:reduce){.hz-intro .zin>*{opacity:1;transform:none}.zin>*{transition:none}}
+</style>
+<script>(function(){var d=document.documentElement;if(window.scrollY>80||matchMedia('(prefers-reduced-motion:reduce)').matches)return;d.classList.add('hz-intro');var go=function(){setTimeout(function(){d.classList.remove('hz-intro')},2200)};if(document.readyState==='complete')go();else addEventListener('load',go);setTimeout(function(){d.classList.remove('hz-intro')},6000)})();</script>
 <section class="hero hero-z" id="top-z">
 <div class="zl-stage">
 <div class="wrap zin">
@@ -2125,6 +2132,7 @@ sel.addEventListener('change',function(){var id=sel.value;
     secs.forEach(function(e,i){ if(e && e.getBoundingClientRect().top<=vh*T[i]) m=K[i]; });
     zm.setMorph&&zm.setMorph(m);
     zm.setPlace&&zm.setPlace(0);
+    zm.setSize&&zm.setSize(m===0?.86:1);
     var th=dark()?'nuit':'clair'; if(zm.getAttribute('theme')!==th) zm.setAttribute('theme',th);
   }
   addEventListener('scroll',upd,{passive:true}); addEventListener('resize',upd);
