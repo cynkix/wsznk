@@ -30,9 +30,11 @@ body.in-proto{overflow:hidden}body.in-proto iframe{display:block}body.in-proto #
 .hero h1 span{text-transform:none;font-size:.3em;letter-spacing:.04em;margin-left:.35em;white-space:nowrap}
 .hero p+p{margin-top:12px}
 .hero p{margin:0;max-width:78ch;color:var(--muted);font-size:clamp(15px,1.3vw,18px);line-height:1.5}
-.grid{max-width:1280px;margin:0 auto;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.grid{max-width:1280px;margin:0 auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
 .card{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;text-decoration:none;color:inherit;transition:transform .25s,border-color .25s,box-shadow .25s}
 .card:hover,.card:focus-visible{transform:translateY(-4px);border-color:rgba(238,34,56,.7);box-shadow:0 18px 40px rgba(20,24,40,.14);outline:none}
+.card{position:relative}
+.card .nw{position:absolute;top:14px;left:14px;z-index:2;padding:4px 12px;border-radius:999px;background:linear-gradient(86deg,#EE2238 6%,#BF1D67 94%);color:#fff;font-weight:700;font-size:12px;letter-spacing:.08em;text-transform:uppercase;box-shadow:0 6px 16px -6px rgba(191,29,103,.6)}
 .card .th{aspect-ratio:8/5;background:#222;overflow:hidden;border-bottom:1px solid var(--line)}
 .card .th img{display:block;width:100%;height:100%;object-fit:cover;object-position:top;transition:transform .5s}
 .card:hover .th img{transform:scale(1.04)}
@@ -70,7 +72,7 @@ var VERSIONS=[
   {id:'v11',file:'v11.html',name:'V1 · Z 3D',main:true,note:'Le Z 3D en lignes reste à l’écran et se transforme au fil des sections. Au fur et à mesure que l’on déroule la page, le Z passe en boucle itérative, en timeline, puis en ligne.'},
   {id:'v8',file:'v8.html',name:'V2 · Landing',main:true,note:'Intro « classique » du web. À tester : un petit bouton sous le titre bascule l’illustration entre le Z 3D et le Z logo, et le bouton lune/soleil passe du mode clair au mode sombre.'},
   {id:'v7',file:'v7.html',name:'V3 · TechnoZ',main:true,note:'Esprit tech, contraste et impact visuel dès l’introduction. Ensuite, on repasse au déroulé, comme sur les autres pages, avec un effet adouci mais toujours présent.'},
-  {id:'v12',file:'v12.html',name:'V3 bis · TechnoZ (amélioration)',note:'Copie de la V3 pour travailler les améliorations.'},
+  {id:'v12',file:'v12.html',name:'V3 bis · TechnoZ (amélioration)',main:true,isNew:true,note:'La V3 retravaillée : convictions techniques dès le début, offres présentées en trois entrées (offres, modèles, expertises) et Z 3D plus discret.'},
   {id:'v9',file:'v9.html',name:'V4 · Z Zenika',main:true,note:'Le Z Zenika plat avec ombre douce remplace le Z en lignes, puis trois icônes : itération, structure, code. Clair par défaut.'},
   {id:'v2',file:'v2.html',name:'Archive · Dégradé rouge',note:''},
   {id:'v4',file:'v4.html',name:'Archive · Hero',note:''},
@@ -97,7 +99,7 @@ function show(id){
 var grid=document.getElementById('grid'),hsel=document.getElementById('hsel');
 VERSIONS.filter(function(v){return v.main;}).forEach(function(v){
   var a=document.createElement('a');a.className='card';a.href='#'+v.id;
-  a.innerHTML='<div class="th"><img src="img/home/'+v.id+'.webp" alt="Aperçu de '+v.name+'" loading="lazy"></div><div class="tx"><div class="nm">'+v.name+'</div><div class="nt">'+v.note+'</div><div class="go">Ouvrir le prototype</div></div>';
+  a.innerHTML=(v.isNew?'<span class="nw">New</span>':'')+'<div class="th"><img src="img/home/'+v.id+'.webp" alt="Aperçu de '+v.name+'" loading="lazy"></div><div class="tx"><div class="nm">'+v.name+'</div><div class="nt">'+v.note+'</div><div class="go">Ouvrir le prototype</div></div>';
   a.addEventListener('click',function(e){e.preventDefault();show(v.id);});
   grid.appendChild(a);
 });
