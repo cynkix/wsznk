@@ -2548,6 +2548,14 @@ document.querySelectorAll('.svp button').forEach(function(b){b.addEventListener(
 .svd-stat b{font-size:76px;line-height:.9;margin:0;letter-spacing:-.04em;background:none;-webkit-background-clip:initial;background-clip:initial;color:#E2001A}
 .svd-stat i{font-style:normal;font-family:var(--display);font-weight:700;font-size:clamp(24px,2.2vw,30px);letter-spacing:-.01em;color:var(--ink)}
 .svd-t{margin-top:12px !important}
+
+.svd-top{position:absolute;top:clamp(22px,2.2vw,30px);right:clamp(22px,2.2vw,30px)}
+.svd-ic{width:52px;height:52px;border-radius:15px;background:color-mix(in srgb,var(--ink) 6%,transparent);color:#E2001A;box-shadow:none}
+.svd-ic svg{width:28px;height:28px}
+.svd-stat{margin-top:0;padding-right:64px}
+.svd-stat b{font-weight:700;font-size:68px}
+.svd-stat i{color:#E2001A;font-weight:700;font-size:clamp(26px,2.3vw,32px)}
+.svd-t{margin-top:16px !important;font-weight:700}
 @media(max-width:860px){.svd-grid{grid-template-columns:minmax(0,1fr)}}
 html[data-theme="dark"] .svd-card{background:#14171E}
 @media(prefers-reduced-motion:reduce){.svd-card,.svd-card::after,.svd-ar{transition:none}}
