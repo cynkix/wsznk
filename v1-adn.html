@@ -1598,6 +1598,12 @@ sel.addEventListener('change',function(){var id=sel.value;
   if(window.zkTop)window.zkTop();
   try{if(window.parent!==window&&typeof window.parent.zkShow==='function'){window.parent.zkShow(id);return;}}catch(e){}
   location.href=files[id];});})();
+(function(){var sel=document.getElementById('vpick'),lg=document.querySelector('a.logo');if(!sel||!lg)return;
+var id='v11';try{id=sessionStorage.getItem('zk-ver')||'v11'}catch(e){}
+if(!sel.querySelector('option[value="'+id+'"]'))id='v11';
+sel.value=id;var cur=document.querySelector('.vcur');if(cur&&sel.selectedIndex>=0)cur.textContent=sel.options[sel.selectedIndex].text;
+lg.setAttribute('href',id+'.html');
+lg.addEventListener('click',function(e){try{if(window.parent!==window&&typeof window.parent.zkShow==='function'){e.preventDefault();window.parent.zkShow(id)}}catch(x){}});})();
 </script>
 <script>
 /* bouton clair / sombre */
