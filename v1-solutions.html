@@ -2908,14 +2908,6 @@ car.addEventListener('click',function(){var k=0;[].forEach.call(l.children,funct
 })();</script>
 <style id="ost-ab-css">
 .ost-dial{position:relative}
-.ost-ab{position:absolute;top:12px;right:14px;z-index:5;display:inline-flex;gap:2px;padding:3px;border-radius:999px;background:rgba(11,15,25,.06);border:1px solid rgba(11,15,25,.12);font:600 11.5px var(--display,inherit)}
-html[data-theme="dark"] .ost-ab{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.16)}
-.ost-ab button{all:unset;cursor:pointer;padding:5px 12px;border-radius:999px;color:#6b7488;letter-spacing:.02em;transition:background .25s,color .25s}
-html[data-theme="dark"] .ost-ab button{color:#9aa3b6}
-.ost-ab button[aria-pressed="true"]{background:#ee2238;color:#fff}
-.ost-ab button:focus-visible{outline:2px solid #ee2238;outline-offset:2px}
-.ost-dial[data-v="a"] .ilb{display:none}
-.ost-dial:not([data-v="a"]) .il:not(.ilb){display:none}
 .ilb{--ba:#E2001A;--il-a:var(--ba);--il-l:var(--ba);--ig:#efefef;--gl:#e3e6ec;--mu:#6b7690;--ik:#0E1220}
 html[data-theme="dark"] .ilb{--ba:#ff5a70;--il-a:var(--ba);--il-l:var(--ba);--ig:#232a3a;--gl:#3a4256;--mu:#9aa3b5;--ik:#f2f4f8}
 .ilb text{text-anchor:start}
@@ -2980,8 +2972,8 @@ K.forEach(function(k,j){var x=j*142;h+=G(7+j,tx('big',x,422,k[0])+tx('sl',x,444,
 return [h]},
 function(){/* Data : trois couches avec icônes */
 var L=[['dash','Usages métier'],['layers','Plateforme data'],['shield','Gouvernance']],W=[380,470,560],h='';
-L.forEach(function(l,k){var w=W[k],x=(560-w)/2,y=150+k*72;h+=G(1+k,'<rect class="ar" x="'+x+'" y="'+y+'" width="'+w+'" height="58" rx="16"/><rect class="sol" x="'+x+'" y="'+(y+12)+'" width="5" height="34" rx="2.5"/>'+tx('nl',x+26,y+36,l[1],'font-size:15px')+ic(l[0],x+w-54,y+11,36))});
-h+=G(4,'<path class="tr" d="M280 208V222M280 280V294"/>');
+L.forEach(function(l,k){var w=W[k],x=(560-w)/2,y=146+k*112;h+=G(1+k,'<rect class="ar" x="'+x+'" y="'+y+'" width="'+w+'" height="84" rx="18"/><rect class="sol" x="'+x+'" y="'+(y+16)+'" width="6" height="52" rx="3"/>'+tx('nl',x+30,y+49,l[1],'font-size:18px')+'<circle class="sat" cx="'+(x+w-50)+'" cy="'+(y+42)+'" r="28"/>'+ic(l[0],x+w-72,y+20,44))});
+h+=G(4,'<path class="tr" d="M280 230V258M280 342V370"/>');
 return [h]},
 function(){/* Cloud : trois cartes reliées (stratégie, cloud, valeur) */
 var C=[['layers','Stratégie','Cadrer la trajectoire et les priorités'],['loop','Cloud','Migrer, moderniser, opérer'],['coin','Valeur','Agilité, résilience, coûts maîtrisés']],h='';
@@ -3001,12 +2993,7 @@ h+=G(0,'<rect class="hbd" x="-22" y="-14" width="604" height="138" rx="20"/>'+tx
 O[i].forEach(function(o,k){var x=k==0?0:k==1?196:372,l=o[1].split('|');h+=G(0,tx('nn',x,92,'0'+(k+1))+'<text class="nl hl" x="'+(x+32)+'" y="88"><tspan x="'+(x+32)+'">'+l[0]+'</tspan><tspan x="'+(x+32)+'" dy="17">'+l[1]+'</tspan></text>')});
 return h+'<g transform="translate(0 28)">'+r[0]+'</g></svg>'}
 [].forEach.call(cr.children,function(c,i){if(S[i])c.insertAdjacentHTML('beforeend',slideB(i))});
-var ab=document.createElement('div');ab.className='ost-ab';ab.setAttribute('role','group');ab.setAttribute('aria-label','Variante des illustrations');
-ab.innerHTML='<button type="button" data-v="a">Version A</button><button type="button" data-v="b">Version B</button>';d0.appendChild(ab);
-function set(v,keep){d0.setAttribute('data-v',v);[].forEach.call(ab.children,function(b){b.setAttribute('aria-pressed',b.dataset.v===v?'true':'false')});if(!keep)try{localStorage.setItem('zk-ost-v2',v)}catch(e){}}
-ab.addEventListener('click',function(e){var b=e.target.closest('button');if(b)set(b.dataset.v)});
-var v='b';try{var q=new URLSearchParams(location.search).get('ost');v=(q||localStorage.getItem('zk-ost-v2')||'b')==='a'?'a':'b'}catch(e){}
-set(v,true);
+[].forEach.call(cr.querySelectorAll('.il:not(.ilb)'),function(e){e.remove()});d0.setAttribute('data-v','b');
 })();</script>
 <style id="md-soft">
 .md-pn{transition:opacity .26s ease,transform .26s ease}
