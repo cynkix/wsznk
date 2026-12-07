@@ -2796,8 +2796,15 @@ var mob=function(){return innerWidth<=900};
 function upd(){if(mob())return;var r=track.getBoundingClientRect(),T=r.height-innerHeight,p=T>0?Math.min(1,Math.max(0,-r.top/T)):0;set(Math.min(n-1,Math.floor(p*n*.999)),true)}
 var tk=false;addEventListener('scroll',function(){if(!tk){tk=true;requestAnimationFrame(function(){tk=false;upd()})}},{passive:true});addEventListener('resize',upd);
 function goto(i){if(mob()){set(i,true);return}var r=track.getBoundingClientRect(),T=r.height-innerHeight,top=r.top+scrollY;scrollTo({top:top+T*((i+.5)/n),behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}
-items.forEach(function(li,i){li.addEventListener('click',function(){goto(i)})});
-set(0,false);upd();
+var pnHome=pn.parentNode,pnNext=pn.nextSibling,open=-1;
+items.forEach(function(li){var b=li.querySelector('.md-hd');if(b)b.setAttribute('aria-expanded','false')});
+function mClose(){if(open>=0){var b=items[open].querySelector('.md-hd');if(b)b.setAttribute('aria-expanded','false')}
+items.forEach(function(li){li.classList.remove('on','done','open')});pnHome.insertBefore(pn,pnNext);pn.classList.add('md-hid');open=-1;cur=-1}
+function mOpen(i){mClose();open=i;set(i,false);items.forEach(function(li){li.classList.remove('done')});var li=items[i];li.classList.add('open');li.appendChild(pn);pn.classList.remove('md-hid');var b=li.querySelector('.md-hd');if(b)b.setAttribute('aria-expanded','true')}
+items.forEach(function(li,i){li.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('.md-pn'))return;if(mob()){if(open===i)mClose();else mOpen(i);return}goto(i)})});
+function layout(){if(mob()){if(open<0)pn.classList.add('md-hid')}else{if(open>=0||pn.classList.contains('md-hid')){mClose();pn.classList.remove('md-hid');cur=-1;set(0,false);upd()}}}
+addEventListener('resize',layout);
+if(mob()){mClose()}else{set(0,false);upd()}
 if(tiles){if('IntersectionObserver' in window){var o=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');o.unobserve(e.target)}})},{threshold:.25});[].forEach.call(tiles.children,function(t){o.observe(t)})}else[].forEach.call(tiles.children,function(t){t.classList.add('in')})}
 })();</script>
 <style id="oh-fx-css">
@@ -3107,5 +3114,9 @@ html:not([data-theme="dark"]) .ost-it.on .ost-n{background:#fff !important;color
 html:not([data-theme="dark"]) .ost-it.on .ost-n span{color:#bf1d67 !important}
 }
 </style>
+<style id="md-acc-css">.md-hid{display:none !important}
+@media(max-width:900px){.md-hd{position:relative;padding-right:46px}.md-hd::after{content:"";position:absolute;right:18px;top:50%;width:9px;height:9px;margin-top:-6px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);transition:transform .3s ease;opacity:.6}.md-it.open .md-hd::after{transform:rotate(-135deg);margin-top:-2px}.md-it.open{cursor:default}.md-it .md-pn .md-scale{margin-bottom:14px}.md-it .md-pn{margin:2px 10px 12px;box-shadow:none;cursor:auto;color:var(--ink,#1A202C)}}
+</style>
+<style id="contact-stack-css">@media(max-width:900px){.two{grid-template-columns:minmax(0,1fr) !important}.cband{grid-template-columns:minmax(0,1fr) !important}.cband .form{width:100%;max-width:none}}</style>
 <script src="mmenu.js" defer></script>
 </body></html>
