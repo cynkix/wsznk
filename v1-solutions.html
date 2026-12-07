@@ -2919,9 +2919,8 @@ html[data-theme="dark"] .ost-ab button{color:#9aa3b6}
 .ilb{--ba:#E2001A;--il-a:var(--ba);--il-l:var(--ba);--ig:#efefef;--gl:#e3e6ec;--mu:#6b7690;--ik:#0E1220}
 html[data-theme="dark"] .ilb{--ba:#ff5a70;--il-a:var(--ba);--il-l:var(--ba);--ig:#232a3a;--gl:#3a4256;--mu:#9aa3b5;--ik:#f2f4f8}
 .ilb text{text-anchor:start}
-.ilb .hbd{fill:#0b0f19}
-html[data-theme="dark"] .ilb .hbd{fill:#000;stroke:#2a3144;stroke-width:1}
-.il.ilb .ofr{fill:#ff5a70}.il.ilb .tt{fill:#fff}.il.ilb .st{fill:#b6bfd0}.il.ilb .nn{fill:#ff5a70}.il.ilb .nl.hl{fill:#fff}
+.ilb .hbd{fill:#fff;stroke:#e1e5ec;stroke-width:1.5}
+html[data-theme="dark"] .ilb .hbd{fill:#151a26;stroke:#2a3144}
 .ilb .ofr{font:700 11px var(--display,inherit);letter-spacing:.2em;fill:var(--ba)}
 .ilb .tt{font:800 26px var(--display,inherit);fill:var(--ik)}
 .ilb .st{font:500 12.5px var(--display,inherit);fill:var(--mu)}
@@ -2997,10 +2996,10 @@ var h='',X=[0,150,300,450],H=[60,100,140,180],Lb=['Legacy','Étape 1','Étape 2'
 X.forEach(function(x,k){var y=330-H[k];h+=G(k,'<rect class="'+(k==3?'sol':'ar')+'" x="'+x+'" y="'+y+'" width="110" height="'+H[k]+'" rx="14"/>'+(k<3?ic(I[k],x+41,330-44,28):'')+tx('nl',x+55,352,Lb[k],'font-size:13px;text-anchor:middle'))});
 h+=G(4,'<path class="lr" d="M55 270L205 230L355 190L505 150"/><circle class="dt" cx="55" cy="270" r="5"/><circle class="dt" cx="205" cy="230" r="5"/><circle class="dt" cx="355" cy="190" r="5"/><circle class="dt" cx="505" cy="150" r="6"/>');
 return [h]}];
-function slideB(i){var r=S[i](),h='<svg class="il ilb" viewBox="-22 -32 604 502" role="img" aria-hidden="true">';
+function slideB(i){var r=S[i](),h='<svg class="il ilb" viewBox="-22 -32 604 550" role="img" aria-hidden="true">';
 h+=G(0,'<rect class="hbd" x="-22" y="-14" width="604" height="138" rx="20"/>'+tx('ofr',0,3,'OFFRE '+(i+1))+tx('tt',0,36,T[i][0])+tx('st',0,57,T[i][1]));
 O[i].forEach(function(o,k){var x=k==0?0:k==1?196:372,l=o[1].split('|');h+=G(0,tx('nn',x,92,'0'+(k+1))+'<text class="nl hl" x="'+(x+32)+'" y="88"><tspan x="'+(x+32)+'">'+l[0]+'</tspan><tspan x="'+(x+32)+'" dy="17">'+l[1]+'</tspan></text>')});
-return h+r[0]+'</svg>'}
+return h+'<g transform="translate(0 28)">'+r[0]+'</g></svg>'}
 [].forEach.call(cr.children,function(c,i){if(S[i])c.insertAdjacentHTML('beforeend',slideB(i))});
 var ab=document.createElement('div');ab.className='ost-ab';ab.setAttribute('role','group');ab.setAttribute('aria-label','Variante des illustrations');
 ab.innerHTML='<button type="button" data-v="a">Version A</button><button type="button" data-v="b">Version B</button>';d0.appendChild(ab);
