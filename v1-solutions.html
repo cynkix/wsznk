@@ -2922,7 +2922,8 @@ html[data-theme="dark"] .ilb{--ba:#ff5a70;--il-a:var(--ba);--il-l:var(--ba)}
 .ilb .bt{font:700 15px var(--display,inherit);fill:var(--il-tx);text-anchor:start}
 .ilb .bt.c{text-anchor:middle}
 .ilb .wh{fill:#fff;font:800 20px var(--display,inherit)}
-.ilb .pill{fill:var(--ba);fill-opacity:.08;stroke:var(--ba);stroke-opacity:.35;stroke-width:1.4}
+.ilb .pill{fill:var(--il-t,#fff);stroke:#cfd5e1;stroke-opacity:1;stroke-width:1.4}
+html[data-theme="dark"] .ilb .pill{stroke:#3a4256}
 .ilb .tn{fill:var(--ba);fill-opacity:.1;stroke:var(--ba);stroke-opacity:.55;stroke-width:1.8}
 .ilb .sol{fill:var(--ba)}
 .ilb .gry{fill:#9aa3b6;fill-opacity:.35;stroke:#9aa3b6;stroke-opacity:.6;stroke-width:1.6}
@@ -2950,8 +2951,10 @@ var GR='<linearGradient id="ilbg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" s
 var S=[
 function(){/* IA métier */
 var h=G(0,'<rect class="win" x="110" y="40" width="340" height="250" rx="24"/><circle class="sol" cx="138" cy="66" r="4.5" opacity=".9"/><circle class="sol" cx="154" cy="66" r="4.5" opacity=".55"/><circle class="sol" cx="170" cy="66" r="4.5" opacity=".3"/><path d="M130 86H430" stroke="var(--ba)" stroke-opacity=".2"/><text class="bt" x="130" y="112" style="font-size:13px">Time-to-value</text>');
-[[150,46],[212,80],[274,118],[336,164]].forEach(function(b,k){h+=G(1+k,'<rect x="'+b[0]+'" y="'+(270-b[1])+'" width="46" height="'+b[1]+'" rx="9" '+(k==3?'fill="url(#ilbg)"':'class="tn"')+'/>')});
-h+=G(5,'<path class="tr" d="M173 196L235 172L297 136L359 90"/><circle class="sol" cx="359" cy="90" r="5"/>');
+h+=G(1,'<path d="M130 150H430M130 200H430M130 250H430" stroke="var(--ba)" stroke-opacity=".12" stroke-width="1.4"/>');
+h+=G(2,'<path d="M160 232C190 226 205 214 235 205S285 170 310 150S360 112 385 98V270H160Z" fill="url(#ilbg)" fill-opacity=".13"/>');
+h+=G(3,'<path d="M160 232C190 226 205 214 235 205S285 170 310 150S360 112 385 98" fill="none" stroke="url(#ilbg)" stroke-width="4.5" stroke-linecap="round"/>');
+h+=G(4,'<circle cx="160" cy="232" r="6.5" class="win"/><circle cx="235" cy="205" r="6.5" class="win"/><circle cx="310" cy="150" r="6.5" class="win"/><circle class="pu" cx="385" cy="98" r="13" fill="'+A+'" opacity=".2"/><circle cx="385" cy="98" r="8" fill="url(#ilbg)"/>');
 h+=G(6,'<circle class="pu" cx="436" cy="56" r="40" fill="'+A+'"/><circle cx="436" cy="56" r="31" fill="url(#ilbg)"/><text class="wh" x="436" y="63" style="text-anchor:middle">IA</text>');
 return [h,7]},
 function(){/* Data : plateforme en trois couches, de la base au sommet */
