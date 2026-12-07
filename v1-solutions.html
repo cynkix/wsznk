@@ -2981,10 +2981,13 @@ var L=[['dash','Usages métier'],['layers','Plateforme data'],['shield','Gouvern
 L.forEach(function(l,k){var w=W[k],x=(560-w)/2,y=150+k*72;h+=G(1+k,'<rect class="ar" x="'+x+'" y="'+y+'" width="'+w+'" height="58" rx="16"/><rect class="sol" x="'+x+'" y="'+(y+12)+'" width="5" height="34" rx="2.5"/>'+tx('nl',x+26,y+36,l[1],'font-size:15px')+ic(l[0],x+w-54,y+11,36))});
 h+=G(4,'<path class="tr" d="M280 208V222M280 280V294"/>');
 return [h]},
-function(){/* Cloud : nuage plein et trois bénéfices */
-var P='M170 238C118 238 108 168 166 158C160 96 238 72 280 112C306 66 392 82 396 146C452 146 466 238 408 238Z',h='';
-h+=G(0,'<g transform="translate(0 112)"><path class="pu" d="'+P+'" fill="none" stroke="'+A+'" stroke-width="2.5"/><path class="sol" d="'+P+'"/><text class="wh" x="282" y="190" style="text-anchor:middle;font-size:30px">Cloud</text></g>');
-[[110,196,'loop','M136 214L206 262'],[450,196,'shield','M424 214L354 262'],[280,396,'coin','M280 352V362']].forEach(function(t,k){h+=G(1+k,'<path class="ln" d="'+t[3]+'"/><circle class="sat" cx="'+t[0]+'" cy="'+t[1]+'" r="34"/>'+ic(t[2],t[0]-20,t[1]-20,40))});
+function(){/* Cloud : trois cartes reliées (stratégie, cloud, valeur) */
+var C=[['layers','Stratégie','Cadrer la trajectoire et les priorités'],['loop','Cloud','Migrer, moderniser, opérer'],['coin','Valeur','Agilité, résilience, coûts maîtrisés']],h='';
+C.forEach(function(c,k){var y=148+k*104,last=k==2,mid=k==1;
+h+=G(k+(k?1:0),'<rect class="'+(last?'sol':'win')+'" x="40" y="'+y+'" width="480" height="72" rx="18"'+(mid?' style="stroke:var(--ba);stroke-width:2.4"':'')+'/>'+
+'<circle class="sat" cx="86" cy="'+(y+36)+'" r="26"'+(last?' style="fill:#fff;stroke:#fff"':'')+'/>'+ic(c[0],66,y+16,40)+
+tx('nl',126,y+33,c[1],'font-size:17px'+(last?';fill:#fff':''))+tx('ss',126,y+54,c[2],'font-size:12.5px'+(last?';fill:#fff;opacity:.92':'')))});
+h+=G(2,'<path class="tr" d="M280 220V248M280 324V352"/>');
 return [h]},
 function(){/* Modernisation : marches, icônes et courbe */
 var h='',X=[0,150,300,450],H=[60,100,140,180],Lb=['Legacy','Étape 1','Étape 2','SI cible'],I=['layers','flow','stairs'];
@@ -3105,9 +3108,16 @@ html:not([data-theme="dark"]) .ost .oh .oh-p{color:#b6bfd0 !important}
 .md-band .md-rec{grid-column:1;color:#8e97aa !important;margin:0 0 10px}.md-band .md-h2{grid-column:1;margin:0;max-width:none}
 .md-band .md-lead{grid-column:2;grid-row:1/span 2;align-self:end;margin:0 !important;color:#b6bfd0 !important}
 .md-exp{padding-top:0 !important}.md-exp>.md-tw{margin-top:clamp(24px,3vw,40px)}
-html[data-theme="dark"] .ost .oh,html[data-theme="dark"] .md-intro,html[data-theme="dark"] .md-band{background:#000;box-shadow:0 0 0 100vmax #000}
+html[data-theme="dark"] .ost .oh{background:#000}
+html[data-theme="dark"] .md-intro,html[data-theme="dark"] .md-band{background:#000;box-shadow:0 0 0 100vmax #000}
 @media(max-width:900px){.md-intro,.md-band{grid-template-columns:minmax(0,1fr)}.md-intro>p,.md-band .md-lead{grid-column:1;grid-row:auto;margin-top:16px !important}.ost .oh{min-height:0 !important}}
 </style>
 <script>(function(){var e=document.getElementById('expertises');if(!e||e.querySelector('.md-band'))return;var b=document.createElement('div');b.className='md-band';var r=e.querySelector('.md-rec'),h=e.querySelector('.md-h2'),l=e.querySelector('.md-lead');if(!r||!h||!l)return;e.insertBefore(b,r);b.appendChild(r);b.appendChild(h);b.appendChild(l)})()</script>
+<style id="pgk-css">
+.pgc>.pg-k{display:flex;align-items:center;gap:14px;margin:26px 28px 0;font-size:24px;letter-spacing:-.01em}
+.pgc .pg-ic{flex:none;display:grid;place-items:center;width:52px;height:52px;border-radius:16px;background:var(--kc,#E2001A);box-shadow:0 10px 22px -8px var(--kc,#E2001A)}
+.pgc .pg-ic svg{width:30px;height:30px;fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+</style>
+<script>(function(){var I=['chip','db','cloud','blocks'];[].forEach.call(document.querySelectorAll('.pgc>.pg-k'),function(k,i){if(k.querySelector('.pg-ic'))return;k.insertAdjacentHTML('afterbegin','<span class="pg-ic" aria-hidden="true"><svg viewBox="0 0 48 48"><use href="#ic-'+(I[i]||'layers')+'"/></svg></span>')})})()</script>
 <script src="mmenu.js" defer></script>
 </body></html>
