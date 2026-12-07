@@ -3097,5 +3097,15 @@ html:not([data-theme="dark"]) .ost-it,html:not([data-theme="dark"]) .ost-it.done
 html:not([data-theme="dark"]) .ost-it.on{background:linear-gradient(135deg,#ee2238,#bf1d67) !important}
 html:not([data-theme="dark"]) .ilb{--ig:#f1f3f7}
 </style>
+<style id="mob-on-css">
+/* Mobile : carte d'offre active sur fond dégradé rouge → typo blanche, numéro en cercle blanc */
+@media(max-width:900px){
+html:not([data-theme="dark"]) .ost-it.on .ost-t,html:not([data-theme="dark"]) .ost-it.on .ost-t small,html:not([data-theme="dark"]) .ost-it.on .ost-bd p,html:not([data-theme="dark"]) .ost-it.on .ost-ch,html:not([data-theme="dark"]) .ost-it.on .ost-ch b,html:not([data-theme="dark"]) .ost-it.on .ost-ch span{color:#fff !important}
+html:not([data-theme="dark"]) .ost-it.on .ost-t small,html:not([data-theme="dark"]) .ost-it.on .ost-ch b{opacity:.88}
+html:not([data-theme="dark"]) .ost-it.on .ost-ch span::before{background:#fff !important;border-color:#fff !important}
+html:not([data-theme="dark"]) .ost-it.on .ost-n{background:#fff !important;color:#bf1d67 !important;border-color:#fff !important}
+html:not([data-theme="dark"]) .ost-it.on .ost-n span{color:#bf1d67 !important}
+}
+</style>
 <script src="mmenu.js" defer></script>
 </body></html>
