@@ -2991,10 +2991,10 @@ h+=G(k+(k?1:0),'<rect class="'+(last?'sol':'win')+'" x="40" y="'+y+'" width="480
 tx('nl',126,y+33,c[1],'font-size:17px'+(last?';fill:#fff':''))+tx('ss',126,y+54,c[2],'font-size:12.5px'+(last?';fill:#fff;opacity:.92':'')))});
 h+=G(2,'<path class="tr" d="M280 220V248M280 324V352"/>');
 return [h]},
-function(){/* Modernisation : marches, icônes et courbe */
-var h='',X=[0,150,300,450],H=[60,100,140,180],Lb=['Legacy','Étape 1','Étape 2','SI cible'],I=['layers','flow','stairs'];
-X.forEach(function(x,k){var y=330-H[k];h+=G(k,'<rect class="'+(k==3?'sol':'ar')+'" x="'+x+'" y="'+y+'" width="110" height="'+H[k]+'" rx="14"/>'+(k<3?ic(I[k],x+41,330-44,28):'')+tx('nl',x+55,352,Lb[k],'font-size:13px;text-anchor:middle'))});
-h+=G(4,'<path class="lr" d="M55 270L205 230L355 190L505 150"/><circle class="dt" cx="55" cy="270" r="5"/><circle class="dt" cx="205" cy="230" r="5"/><circle class="dt" cx="355" cy="190" r="5"/><circle class="dt" cx="505" cy="150" r="6"/>');
+function(){/* Modernisation : marches, icônes en pastilles et courbe */
+var h='',X=[0,150,300,450],H=[96,146,196,246],Lb=['Legacy','Étape 1','Étape 2','SI cible'],I=['layers','flow','stairs','gauge'],B0=404;
+X.forEach(function(x,k){var y=B0-H[k],last=k==3;h+=G(k,'<rect class="'+(last?'sol':'ar')+'" x="'+x+'" y="'+y+'" width="110" height="'+H[k]+'" rx="14"/><circle class="sat" cx="'+(x+55)+'" cy="'+(y+40)+'" r="29"'+(last?' style="fill:#fff;stroke:#fff"':'')+'/>'+ic(I[k],x+35,y+20,40)+tx('nl',x+55,B0+24,Lb[k],'font-size:13px;text-anchor:middle'))});
+h+=G(4,'<path class="lr" d="M55 282L205 232L355 182L505 132"/><circle class="dt" cx="55" cy="282" r="5"/><circle class="dt" cx="205" cy="232" r="5"/><circle class="dt" cx="355" cy="182" r="5"/><circle class="dt" cx="505" cy="132" r="6"/>');
 return [h]}];
 function slideB(i){var r=S[i](),h='<svg class="il ilb" viewBox="-22 -32 604 550" role="img" aria-hidden="true">';
 h+=G(0,'<rect class="hbd" x="-22" y="-14" width="604" height="138" rx="20"/>'+tx('ofr',0,3,'OFFRE '+(i+1))+tx('tt',0,36,T[i][0])+tx('st',0,57,T[i][1]));
