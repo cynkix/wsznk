@@ -2462,7 +2462,7 @@ items.forEach(function(el,k){el.classList.toggle('on',k===i);el.classList.toggle
 setStack(i)}
 var tick=false;
 function upd(){tick=false;var r=sec.getBoundingClientRect(),span=sec.offsetHeight-innerHeight;
-if(innerWidth<=900){set(0);return}
+if(innerWidth<=900){var m=0;items.forEach(function(el,k){if(el.getBoundingClientRect().top<=innerHeight*.55)m=k});set(m);return}
 var p=Math.min(.999,Math.max(0,-r.top/span));set(Math.floor(p*4))}
 addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(upd)}},{passive:true});addEventListener('resize',upd);upd();
 items.forEach(function(el,i){el.addEventListener('click',function(e){if(e.target.closest('.ost-go'))return;if(innerWidth<=900||el.classList.contains('on')){var g=el.querySelector('.ost-go');g._from=el;if(window.odOpen)window.odOpen(i,g);return}var span=sec.offsetHeight-innerHeight;var y=sec.getBoundingClientRect().top+scrollY+span*((i+.5)/4);scrollTo({top:y,behavior:'smooth'})});
