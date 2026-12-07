@@ -2198,7 +2198,7 @@ window.addEventListener('scroll',u,{passive:true});window.addEventListener('resi
     return (masks[res]=out);
   }
   var VW=0,VH=0,sp=0,spT=0;
-  function fit(){ VW=innerWidth; VH=innerHeight; dpr=Math.min(1.5,window.devicePixelRatio||1); cv.width=VW*dpr; cv.height=VH*dpr; ctx.setTransform(dpr,0,0,dpr,0,0); BS=0; }
+  function fit(){ VW=innerWidth; VH=innerHeight; dpr=Math.min(VW<900?1:1.5,window.devicePixelRatio||1); cv.width=VW*dpr; cv.height=VH*dpr; ctx.setTransform(dpr,0,0,dpr,0,0); BS=0; }
   function disc(t){
     ctx.save(); ctx.translate(OX,OX);
     var C=S/2, R=S/2-1; ctx.save(); ctx.beginPath(); ctx.arc(C,C,R,0,Math.PI*2); ctx.clip();
@@ -2246,7 +2246,7 @@ window.addEventListener('scroll',u,{passive:true});window.addEventListener('resi
     var cx=VW*(mob?0.5:0.75-0.25*Math.min(p,2.5))+sx*VW*0.03, cy=(mob?(76+VH)/2-cv.getBoundingClientRect().top+VH*0.02*Math.sin(p*1.2):VH*(0.5+0.06*Math.sin(p*1.2)))-p*VH*0.04+sy*VH*0.03;
     var moved=window.__zvm, tx=moved?(sx*0.5+0.5)*VW:cx+S*(0.42+0.08*Math.sin(t*0.4)), ty=moved?(sy*0.5+0.5)*VH:cy+S*(0.3+0.06*Math.cos(t*0.35));
     var vx=tx-cx, vy=ty-cy;
-    var N=120, zp=zRound(S), rot0=0.03*Math.sin(t*0.5)+sx*0.04;
+    var N=mob?36:120, zp=zRound(S), rot0=0.03*Math.sin(t*0.5)+sx*0.04;
     ctx.save(); ctx.globalAlpha=1;
     for(var i=N-1;i>=0;i--){
       var k=i/(N-1), e=Math.pow(k,0.8), s=Math.pow(1-k,1.35), w=Math.sin(t*1.1-k*6);
@@ -2269,12 +2269,13 @@ window.addEventListener('scroll',u,{passive:true});window.addEventListener('resi
   }
   function draw(t){ t=Math.max(0,t); ctx.clearRect(0,0,VW,VH); trail(t); }
   var t0=performance.now();
-  function loop(now){ sx+=(mx-sx)*0.06; sy+=(my-sy)*0.06; sp+=(spT-sp)*0.08; draw((now-t0)/1000); if(!reduce) requestAnimationFrame(loop); }
+  var lastF=0;
+  function loop(now){ if(!reduce) requestAnimationFrame(loop); if(VW<900&&now-lastF<33) return; lastF=now; if(document.hidden) return; sx+=(mx-sx)*0.06; sy+=(my-sy)*0.06; sp+=(spT-sp)*0.08; draw((now-t0)/1000); }
   var tgt=null; function findT(){ var h=document.querySelectorAll('h2'); for(var i=0;i<h.length;i++) if(/^\s*Des solutions/.test(h[i].textContent)){tgt=h[i];break;} }
   function onS(){ spT=scrollY/Math.max(1,innerHeight);
     if(!tgt) findT(); var q=0; if(tgt){ var top=tgt.getBoundingClientRect().top; q=Math.max(0,Math.min(1,(innerHeight*0.85-top)/(innerHeight*0.9))); }
     var q2=0, t2=document.querySelector('#clients h2'); if(t2){ var tp=t2.getBoundingClientRect().top; q2=Math.max(0,Math.min(1,(innerHeight*0.85-tp)/(innerHeight*0.6))); }
-    cv.style.opacity=(1-0.3*q-0.2*q2).toFixed(3); }
+    cv.style.opacity=((1-0.3*q-0.2*q2)*(VW<900?0.62:1)).toFixed(3); }
   addEventListener('scroll',onS,{passive:true}); onS(); sp=spT;
   fit(); addEventListener('resize',function(){fit(); if(reduce) draw(0);});
   addEventListener('pointermove',function(e){window.__zvm=1; mx=e.clientX/innerWidth*2-1; my=e.clientY/innerHeight*2-1;},{passive:true});
@@ -3403,5 +3404,6 @@ b.addEventListener('click',function(e){var sec=document.getElementById('culture'
 (function(){function a(){var h=document.querySelector('.v20-hd'),i=document.querySelector('.v20-it');if(!h||!i)return;h.style.paddingLeft='0px';var d=i.getBoundingClientRect().left-h.getBoundingClientRect().left;h.style.paddingLeft=Math.max(0,Math.round(d))+'px'}
 window.addEventListener('resize',a);window.addEventListener('load',a);a();setTimeout(a,400);setTimeout(a,1500)})();
 </script>
+<style id="z-mob-css">@media(max-width:899px){.hero-z h1,.hero-z .hx-sub,.hero-z .hx-pre{text-shadow:0 0 18px rgba(10,6,10,.85),0 0 4px rgba(10,6,10,.6)}}</style>
 <script src="mmenu.js" defer></script>
 </body></html>
