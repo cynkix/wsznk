@@ -1887,7 +1887,7 @@ main h2{font-size:clamp(30px,3.4vw,44px) !important;font-weight:600 !important;l
 
 <div class="ost-track pyr9" id="ost-track"><div class="ost-stick"><a class="ost-next" href="#reponses" aria-label="Passer aux modèles opératoires"><i>2</i>Modèles <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M8 2v11M3 8.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a><div class="wrap ost-grid">
 <ol class="ost-list" id="p9-list"></ol>
-<div class="p9-viz"><p class="p9-eb">Où se situe l’impact de cette offre</p><svg id="p9-svg" viewBox="0 0 760 640" role="group" aria-label="Pyramide des neuf offres : l’offre active est en rouge, les offres liées en rose"></svg><ul class="p9-leg" aria-hidden="true"><li><i class="c"></i>Offre active</li><li><i class="r"></i>Offres liées</li><li><i></i>Autres offres</li></ul></div>
+<div class="p9-viz"><p class="p9-eb">Où se situe l’impact de cette offre</p><svg id="p9-svg" viewBox="0 0 760 640" role="group" aria-label="Pyramide des neuf offres : l’offre active est en rouge, les offres liées en rose"></svg><ul class="p9-leg" aria-hidden="true"><li><i class="c"></i>Offre active</li><li><i class="r"></i>Offres liées</li><li><i></i>Autres offres</li></ul><div class="p9-nav"><button type="button" id="p9-prev" aria-label="Offre précédente">←</button><span id="p9-count" aria-live="polite">1 / 9</span><button type="button" id="p9-next" class="nx">Suivant<i aria-hidden="true">→</i></button></div></div>
 </div></div></div></section>
 <section class="sx sx2" id="reponses-old" aria-hidden="true" hidden><div class="wrap">
 <div class="sx-pin"><div class="sx-b sx-b1"><h2 id="sx-t" class="sx-h2 rv4">Nos modèles opératoires <em>intègrent</em><br>vos équipes et votre organisation…</h2>
@@ -3177,7 +3177,7 @@ html[data-theme="dark"] .p2l{fill:#E8ECF4}
 
 
 <style id="p9-css">
-.pyr9{height:960vh}
+.pyr9{height:720vh}
 .pyr9 .ost-grid{grid-template-columns:minmax(0,480px) minmax(0,1fr) !important;gap:clamp(20px,3vw,48px) !important;align-items:center}
 .pyr9 .ost-list{gap:6px}
 .pyr9 .ost-it,.pyr9 .ost-it.on,.pyr9 .ost-it.done,.pyr9 .ost-it.next{border-radius:16px;box-shadow:none;transform:none}
@@ -3207,6 +3207,16 @@ html[data-theme="dark"] .p9-leg{color:#C7CFDD}
 .p9-leg i{width:14px;height:14px;border-radius:4px;background:#E3E3E6}html[data-theme="dark"] .p9-leg i{background:#2B3347}
 .p9-leg i.r{background:#F9E3E6}html[data-theme="dark"] .p9-leg i.r{background:#4A2A33}
 .p9-leg i.c,html[data-theme="dark"] .p9-leg i.c{background:#E2001A}
+.p9-nav{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:14px}
+.p9-nav button{height:44px;min-width:44px;padding:0 16px;border-radius:999px;border:1.5px solid #14171F;background:transparent;color:#14171F;font:700 14px var(--display,inherit);cursor:pointer;transition:background .2s,color .2s,opacity .2s}
+html[data-theme="dark"] .p9-nav button{border-color:#fff;color:#fff}
+.p9-nav button.nx{display:inline-flex;align-items:center;gap:8px;padding:0 20px;border:0;background:linear-gradient(86.23deg,#EE2238 6%,#BF1D67 94%);color:#fff}
+.p9-nav button:hover:not(:disabled),.p9-nav button:focus-visible{background:#14171F;color:#fff}
+html[data-theme="dark"] .p9-nav button:hover:not(:disabled){background:#fff;color:#14171F}
+.p9-nav button.nx:hover:not(:disabled){background:linear-gradient(86.23deg,#EE2238 6%,#BF1D67 94%);color:#fff;filter:brightness(1.08)}
+.p9-nav button:disabled{opacity:.35;cursor:default}
+.p9-nav span{min-width:56px;text-align:center;font:700 14px var(--display,inherit);letter-spacing:.1em;color:#4B5468}
+html[data-theme="dark"] .p9-nav span{color:#C7CFDD}
 .p9-viz .p2g{cursor:pointer}
 @media(max-width:900px){.pyr9{height:auto}.p9-viz{display:none}.pyr9 .ost-grid{display:block}.pyr9 .ost-it,.pyr9 .ost-it.on,.pyr9 .ost-it.done,.pyr9 .ost-it.next{border-radius:20px;margin-bottom:12px}.pyr9 .ost-ch{flex-direction:column !important}}
 </style>
@@ -3238,10 +3248,11 @@ var cur=-1;
 function set(i){if(i===cur)return;cur=i;
  items.forEach(function(el,k){el.classList.toggle('on',k===i);el.classList.toggle('done',k<i);el.classList.toggle('next',k>i)});
  gs.forEach(function(g,k){var rel=REL[i].indexOf(k)>-1;g.children[0].classList.toggle('cur',k===i);g.children[0].classList.toggle('rel',rel);g.children[1].classList.toggle('cur',k===i);g.children[1].classList.toggle('rel',rel)});
- labels(i)}
+ labels(i);var pv=document.getElementById('p9-prev'),nx=document.getElementById('p9-next'),ct=document.getElementById('p9-count');if(ct)ct.textContent=(i+1)+' / '+N;if(pv)pv.disabled=i===0;if(nx)nx.disabled=i===N-1}
 function goTo(i){if(innerWidth<=900){items[i].scrollIntoView({behavior:'smooth',block:'center'});return}
  var span=sec.offsetHeight-innerHeight,y=sec.getBoundingClientRect().top+scrollY+span*((i+.5)/N);scrollTo({top:y,behavior:'smooth'})}
 svg.addEventListener('click',function(e){var g=e.target.closest('[data-k]');if(g)goTo(+g.dataset.k)});
+(function(){var pv=document.getElementById('p9-prev'),nx=document.getElementById('p9-next');if(pv)pv.addEventListener('click',function(){goTo(Math.max(0,cur-1))});if(nx)nx.addEventListener('click',function(){goTo(Math.min(N-1,cur+1))})})();
 items.forEach(function(el,i){el.addEventListener('click',function(e){if(e.target.closest('.ost-go'))return;if(innerWidth<=900||el.classList.contains('on')){var g=el.querySelector('.ost-go');g._from=el;if(window.odOpen)window.odOpen(i,g);return}goTo(i)});
  el.querySelector('.ost-go').addEventListener('click',function(e){e.stopPropagation();var b=this;b._from=el;if(window.odOpen)window.odOpen(i,b)})});
 var tick=false;
