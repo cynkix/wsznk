@@ -1886,9 +1886,9 @@ main h2{font-size:clamp(30px,3.4vw,44px) !important;font-weight:600 !important;l
 <div class="oh" id="oh"><effect-3d-duo id="oh-fx" count="18" speed="1.4" parallax="0.4" beam="7" aria-hidden="true"></effect-3d-duo><h1 id="ost-t">Neuf offres, sept modèles,<br>huit expertises :<br><em>un même système de delivery.</em></h1><p class="oh-p">L’offre dit ce que nous livrons. Le modèle opératoire dit comment nous intégrons vos équipes et votre organisation, et y déployons nos expertises.</p><a class="oh-cta" href="#ost-track" id="oh-cta">Découvrir</a></div>
 
 <div id="ost-track" class="sys"><div class="wrap">
-<header class="sys-hd"><h2 class="sys-h">De la stratégie à l’impact métier.</h2><p class="sys-lede">Explorez les programmes qui créent de la valeur, puis les accélérateurs qui les rendent possibles.</p></header>
+<header class="sys-hd"><h2 class="sys-h">De la stratégie à l’impact métier.</h2><p class="sys-lede">Explorez les offres métier qui créent de la valeur, puis les building blocks qui les rendent possibles.</p></header>
 <div class="sys-card" id="sys-card"><svg class="sys-edges" id="sys-edges" aria-hidden="true"></svg><div class="sys-cols" id="sys-cols"></div>
-<ul class="sys-key" aria-hidden="true"><li><i class="k0"></i>Sélection</li><li><i class="k1"></i>Liée directement</li><li><i class="k2"></i>Liée par rebond</li></ul><div class="sys-nav"><button type="button" id="sys-prev" aria-label="Offre précédente">←</button><span id="sys-count" aria-live="polite">6 / 9</span><button type="button" id="sys-next" aria-label="Offre suivante">→</button></div></div>
+<ul class="sys-key" aria-hidden="true"><li><i class="k0"></i>Sélection</li><li><i class="k1"></i>Liée directement</li><li><i class="k2"></i>Liée par rebond</li></ul><div class="sys-nav"><button type="button" id="sys-prev" aria-label="Offre précédente">←</button><span id="sys-count" aria-live="polite">1 / 9</span><button type="button" id="sys-next" aria-label="Offre suivante">→</button></div></div>
 <article class="sys-det" id="sys-det" aria-live="polite"></article>
 <a class="sys-next" href="#reponses"><i>2</i>Modèles opératoires <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M8 2v11M3 8.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
 </div></div></section>
@@ -3395,51 +3395,80 @@ html[data-theme="dark"] .mgd{fill:rgba(255,255,255,.2)}html[data-theme="dark"] .
  .sys-det{grid-template-columns:minmax(0,1fr)}
 }
 @media(prefers-reduced-motion:reduce){.nd,.sys-edges path,.sys-det{transition:none}.nd.on{transform:none}}
+
+/* ordre : offres métier · building blocks · modèles / expertises dessous */
+.sys-cols{grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr) !important;column-gap:clamp(36px,6vw,92px) !important;row-gap:clamp(44px,5vw,64px)}
+.sys-col ul{height:440px !important}
+.sys-col[data-c="x"]{grid-column:1/-1}
+.sys-col[data-c="x"] ul{height:auto !important;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.nd[data-t="m"]{min-height:46px;padding:8px 14px}
+.nd[data-t="m"]::before{content:"";flex:none;width:8px;height:8px;border-radius:2px;background:#c4c9d4;transition:background .25s}
+.nd.l2[data-t="m"]::before{background:#F08FA0}.nd.l1[data-t="m"]::before{background:#E2001A}.nd.on[data-t="m"]::before{background:#fff}
+.sys-edges path{opacity:0 !important}.sys-edges path.e1,.sys-edges path.e2{opacity:1 !important}
+@media(max-width:860px){
+ .sys-cols{grid-template-columns:minmax(0,1fr) !important}
+ .sys-col ul{height:auto !important;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .sys-col[data-c="p"] ul{grid-template-columns:minmax(0,1fr)}
+ .sys-col[data-c="x"] ul{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:560px){.sys-col ul,.sys-col[data-c="x"] ul{grid-template-columns:minmax(0,1fr) !important}}
 </style>
 <script id="sys-js">(function(){
 var P=window.PYR;if(!P)return;var T=P.T,V=P.V,esc=P.esc;
 var X=[["Agentic systems",[0]],["Architectures modernes",[1,2,3]],["Software Excellence",[0,3]],["Data & IA",[0,1]],["Infrastructures & Cloud",[2]],["Product design & management",[0]],["Delivery Management",[2,3]],["Organisations, conduite du changement",[1,3]]];
+var MS=["Diagnostic flash & audit 360°", "Cadrage", "Solution clés en mains", "Régie & renfort", "Centre de services", "Expertise ponctuelle & coaching", "Programmes de transformation"],MO=[[0, 1, 2, 3], [0, 1, 2, 3], [0, 2, 3], [0, 2, 3], [1, 2], [1], [0, 1, 3]],MD=[["1 à 3 semaines", "Analyse rapide et sans concession de votre état de l’art", "Une immersion courte de nos meilleurs directeurs techniques pour identifier les goulets d’étranglement, les risques de sécurité et les opportunités d’accélération IA.", ["Rapport d’audit 360°", "Matrice d’évaluation de maturité", "Plan d’action priorisé chiffré", "Restitution Comex"]], ["3 à 6 semaines", "De l’opportunité business à la trajectoire d’ingénierie concrète", "Aligner les parties prenantes métier et techniques autour d’une vision claire, d’une architecture cible modulaire et d’un backlog prêt pour l’exécution.", ["Event Storming & Bounded Contexts", "Architecture cible validée", "Roadmap de livraison itérative", "Estimation budgétaire affinée"]], ["2 à 6 mois+", "Conception, réalisation et mise en production de bout en bout", "Une équipe Zenika complète prend en charge l’ensemble du cycle de vie du produit, garantissant le respect des délais, des coûts et une qualité logicielle irréprochable.", ["Code source documenté et testé", "Pipeline CI/CD et infras automatisées", "Tests automatisés (>85% coverage)", "Garantie et transfert de compétences"]], ["Au fil de l’eau (trimestriel / semestriel)", "Intégration d’experts chevronnés au cœur de vos squads", "Injecter des développeurs, tech leads, architectes et coachs Zenika directement dans vos équipes pour booster immédiatement la qualité et le rythme de delivery.", ["Contribution de code en production", "Pair-programming et mentorat", "Diffusion des bonnes pratiques Craft", "Revue de code continue"]], ["Engagement pluriannuel", "Capacité d’ingénierie dédiée avec engagement de niveau de service (SLA/KPIs)", "Mise en place d’un dispositif d’ingénierie externalisé mais étroitement connecté à votre organisation, garantissant vélocité, réactivité et flexibilité de dimensionnement.", ["Engagements de service (SLA, DORA)", "Gouvernance et comités de pilotage réguliers", "Productivité mesurable et optimisée", "Pôles d’expertise mutualisés"]], ["1 jour à quelques semaines", "Interventions chirurgicales et montée en compétences par la pratique", "Bénéficiez de nos meilleurs spécialistes pour résoudre un problème critique d’architecture, de performance ou de sécurité, et formez vos équipes via notre catalogue de formations de pointe.", ["Recommandations techniques chirurgicales", "Formations certifiantes (Zenika Training)", "Supports pédagogiques et labs pratiques", "Coaching individuel ou d’équipe"]], ["6 à 24 mois", "Accompagnement holistique des grandes métamorphoses du SI", "Pilotage de bout en bout des transformations stratégiques : passage au Cloud, adoption de l’IA à l’échelle de l’entreprise, réorganisation en Team Topologies.", ["Gouvernance de transformation globale", "Tableaux de bord d’impact et ROI", "Plan de conduite du changement", "Transformation culturelle pérenne"]]];
 var cols=document.getElementById('sys-cols'),card=document.getElementById('sys-card'),svg=document.getElementById('sys-edges'),det=document.getElementById('sys-det');if(!cols||!card||!svg||!det)return;
 function A_of(j){return V[j].r}
 function P_of_a(a){var r=[];V.forEach(function(v,j){if(v.r.indexOf(a)>-1)r.push(j)});return r}
 function X_of(j){var r=[];X.forEach(function(x,i){if(x[1].indexOf(j)>-1)r.push(i)});return r}
-function node(t,i){var ix=t+i;if(t==='a')return '<li><button type="button" class="nd" data-t="a" data-i="'+i+'" data-k="'+ix+'"><i>'+(i+1)+'</i><span><b>'+esc(T[i].t)+'</b></span></button></li>';
- if(t==='p')return '<li><button type="button" class="nd" data-t="p" data-i="'+i+'" data-k="'+ix+'"><i>'+(i+6)+'</i><span><b>'+esc(T[i+5].t)+'</b><em>'+esc(T[i+5].c.slice(0,2).join(' · '))+'</em></span></button></li>';
- return '<li><button type="button" class="nd" data-t="x" data-i="'+i+'" data-k="'+ix+'"><span><b>'+esc(X[i][0])+'</b></span></button></li>'}
-function col(c,eb,ti,t,n){var h='';for(var i=0;i<n;i++)h+=node(t,i);return '<div class="sys-col" data-c="'+c+'"><p class="sys-ch"><b>'+ti+'</b></p><ul>'+h+'</ul></div>'}
-cols.innerHTML=col('a','Offres sous-jacentes','Accélérateurs','a',5)+col('p','Offres métier','Programmes','p',4)+col('x','Compétences mobilisées','Expertises','x',8);
+function M_of(j){var r=[];MO.forEach(function(o,i){if(o.indexOf(j)>-1)r.push(i)});return r}
+function nb(j){var r=[];A_of(j).forEach(function(a){r.push('a'+a)});M_of(j).forEach(function(m){r.push('m'+m)});X_of(j).forEach(function(x){r.push('x'+x)});return r}
+function ps_of(k){var t=k[0],i=+k.slice(1);return t==='a'?P_of_a(i):t==='m'?MO[i]:X[i][1]}
+function node(t,i){var k=t+i,o='<li><button type="button" class="nd" data-t="'+t+'" data-i="'+i+'" data-k="'+k+'">';
+ if(t==='p')return o+'<i>'+(i+1)+'</i><span><b>'+esc(T[i+5].t)+'</b><em>'+esc(T[i+5].c.slice(0,2).join(' · '))+'</em></span></button></li>';
+ if(t==='a')return o+'<i>'+(i+5)+'</i><span><b>'+esc(T[i].t)+'</b></span></button></li>';
+ if(t==='m')return o+'<span><b>'+esc(MS[i])+'</b></span></button></li>';
+ return o+'<span><b>'+esc(X[i][0])+'</b></span></button></li>'}
+function col(c,ti,t,n){var h='';for(var i=0;i<n;i++)h+=node(t,i);return '<div class="sys-col" data-c="'+c+'"><p class="sys-ch"><b>'+ti+'</b></p><ul>'+h+'</ul></div>'}
+cols.innerHTML=col('p','Offres métier','p',4)+col('a','Building blocks','a',5)+col('m','Modèles opératoires','m',7)+col('x','Expertises','x',8);
 var nodes={};[].forEach.call(cols.querySelectorAll('.nd'),function(b){nodes[b.dataset.k]=b});
 var edges=[];function key(u,v){return u+'|'+v}
-V.forEach(function(v,j){v.r.forEach(function(a){edges.push({u:'a'+a,v:'p'+j})});X_of(j).forEach(function(x){edges.push({u:'p'+j,v:'x'+x})})});
+V.forEach(function(v,j){A_of(j).forEach(function(a){edges.push({u:'p'+j,v:'a'+a})})});
 function draw(){var R=card.getBoundingClientRect();svg.setAttribute('viewBox','0 0 '+R.width+' '+R.height);
  edges.forEach(function(e){if(!e.el){e.el=document.createElementNS('http://www.w3.org/2000/svg','path');svg.appendChild(e.el)}
-  var a=nodes[e.u].getBoundingClientRect(),b=nodes[e.v].getBoundingClientRect(),x1=a.right-R.left,y1=a.top+a.height/2-R.top,x2=b.left-R.left,y2=b.top+b.height/2-R.top,dx=(x2-x1)*.5;
-  e.el.setAttribute('d','M'+x1.toFixed(1)+','+y1.toFixed(1)+' C'+(x1+dx).toFixed(1)+','+y1.toFixed(1)+' '+(x2-dx).toFixed(1)+','+y2.toFixed(1)+' '+x2.toFixed(1)+','+y2.toFixed(1))})}
+  var a=nodes[e.u].getBoundingClientRect(),b=nodes[e.v].getBoundingClientRect(),d;
+  if(e.v[0]==='x'){var x1=a.left+a.width/2-R.left,y1=a.bottom-R.top,x2=b.left+b.width/2-R.left,y2=b.top-R.top,dy=Math.max(24,(y2-y1)*.35);
+   d='M'+x1.toFixed(1)+','+y1.toFixed(1)+' C'+x1.toFixed(1)+','+(y1+dy).toFixed(1)+' '+x2.toFixed(1)+','+(y2-dy).toFixed(1)+' '+x2.toFixed(1)+','+y2.toFixed(1)}
+  else{var x1=a.right-R.left,y1=a.top+a.height/2-R.top,x2=b.left-R.left,y2=b.top+b.height/2-R.top,dx=(x2-x1)*.5;
+   d='M'+x1.toFixed(1)+','+y1.toFixed(1)+' C'+(x1+dx).toFixed(1)+','+y1.toFixed(1)+' '+(x2-dx).toFixed(1)+','+y2.toFixed(1)+' '+x2.toFixed(1)+','+y2.toFixed(1)}
+  e.el.setAttribute('d',d)})}
 var cur=null,auto=true,tm=null,rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 function levels(k){var t=k[0],i=+k.slice(1),l1=[],l2=[],e1={},e2={};
- if(t==='p'){A_of(i).forEach(function(a){l1.push('a'+a);e1[key('a'+a,'p'+i)]=1});X_of(i).forEach(function(x){l1.push('x'+x);e1[key('p'+i,'x'+x)]=1})}
- else if(t==='a'){P_of_a(i).forEach(function(j){l1.push('p'+j);e1[key('a'+i,'p'+j)]=1;X_of(j).forEach(function(x){if(l2.indexOf('x'+x)<0)l2.push('x'+x);e2[key('p'+j,'x'+x)]=1})})}
- else{V.forEach(function(v,j){if(X[i][1].indexOf(j)>-1){l1.push('p'+j);e1[key('p'+j,'x'+i)]=1;v.r.forEach(function(a){if(l2.indexOf('a'+a)<0)l2.push('a'+a);e2[key('a'+a,'p'+j)]=1})}})}
+ if(t==='p'){nb(i).forEach(function(n){l1.push(n);e1[key('p'+i,n)]=1})}
+ else{ps_of(k).forEach(function(j){l1.push('p'+j);e1[key('p'+j,k)]=1;nb(j).forEach(function(n){if(n[0]!==t){if(l2.indexOf(n)<0)l2.push(n);e2[key('p'+j,n)]=1}})})}
  return {l1:l1,l2:l2,e1:e1,e2:e2}}
-function chips(arr,fn,cls){return arr.map(function(k){return '<button type="button" data-go="'+k+'">'+esc(fn(k))+'</button>'}).join('')}
-function nm(k){var t=k[0],i=+k.slice(1);return t==='a'?T[i].t:t==='p'?T[i+5].t:X[i][0]}
+function chips(arr,fn){return arr.map(function(k){return '<button type="button" data-go="'+k+'">'+esc(fn(k))+'</button>'}).join('')}
+function nm(k){var t=k[0],i=+k.slice(1);return t==='a'?T[i].t:t==='p'?T[i+5].t:t==='m'?MS[i]:X[i][0]}
+function arrow(){return ' <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>'}
 function detail(k){var t=k[0],i=+k.slice(1),eb,ti,d,gs='',cta='';
- if(t==='p'){var j=i;eb='Programme · offre '+(j+6)+' · Impact métier';ti=T[j+5].t;d=V[j].l;
-  gs='<div class="sys-g"><b>S’appuie sur ces accélérateurs</b><div>'+chips(A_of(j).map(function(a){return 'a'+a}),nm)+'</div></div><div class="sys-g"><b>Expertises mobilisées</b><div>'+chips(X_of(j).map(function(x){return 'x'+x}),nm)+'</div></div><div class="sys-g"><b>Modèles opératoires possibles</b><div>'+V[j].m.map(function(m){return '<span>'+esc(m)+'</span>'}).join('')+'</div></div>';
-  cta='<button type="button" class="sys-go" data-od="'+(j+5)+'">Découvrir l’offre <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>'}
- else if(t==='a'){eb='Accélérateur · offre '+(i+1)+' · Offre sous-jacente';ti=T[i].t;d=T[i].p;
-  gs='<div class="sys-g"><b>Mobilisé dans ces programmes</b><div>'+chips(P_of_a(i).map(function(j){return 'p'+j}),nm)+'</div></div>';
-  cta='<button type="button" class="sys-go" data-od="'+i+'">Découvrir l’offre <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>'}
- else{eb='Expertise';ti=X[i][0];d='Cette expertise est mobilisée dans '+X[i][1].length+(X[i][1].length>1?' programmes. Elle est portée par nos équipes, quel que soit le modèle opératoire retenu.':' programme. Elle est portée par nos équipes, quel que soit le modèle opératoire retenu.');
-  gs='<div class="sys-g"><b>Mobilisée dans ces programmes</b><div>'+chips(X[i][1].map(function(j){return 'p'+j}),nm)+'</div></div>';
+ if(t==='p'){eb='Offre métier · offre '+(i+1)+' · Impact métier';ti=T[i+5].t;d=V[i].l;
+  gs='<div class="sys-g"><b>S’appuie sur ces building blocks</b><div>'+chips(A_of(i).map(function(a){return 'a'+a}),nm)+'</div></div><div class="sys-g"><b>Modèles opératoires possibles</b><div>'+chips(M_of(i).map(function(m){return 'm'+m}),nm)+'</div></div><div class="sys-g"><b>Expertises mobilisées</b><div>'+chips(X_of(i).map(function(x){return 'x'+x}),nm)+'</div></div>';
+  cta='<button type="button" class="sys-go" data-od="'+(i+5)+'">Découvrir l’offre'+arrow()+'</button>'}
+ else if(t==='a'){eb='Building block · offre '+(i+5)+' · Offre sous-jacente';ti=T[i].t;d=T[i].p;
+  gs='<div class="sys-g"><b>Mobilisé dans ces offres métier</b><div>'+chips(P_of_a(i).map(function(j){return 'p'+j}),nm)+'</div></div>';
+  cta='<button type="button" class="sys-go" data-od="'+i+'">Découvrir l’offre'+arrow()+'</button>'}
+ else if(t==='m'){eb='Modèle opératoire · '+MD[i][0];ti=MS[i];d=MD[i][2];
+  gs='<div class="sys-g"><b>Possible pour ces offres métier</b><div>'+chips(MO[i].map(function(j){return 'p'+j}),nm)+'</div></div><div class="sys-g"><b>Livrables types</b><div>'+MD[i][3].map(function(l){return '<span>'+esc(l)+'</span>'}).join('')+'</div></div>'}
+ else{eb='Expertise';ti=X[i][0];d='Cette expertise est mobilisée dans '+X[i][1].length+(X[i][1].length>1?' offres métier. Elle est portée par nos équipes, quel que soit le modèle opératoire retenu.':' offre métier. Elle est portée par nos équipes, quel que soit le modèle opératoire retenu.');
+  gs='<div class="sys-g"><b>Mobilisée dans ces offres métier</b><div>'+chips(X[i][1].map(function(j){return 'p'+j}),nm)+'</div></div>';
   cta='<a class="sys-go" href="#expertises" style="text-decoration:none">Voir les expertises <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M8 2v11M3 8.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>'}
  return '<div><p class="eb">'+eb+'</p><h3>'+esc(ti)+'</h3><p class="d">'+esc(d)+'</p>'+cta+'</div><div class="sys-gs">'+gs+'</div>'}
 function apply(k){var L=levels(k);Object.keys(nodes).forEach(function(n){var b=nodes[n];b.classList.remove('on','l1','l2','dim');b.setAttribute('aria-pressed',n===k?'true':'false');
   if(n===k)b.classList.add('on');else if(L.l1.indexOf(n)>-1)b.classList.add('l1');else if(L.l2.indexOf(n)>-1)b.classList.add('l2');else b.classList.add('dim')});
  svg.classList.add('has');edges.forEach(function(e){var kk=key(e.u,e.v);e.el.setAttribute('class',L.e1[kk]?'e1':L.e2[kk]?'e2':'');if(L.e1[kk]||L.e2[kk])svg.appendChild(e.el)})}
-function idx(k){var t=k[0],i=+k.slice(1);return t==='a'?i:t==='p'?i+5:-1}
-function keyOf(n){return n<5?'a'+n:'p'+(n-5)}
-function count(k){var n=idx(k),c=document.getElementById('sys-count');if(c)c.textContent=n<0?'Expertise':(n+1)+' / 9'}
+function idx(k){var t=k[0],i=+k.slice(1);return t==='p'?i:t==='a'?i+4:-1}
+function keyOf(n){return n<4?'p'+n:'a'+(n-4)}
+function count(k){var n=idx(k),c=document.getElementById('sys-count');if(c)c.textContent=n<0?(k[0]==='m'?'Modèle':'Expertise'):(n+1)+' / 9'}
 function set(k,quick){if(k===cur)return;cur=k;apply(k);count(k);if(quick||rm){det.innerHTML=detail(k);return}det.classList.add('sw');setTimeout(function(){det.innerHTML=detail(cur);det.classList.remove('sw')},170)}
 function user(k){auto=false;clearInterval(tm);set(k)}
 function step(d){var n=idx(cur);n=n<0?(d>0?0:8):(n+d+9)%9;user(keyOf(n))}
