@@ -3203,7 +3203,7 @@ window.miniPyr=function(progs){var on={},rel={};progs.forEach(function(j){on[j+5
 document.dispatchEvent(new Event('pyr-ready'));
 })();</script>
 <style id="pyr2-css">
-.p2t{--f:#E3E3E6;fill:var(--f);stroke:var(--f);stroke-width:8;stroke-linejoin:round;transition:fill .3s,stroke .3s;cursor:pointer}
+.p2t{--f:#E3E3E6;fill:var(--f);stroke:var(--f);stroke-width:12;stroke-linejoin:round;transition:fill .3s,stroke .3s;cursor:pointer}
 html[data-theme="dark"] .p2t{--f:#2B3347}
 .p2t.rel{--f:#FBEAEC}html[data-theme="dark"] .p2t.rel{--f:#4A2A33}
 .p2t.cur{--f:#E2001A}html[data-theme="dark"] .p2t.cur{--f:#E2001A}
@@ -3215,7 +3215,7 @@ html[data-theme="dark"] .p2n{fill:#E8ECF4}
 html[data-theme="dark"] .p2l{fill:#E8ECF4}
 .p2l.rel{fill:#D81B2F;font-weight:700}html[data-theme="dark"] .p2l.rel{fill:#FF5A70}
 .p2l.cur{fill:#fff;font-weight:700}
-.p2g{outline:none}.p2g:focus-visible .p2t{stroke:#14171F;stroke-width:10}
+.p2g{outline:none}.p2g:focus-visible .p2t{stroke:#14171F;stroke-width:14}
 </style>
 
 
@@ -3273,7 +3273,7 @@ html[data-theme="dark"] .p9-nav span{color:#9AA4B8}
 <script>(function(){var P=window.PYR,sec=document.getElementById('ost-track'),list=document.getElementById('p9-list'),svg=document.getElementById('p9-svg');if(!P||!sec||!list||!svg)return;
 var T=P.T,V=P.V,REL=P.REL,esc=P.esc,X=["Agentic systems","Architectures modernes","Software Excellence","Data & IA","Infrastructures & Cloud","Product design & mgmt","Delivery Management","Conduite du changement"];
 function SN(i){return T[i].s.replace(/-\|/,'-').replace('|',' ')}
-var CX=400,TOP=14,BOT=676,W=220,GAP=9,N=9,LX=170,RX=630,H=(BOT-TOP)/N;
+var CX=400,TOP=14,BOT=676,W=220,GAP=18,N=9,LX=170,RX=630,H=(BOT-TOP)/N;
 function xw(y){return W*(y-TOP)/(BOT-TOP)}
 /* liste */
 list.innerHTML=T.map(function(o,i){var f=i<5,v=f?null:V[i-5];
