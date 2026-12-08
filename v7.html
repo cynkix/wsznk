@@ -3303,5 +3303,15 @@ window.addEventListener('resize',a);window.addEventListener('load',a);a();setTim
 <style id="contact-stack-css">@media(max-width:900px){.two{grid-template-columns:minmax(0,1fr) !important}.cband{grid-template-columns:minmax(0,1fr) !important}.cband .form{width:100%;max-width:none}}</style>
 <style id="z-mob-css">@media(max-width:899px){.hero-z h1,.hero-z .hx-sub,.hero-z .hx-pre{text-shadow:0 0 18px rgba(10,6,10,.85),0 0 4px rgba(10,6,10,.6)}}</style>
 <style id="mq-outline-css">.hx-mq span{display:block;line-height:0;-webkit-text-stroke:0}.hx-mq svg{display:block;height:1em;width:auto;overflow:visible;fill:none;stroke:rgba(255,255,255,.14);stroke-width:1.5px;stroke-linejoin:round}.hx-mq svg path{vector-effect:non-scaling-stroke}</style>
+<style id="svc-fusion-css">
+/* C : contenu de la Fusion coupé en deux cartes (constat | impacts), offres réparties à droite */
+.sv.v-c .sv-card>.sv-dots::before,.sv.v-c .sv-card>.sv-chk::before{grid-column:1/-1;display:block;margin:0 0 2px;font:700 12.5px var(--display,inherit);letter-spacing:.12em;text-transform:uppercase;color:#E2001A}
+.sv.v-c .sv-card>.sv-dots::before{content:"Le constat"}
+.sv.v-c .sv-card>.sv-chk::before{content:"6 impacts concrets"}
+.sv.v-c .sv-card>.sv-dots::after,.sv.v-c .sv-card>.sv-chk::after{display:none}
+.sv.v-c .sv-card>.sv-dots{grid-template-columns:minmax(0,1fr) !important}
+.sv.v-c .sv-card>.sv-chk{grid-template-columns:minmax(0,1fr) !important}
+html[data-theme="dark"] .sv.v-c .sv-card>.sv-dots::before,html[data-theme="dark"] .sv.v-c .sv-card>.sv-chk::before{color:#ff5a70}
+</style>
 <script src="mmenu.js" defer></script>
 </body></html>
