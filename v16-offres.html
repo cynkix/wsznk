@@ -232,6 +232,19 @@ html[data-theme="dark"] .f4-nav{background:rgba(11,15,25,.92);border-color:rgba(
 html[data-theme="dark"] .f4-eq a.on{background:#fff !important;border-color:#fff !important}html[data-theme="dark"] .f4-eq a.on b{color:#0B0F19 !important}html[data-theme="dark"] .f4-eq a.on em{color:#5B6475 !important}
 @media(max-width:900px){.f4-nav .f4-eq{flex-direction:row;flex-wrap:nowrap;overflow-x:auto;gap:4px;scrollbar-width:none;justify-content:flex-start}.f4-nav .f4-eq::-webkit-scrollbar{display:none}.f4-nav .f4-eq li{flex:none}.f4-nav .f4-eq .pl{padding:0 2px;font-size:20px}.f4-nav .f4-eq em{display:none}.f4-nav .f4-eq a{border-radius:999px}.f4-mp{top:auto}}
 </style>
+<style id="f4-md2-css">
+.f4-s[data-s] .f4-g.f4-md{display:grid;grid-template-columns:minmax(250px,340px) minmax(0,1fr);gap:clamp(14px,2vw,26px);align-items:start}
+@media(max-width:900px){.f4-s[data-s] .f4-g.f4-md{grid-template-columns:minmax(0,1fr)}}
+.f4-mp{max-height:calc(100vh - 176px);overflow:auto}
+.f4-pd1{font-size:14.5px}
+.f4-pc>div>b{display:block;margin-bottom:6px;font:700 12px var(--display,inherit);letter-spacing:.08em;text-transform:uppercase;color:#6B7183}
+.f4-chips{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;padding-top:12px;border-top:1px solid rgba(11,15,25,.1);margin-top:2px}
+.f4-chips b{flex:none;min-width:150px;font:700 12px var(--display,inherit);letter-spacing:.08em;text-transform:uppercase;color:#6B7183}
+.f4-chips span{font:600 12.5px/1 var(--display,inherit);padding:6px 11px;border-radius:999px;border:1px solid rgba(11,15,25,.22);color:#0B0F19}
+.f4-q{margin:14px 0 0;padding:2px 0 2px 16px;border-left:3px solid #E2001A;font-size:14.5px;line-height:1.5;font-style:italic;color:#0B0F19}
+html[data-theme="dark"] .f4-chips span{color:#fff;border-color:rgba(255,255,255,.4)}html[data-theme="dark"] .f4-q{color:#fff}html[data-theme="dark"] .f4-chips{border-color:rgba(255,255,255,.14)}
+@media(max-width:900px){.f4-mp{max-height:none}.f4-chips b{min-width:0;width:100%}}
+</style>
 </head><body>
 <title>Nos solutions · Zenika</title>
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -2502,7 +2515,7 @@ var D=[
     {tag:"Nos expertises",h:"Ce que nous mobilisons",p:["Architectures modernes","Software Excellence","Delivery Management","Organisations, conduite du changement"],x:"Les expertises Zenika réunies autour de votre patrimoine applicatif."},
     {tag:"Nos modèles opératoires",h:"Comment nous intervenons",p:["Diagnostic flash, audit 360°","Cadrage","Solution clés en mains","Régie & renfort","Programmes de transfo pilotés"],x:"Nos modèles intègrent vos équipes et votre organisation."}],
  r:["AI-augmented SDLC","Lean Strike Teams"]}];
-D=D.concat(window.ODEXT||[]);
+D=D.concat(window.ODEXT||[]);window.ODD={D:D,get DX(){return DX}};
 var cards=[].slice.call(document.querySelectorAll('.sl4-duo > .sl4-card'));if(cards.length!==4)return;
 var host=null,cur=-1,busy=false,last=null,fromEl=null;window.odOpen=open;
 function esc(x){return x.replace(/&/g,'&amp;')}
@@ -3558,7 +3571,35 @@ as.forEach(function(a,i){a.addEventListener('click',function(e){e.preventDefault
 addEventListener('scroll',spy,{passive:true});addEventListener('resize',function(){lay();spy()});lay();spy();
 })();</script>
 
+<script id="f4-md2">(function(){
+var O=window.ODD;if(!O)return;var D=O.D,DX=O.DX;
+function esc(x){return String(x).replace(/&/g,'&amp;').replace(/</g,'&lt;')}
+var CFG={p:{id:'f4-p',idx:[5,6,7,8],eb:'Offre métier',n:4,meta:function(d){return d.r.length+' building blocks associés'}},
+         a:{id:'f4-a',idx:[0,1,2,3,4],eb:'Building block',n:5,meta:function(d){return 'Mobilisé dans '+d.r.length+' offre'+(d.r.length>1?'s':'')+' métier'}}};
+var cur={};
+function chips(l,arr){return arr&&arr.length?'<div class="f4-chips"><b>'+esc(l)+'</b>'+arr.map(function(t){return '<span>'+esc(t)+'</span>'}).join('')+'</div>':''}
+function render(k,i){var c=CFG[k],d=D[c.idx[i]],x=DX[d.t]||{sig:[],q:'',par:[]},c0=d.c[0];
+ var left=k==='a'?'<div><b>Où il crée de la valeur</b><ul>'+c0.p.map(function(t){return '<li>'+esc(t)+'</li>'}).join('')+'</ul></div>'
+  :'<div><b>'+esc(c0.h)+'</b><ul>'+c0.p.map(function(t){return '<li>'+esc(t)+'</li>'}).join('')+'</ul></div>';
+ var right=x.sig&&x.sig.length?'<div><b>Quand nous solliciter</b><ul>'+x.sig.map(function(t){return '<li>'+esc(t)+'</li>'}).join('')+'</ul></div>':'';
+ var h='<p class="f4-pe">'+c.eb+' · '+String(i+1).padStart(2,'0')+' / 0'+c.n+'</p><h4>'+esc(d.t)+'</h4><p class="f4-pd f4-pd1">'+esc(d.lead)+'</p><div class="f4-pc">'+left+right+'</div>';
+ if(k==='p')h+=chips('Expertises mobilisées',d.c[1]&&d.c[1].p)+chips('Modèles opératoires',d.c[2]&&d.c[2].p);
+ else h+=chips('Offres métier concernées',d.r);
+ if(x.q)h+='<blockquote class="f4-q">'+esc(x.q)+'</blockquote>';
+ if(x.par&&x.par.length)h+=chips('Partenaires',x.par);
+ return h}
+function sel(k,i,scroll){var host=document.getElementById(CFG[k].id);if(!host||i<0||i>=CFG[k].idx.length)return;cur[k]=i;
+ [].forEach.call(host.querySelectorAll('.f4-mi'),function(b,j){b.classList.toggle('on',j===i);b.setAttribute('aria-pressed',j===i?'true':'false')});
+ var p=host.querySelector('.f4-mp');p.innerHTML=render(k,i);p.scrollTop=0;
+ if(scroll&&innerWidth<900)p.scrollIntoView({block:'nearest',behavior:'smooth'})}
+Object.keys(CFG).forEach(function(k){var c=CFG[k],host=document.getElementById(c.id);if(!host)return;
+ host.classList.add('f4-md');
+ host.innerHTML='<ul class="f4-ml">'+c.idx.map(function(ix,j){var d=D[ix];return '<li><button type="button" class="f4-mi" data-k="'+k+'" data-i="'+j+'" aria-pressed="false"><i>'+(j+1)+'</i><span><b>'+esc(d.t)+'</b><em>'+esc(c.meta(d))+'</em></span></button></li>'}).join('')+'</ul><article class="f4-mp" aria-live="polite"></article>';
+ host.addEventListener('click',function(e){var b=e.target.closest('.f4-mi');if(b)sel(k,+b.dataset.i,true)});
+ sel(k,0,false)});
+window.f4Pick=function(k,i){sel(k,i,false);var h=document.querySelector('.f4-s[data-s="'+k+'"] .f4-h');if(h)scrollTo({top:h.getBoundingClientRect().top+scrollY-(window.f4Off?window.f4Off():150),behavior:'smooth'})};
+})();</script>
 <script id="offre-hash">(function(){var m=(window.__hash0||location.hash).match(/^#(offre|modele|expertise)-(\d+)$/);if(!m)return;var n=+m[2],t=0,i=m[1]==='offre'?n-1:m[1]==='modele'?8+n:15+n;
-function go(){if(m[1]==='modele'&&window.f4Model){window.f4Model(n-1);return}if(m[1]==='expertise'){var c=document.getElementById('exp-'+n);if(c){c.scrollIntoView({block:'center',behavior:'smooth'});c.classList.add('hl');setTimeout(function(){c.classList.remove('hl')},2200);return}}if(m[1]==='offre'&&window.odOpen){try{window.odOpen(i,null)}catch(e){}return}if(++t<20)setTimeout(go,150)}
+function go(){if(m[1]==='modele'&&window.f4Model){window.f4Model(n-1);return}if(m[1]==='expertise'){var c=document.getElementById('exp-'+n);if(c){c.scrollIntoView({block:'center',behavior:'smooth'});c.classList.add('hl');setTimeout(function(){c.classList.remove('hl')},2200);return}}if(m[1]==='offre'&&window.f4Pick){if(n<=5)window.f4Pick('a',n-1);else window.f4Pick('p',n-6);return}if(++t<20)setTimeout(go,150)}
 if(document.readyState==='complete')setTimeout(go,250);else addEventListener('load',function(){setTimeout(go,250)})})();</script>
 </body></html>
