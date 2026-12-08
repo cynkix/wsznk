@@ -245,6 +245,22 @@ html[data-theme="dark"] .f4-eq a.on{background:#fff !important;border-color:#fff
 html[data-theme="dark"] .f4-chips span{color:#fff;border-color:rgba(255,255,255,.4)}html[data-theme="dark"] .f4-q{color:#fff}html[data-theme="dark"] .f4-chips{border-color:rgba(255,255,255,.14)}
 @media(max-width:900px){.f4-mp{max-height:none}.f4-chips b{min-width:0;width:100%}}
 </style>
+<style id="f4-nav-m-css">
+@media(max-width:700px){
+.f4-nav{padding:8px 0}
+.f4-nav .f4-eq{justify-content:space-between;gap:0;overflow-x:auto;flex-wrap:nowrap}
+.f4-nav .f4-eq li{flex:0 1 auto}
+.f4-nav .f4-eq a span{display:none}
+.f4-nav .f4-eq a::after{content:attr(data-short);font:700 12.5px/1 var(--display,inherit);color:#0B0F19;white-space:nowrap}
+.f4-nav .f4-eq a.on::after{color:#fff}
+.f4-nav .f4-eq a{padding:4px 9px 4px 4px;gap:5px}
+.f4-nav .f4-eq a::after{font-size:12px}
+.f4-nav .f4-eq i{width:20px;height:20px;font-size:11px}
+.f4-nav .f4-eq .pl{padding:0 1px;font-size:14px}
+html[data-theme="dark"] .f4-nav .f4-eq a::after{color:#fff}html[data-theme="dark"] .f4-nav .f4-eq a.on::after{color:#0B0F19}
+.f4-h{scroll-margin-top:120px}
+}
+</style>
 </head><body>
 <title>Nos solutions · Zenika</title>
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -2043,13 +2059,13 @@ main h2{font-size:clamp(30px,3.4vw,44px) !important;font-weight:600 !important;l
 <header class="cmp-hd"><h2>Composez votre dispositif.</h2><p>Une offre métier se combine avec des building blocks, un modèle opératoire et nos expertises. Cliquez sur une carte pour consulter son détail.</p>
 </header>
 <nav class="f4-nav" aria-label="Les quatre niveaux"><ol class="f4-eq" aria-label="Une offre métier, accélérée par un building block, intégrée via un modèle opératoire, portée par nos expertises">
-<li><a href="#f4-tp" data-n="0"><i>1</i><span><b>Une offre métier</b><em>ce que nous livrons</em></span></a></li>
+<li><a href="#f4-tp" data-n="0" data-short="Offres"><i>1</i><span><b>Une offre métier</b><em>ce que nous livrons</em></span></a></li>
 <li class="pl" aria-hidden="true">+</li>
-<li><a href="#f4-ta" data-n="1"><i>2</i><span><b>Un building block</b><em>pour accélérer la méthode</em></span></a></li>
+<li><a href="#f4-ta" data-n="1" data-short="Blocks"><i>2</i><span><b>Un building block</b><em>pour accélérer la méthode</em></span></a></li>
 <li class="pl" aria-hidden="true">+</li>
-<li><a href="#f4-tm" data-n="2"><i>3</i><span><b>Un modèle opératoire</b><em>pour intégrer vos équipes</em></span></a></li>
+<li><a href="#f4-tm" data-n="2" data-short="Modèles"><i>3</i><span><b>Un modèle opératoire</b><em>pour intégrer vos équipes</em></span></a></li>
 <li class="pl" aria-hidden="true">+</li>
-<li><a href="#f4-tx" data-n="3"><i>4</i><span><b>Des expertises</b><em>le socle commun</em></span></a></li>
+<li><a href="#f4-tx" data-n="3" data-short="Expertises"><i>4</i><span><b>Des expertises</b><em>le socle commun</em></span></a></li>
 </ol></nav>
 <section class="f4-s" data-s="p" aria-labelledby="f4-tp"><div class="f4-h"><i>1</i><h3 id="f4-tp">Offres métier</h3><small>ce que nous livrons</small></div><div class="f4-g" id="f4-p"></div></section>
 <section class="f4-s" data-s="a" aria-labelledby="f4-ta"><div class="f4-h"><i>2</i><h3 id="f4-ta">Building blocks</h3><small><b class="f4-pl">+</b> accéléré par une méthode éprouvée</small></div><div class="f4-g" id="f4-a"></div></section>
@@ -3566,7 +3582,7 @@ function base(){var h=document.querySelector('header');var r=h?h.getBoundingClie
 function off(){return base()+nav.offsetHeight+10}
 window.f4Off=off;
 function lay(){nav.style.top=base()+'px'}
-function spy(){var o=off()+30,cur=0;hs.forEach(function(h,i){if(h.getBoundingClientRect().top<=o)cur=i});as.forEach(function(a,i){a.classList.toggle('on',i===cur);if(i===cur)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current')})}
+function spy(){var o=off()+30,cur=0;hs.forEach(function(h,i){if(h.getBoundingClientRect().top<=o)cur=i});as.forEach(function(a,i){a.classList.toggle('on',i===cur);if(i===cur){a.setAttribute('aria-current','true');var ol=a.closest('.f4-eq');if(ol&&ol.scrollWidth>ol.clientWidth+2){ol.scrollLeft=a.offsetLeft-(ol.clientWidth-a.offsetWidth)/2}}else a.removeAttribute('aria-current')})}
 as.forEach(function(a,i){a.addEventListener('click',function(e){e.preventDefault();var h=hs[i];if(!h)return;scrollTo({top:h.getBoundingClientRect().top+scrollY-off(),behavior:rm?'auto':'smooth'})})});
 addEventListener('scroll',spy,{passive:true});addEventListener('resize',function(){lay();spy()});lay();spy();
 })();</script>
