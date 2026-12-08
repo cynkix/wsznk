@@ -115,6 +115,17 @@ html[data-theme="dark"] .f4-c{background:rgba(255,255,255,.05);border-color:rgba
 @media(max-width:1100px){.f4-g,.f4-s[data-s="a"] .f4-g{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.f4-g,.f4-s[data-s="a"] .f4-g{grid-template-columns:minmax(0,1fr)}.f4-h small{display:none}}
 </style>
+<style id="f4-stack-css">
+.f4-s{display:contents}
+.f4-g{margin:0 0 clamp(20px,2.4vw,30px)}
+.f4-h{position:sticky;top:var(--f4t,76px);z-index:calc(10 + var(--n,0));height:52px;box-sizing:border-box;margin:0;padding:0 2px;align-items:center;background:#fff;cursor:pointer;transition:background .2s}
+.f4-s[data-s="p"] .f4-h{--n:1}.f4-s[data-s="a"] .f4-h{--n:2}.f4-s[data-s="m"] .f4-h{--n:3}.f4-s[data-s="x"] .f4-h{--n:4}
+.f4-h:hover h3{color:#E2001A}.f4-h:focus-visible{outline:2px solid #E2001A;outline-offset:-2px}
+.f4-h.cur h3{color:#E2001A}
+.f4-h{margin-bottom:12px}
+html[data-theme="dark"] .f4-h{background:#0B0F19}
+@media(max-width:700px){.f4-h{height:44px}.f4-h small{display:none}}
+</style>
 </head><body>
 <title>Nos solutions · Zenika</title>
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -3422,6 +3433,17 @@ fill('f4-a',T.slice(0,5).map(function(t,i){return card(i,String(i+1).padStart(2,
 fill('f4-m',MS.map(function(t,i){return card(9+i,String(i+1).padStart(2,'0'),t,MD[i][0],cut(MD[i][1],84))}).join(''));
 fill('f4-x',X.map(function(t,i){return card(16+i,String(i+1).padStart(2,'0'),t,'','',KW[i])}).join(''));
 document.getElementById('ost-track').addEventListener('click',function(e){var b=e.target.closest('.f4-c');if(!b)return;b._from=b;if(window.odOpen)window.odOpen(+b.dataset.od,b)});
+})();</script>
+<script id="f4-stack-js">(function(){
+var hs=[].slice.call(document.querySelectorAll('.f4-s .f4-h'));if(!hs.length)return;
+var rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+function base(){var h=document.querySelector('header');var r=h?h.getBoundingClientRect():null;return r&&r.height>20&&r.height<140?Math.round(r.bottom>0?r.height:76):76}
+function lay(){var b=base(),hh=hs[0].offsetHeight||52;hs.forEach(function(h,i){h.style.top=(b+i*hh)+'px'})}
+function spy(){var b=base(),hh=hs[0].offsetHeight||52,cur=0;hs.forEach(function(h,i){var g=h.nextElementSibling;if(g&&g.getBoundingClientRect().top<=b+(i+1)*hh+40)cur=i});hs.forEach(function(h,i){h.classList.toggle('cur',i===cur)})}
+hs.forEach(function(h,i){h.setAttribute('role','button');h.tabIndex=0;h.setAttribute('aria-label','Aller à : '+h.querySelector('h3').textContent);
+ function go(){var b=base(),hh=hs[0].offsetHeight||52,g=h.nextElementSibling;if(!g)return;scrollTo({top:g.getBoundingClientRect().top+scrollY-(b+(i+1)*hh)-6,behavior:rm?'auto':'smooth'})}
+ h.addEventListener('click',go);h.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}})});
+addEventListener('scroll',spy,{passive:true});addEventListener('resize',function(){lay();spy()});lay();spy();
 })();</script>
 
 <script id="offre-hash">(function(){var m=(window.__hash0||location.hash).match(/^#(offre|modele|expertise)-(\d+)$/);if(!m)return;var n=+m[2],t=0,i=m[1]==='offre'?n-1:m[1]==='modele'?8+n:15+n;
