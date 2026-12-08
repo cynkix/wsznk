@@ -126,6 +126,33 @@ html[data-theme="dark"] .f4-c{background:rgba(255,255,255,.05);border-color:rgba
 html[data-theme="dark"] .f4-h{background:#0B0F19}
 @media(max-width:700px){.f4-h{height:44px}.f4-h small{display:none}}
 </style>
+<style id="f4-mx-css">
+.f4-md{display:grid;grid-template-columns:minmax(250px,340px) minmax(0,1fr);gap:clamp(14px,2vw,26px);align-items:start}
+.f4-ml{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.f4-mi{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:12px;width:100%;padding:10px 14px;border-radius:16px;background:#fff;border:1px solid rgba(11,15,25,.12);transition:all .2s}
+.f4-mi i{flex:none;display:grid;place-items:center;width:26px;height:26px;border-radius:50%;border:1.5px solid #c4c9d4;font:700 12px var(--display,inherit);font-style:normal;color:#6B7183}
+.f4-mi b{display:block;font:700 14px/1.25 var(--display,inherit);color:#0B0F19}.f4-mi em{display:block;margin-top:2px;font:500 12px var(--display,inherit);font-style:normal;color:#6B7183}
+.f4-mi:hover{border-color:#E2001A}.f4-mi:focus-visible{outline:2px solid #E2001A;outline-offset:2px}
+.f4-mi.on{background:linear-gradient(86deg,#EE2238 6%,#BF1D67 94%);border-color:transparent;box-shadow:0 12px 24px -14px rgba(191,29,103,.7)}
+.f4-mi.on b,.f4-mi.on em{color:#fff}.f4-mi.on i{background:#fff;border-color:#fff;color:#E2001A}
+.f4-mp{position:sticky;top:248px;padding:clamp(18px,2vw,26px) clamp(18px,2.2vw,30px);border-radius:26px;background:#fff;border:1px solid rgba(11,15,25,.12);box-shadow:0 18px 36px -24px rgba(11,15,25,.35)}
+.f4-pe{margin:0 0 6px;font:700 11px var(--display,inherit);letter-spacing:.16em;text-transform:uppercase;color:#E2001A}
+.f4-mp h4{margin:0 0 6px;font:700 clamp(20px,1.9vw,26px)/1.15 var(--display,inherit);letter-spacing:-.01em;color:#0B0F19}
+.f4-pg{margin:0 0 8px;font:600 15px/1.4 var(--display,inherit);color:#0B0F19}.f4-pd{margin:0 0 14px;font-size:14px;line-height:1.5;color:#5B6475}
+.f4-pc{display:grid;grid-template-columns:1fr 1fr;gap:18px;padding:14px 0;border-top:1px solid rgba(11,15,25,.1)}
+.f4-pc b,.f4-po b{display:block;margin-bottom:6px;font:700 12px var(--display,inherit);letter-spacing:.08em;text-transform:uppercase;color:#6B7183}
+.f4-pc ul{margin:0;padding:0;list-style:none}.f4-pc li{position:relative;padding-left:14px;margin:0 0 4px;font-size:13.5px;line-height:1.4;color:#0B0F19}.f4-pc li::before{content:"";position:absolute;left:0;top:.5em;width:6px;height:6px;border-radius:50%;background:#E2001A}
+.f4-pc p{margin:0;font-size:13.5px;line-height:1.45;color:#5B6475}
+.f4-po{display:flex;align-items:center;gap:16px;padding-top:14px;border-top:1px solid rgba(11,15,25,.1)}.f4-po .mp svg{display:block;width:64px;height:auto}.f4-po span{font-size:13px;color:#0B0F19}
+.f4-xt{position:relative;min-height:150px;padding-bottom:14px}.f4-xt .mp{position:absolute;right:14px;bottom:12px}.f4-xt .mp svg{display:block;width:60px;height:auto}.f4-xt .f4-t{max-width:70%}
+html[data-theme="dark"] .f4-mi,html[data-theme="dark"] .f4-mp{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.16)}html[data-theme="dark"] .f4-mi b,html[data-theme="dark"] .f4-mp h4,html[data-theme="dark"] .f4-pg,html[data-theme="dark"] .f4-pc li,html[data-theme="dark"] .f4-po span{color:#fff}html[data-theme="dark"] .f4-pd,html[data-theme="dark"] .f4-pc p{color:#aab1c0}
+@media(max-width:900px){.f4-md{grid-template-columns:minmax(0,1fr)}.f4-mp{position:static}.f4-pc{grid-template-columns:1fr}}
+.mgl{stroke:#DDE0E7;stroke-width:1.1}.mgl.on{stroke:#E2001A;stroke-width:1.8}
+.mgd{fill:#DDE0E7}.mgd.rel{fill:#F5B5C0}.mgd.on{fill:#E2001A}
+html[data-theme="dark"] .mgl{stroke:rgba(255,255,255,.16)}html[data-theme="dark"] .mgl.on{stroke:#FF5A70}
+html[data-theme="dark"] .mgd{fill:rgba(255,255,255,.2)}html[data-theme="dark"] .mgd.rel{fill:rgba(255,90,112,.45)}html[data-theme="dark"] .mgd.on{fill:#FF5A70}
+.f4-po .mp-k{display:inline-flex;align-items:center;gap:6px;margin-right:12px;font:600 11.5px var(--display,inherit);color:#6B7183}.f4-po .mp-k::before{content:"";width:9px;height:9px;border-radius:3px;background:#E2001A}.f4-po .mp-k.rel::before{background:#F5B5C0}
+</style>
 </head><body>
 <title>Nos solutions · Zenika</title>
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -3430,8 +3457,18 @@ function card(idx,k,title,meta,desc,tags){return '<button type="button" class="f
 function fill(id,h){var e=document.getElementById(id);if(e)e.innerHTML=h}
 fill('f4-p',V.map(function(v,j){return card(5+j,String(j+1).padStart(2,'0'),T[5+j].t,'',cut(v.l,128))}).join(''));
 fill('f4-a',T.slice(0,5).map(function(t,i){return card(i,String(i+1).padStart(2,'0'),t.t,'',cut(t.p,104))}).join(''));
-fill('f4-m',MS.map(function(t,i){return card(9+i,String(i+1).padStart(2,'0'),t,MD[i][0],cut(MD[i][1],84))}).join(''));
-fill('f4-x',X.map(function(t,i){return card(16+i,String(i+1).padStart(2,'0'),t,'','',KW[i])}).join(''));
+var PN=["AI for Business Performance","Data to Business Value","Cloud Forge – from Strategy to Value","Revalorisation du Legacy"];
+var XP=[[0],[1,2,3],[0,3],[0,1],[2],[0],[2,3],[1,3]];
+function mini(o){return window.miniPyr?window.miniPyr(o):''}
+var fm=document.getElementById('f4-m'),curM=-1;
+if(fm){fm.classList.add('f4-md');fm.innerHTML='<ul class="f4-ml">'+MS.map(function(t,i){return '<li><button type="button" class="f4-mi" data-m="'+i+'" aria-pressed="false"><i>'+(i+1)+'</i><span><b>'+esc(t)+'</b><em>'+esc(MD[i][0])+'</em></span></button></li>'}).join('')+'</ul><article class="f4-mp" id="f4-mp" aria-live="polite"></article>'}
+function selM(i,scroll){if(!fm||i<0||i>6)return;curM=i;[].forEach.call(fm.querySelectorAll('.f4-mi'),function(b,k){b.classList.toggle('on',k===i);b.setAttribute('aria-pressed',k===i?'true':'false')});var m=MD[i],p=document.getElementById('f4-mp');
+ p.innerHTML='<p class="f4-pe">'+esc(m[0])+'</p><h4>'+esc(MS[i])+'</h4><p class="f4-pg">'+esc(m[1])+'</p><p class="f4-pd">'+esc(m[2])+'</p><div class="f4-pc"><div><b>Livrables</b><ul>'+m[3].map(function(l){return '<li>'+esc(l)+'</li>'}).join('')+'</ul></div><div><b>Quand l’activer ?</b><p>'+esc(m[4])+'</p></div></div><div class="f4-po"><div class="mp">'+mini(m[5])+'</div><div><b>Offres métier concernées</b><span>'+m[5].map(function(j){return esc(PN[j])}).join(' · ')+'</span><div style="margin-top:6px"><em class="mp-k on" style="font-style:normal">Offre concernée</em><em class="mp-k rel" style="font-style:normal">Building block lié</em></div></div></div>';
+ if(scroll&&innerWidth<900)p.scrollIntoView({block:'nearest',behavior:'smooth'})}
+if(fm)fm.addEventListener('click',function(e){var b=e.target.closest('.f4-mi');if(b)selM(+b.dataset.m,true)});
+window.f4Model=function(i){selM(i,false);var h=document.querySelector('.f4-s[data-s="m"] .f4-h');if(h){var g=h.nextElementSibling;scrollTo({top:g.getBoundingClientRect().top+scrollY-(76+3*52)-8,behavior:'smooth'})}};
+if(window.PYR)setTimeout(function(){selM(0,false)},0);
+fill('f4-x',X.map(function(t,i){return '<button type="button" class="f4-c f4-xt" data-od="'+(16+i)+'"><b>'+esc(t)+'</b><span class="f4-t">'+KW[i].map(function(w){return '<i>'+esc(w)+'</i>'}).join('')+'</span><span class="mp">'+mini(XP[i])+'</span><span class="f4-go">Consulter<svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>'}).join(''));
 document.getElementById('ost-track').addEventListener('click',function(e){var b=e.target.closest('.f4-c');if(!b)return;b._from=b;if(window.odOpen)window.odOpen(+b.dataset.od,b)});
 })();</script>
 <script id="f4-stack-js">(function(){
@@ -3447,6 +3484,6 @@ addEventListener('scroll',spy,{passive:true});addEventListener('resize',function
 })();</script>
 
 <script id="offre-hash">(function(){var m=(window.__hash0||location.hash).match(/^#(offre|modele|expertise)-(\d+)$/);if(!m)return;var n=+m[2],t=0,i=m[1]==='offre'?n-1:m[1]==='modele'?8+n:15+n;
-function go(){if(window.odOpen){try{window.odOpen(i,null)}catch(e){}return}if(++t<20)setTimeout(go,150)}
+function go(){if(m[1]==='modele'&&window.f4Model){window.f4Model(n-1);return}if(m[1]!=='modele'&&window.odOpen){try{window.odOpen(i,null)}catch(e){}return}if(++t<20)setTimeout(go,150)}
 if(document.readyState==='complete')setTimeout(go,250);else addEventListener('load',function(){setTimeout(go,250)})})();</script>
 </body></html>
