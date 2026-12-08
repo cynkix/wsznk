@@ -3759,7 +3759,7 @@ addEventListener('scroll',function(){if(!spyT){spyT=1;requestAnimationFrame(spy)
 function mode(){var m=mq.matches;document.body.classList.toggle('f4-mob',m);if(m){spy();setTab(cur,false)}else closeSheet(true)}
 function btns(host){return [].slice.call(host.querySelectorAll('.f4-mi'))}
 function fill(host,k){var p=host.querySelector('.f4-mp');if(!p)return;body.innerHTML=p.innerHTML;body.scrollTop=0;var all=btns(host),i=all.findIndex(function(b){return b.classList.contains('on')});
- ttl.textContent=LB[k];cnt.textContent=(i+1)+' / '+all.length;bp.disabled=i<=0;bn.disabled=i>=all.length-1;sh.__host=host;
+ var on=all[i],nm=on&&on.querySelector('b')?on.querySelector('b').textContent:'';ttl.innerHTML='';var l1=document.createElement('small'),l2=document.createElement('b');l1.textContent=LB[k]+' '+(i+1);l2.textContent=nm;ttl.appendChild(l1);ttl.appendChild(l2);cnt.textContent=(i+1)+' / '+all.length;bp.disabled=i<=0;bn.disabled=i>=all.length-1;sh.__host=host;
  var b=body.querySelector('.f4-sb'),t=window.__sc;if(b&&t&&k==='m'){setTimeout(function(){b.style.left=t.a+'%';b.style.width=t.w+'%'},80)}}
 function openSheet(host,k){if(!mq.matches)return;fill(host,k);if(sh.hidden){lastFocus=document.activeElement;sh.hidden=false;document.documentElement.style.overflow='hidden';requestAnimationFrame(function(){requestAnimationFrame(function(){sh.classList.add('in')})});setTimeout(function(){sh.querySelector('.f4-sh-x').focus()},320)}}
 function closeSheet(now){if(sh.hidden)return;sh.classList.remove('in');document.documentElement.style.overflow='';var d=function(){sh.hidden=true;if(lastFocus&&lastFocus.focus)try{lastFocus.focus()}catch(e){}};if(now)sh.hidden=true;else setTimeout(d,300)}
@@ -3809,4 +3809,14 @@ addEventListener('scroll',rq,{passive:true});
 addEventListener('touchstart',function(){touching=true;clearTimeout(tm)},{passive:true});
 addEventListener('touchend',function(){touching=false;rq()},{passive:true});addEventListener('touchcancel',function(){touching=false;rq()},{passive:true});
 })();</script>
+<style id="f4-sh-dark-css">
+@media(max-width:700px){
+.f4-sh-bar{background:#0B0F19;border-bottom:0;padding:10px 12px 10px 10px;gap:12px}
+.f4-sh-bar button{color:#fff;border-color:rgba(255,255,255,.35)}
+.f4-sh-t{text-align:left;padding-right:0;display:flex;flex-direction:column;gap:2px;letter-spacing:0;text-transform:none;color:#fff}
+.f4-sh-t small{font:600 11px/1.2 var(--display,inherit);letter-spacing:.08em;text-transform:uppercase;color:#c9d0de}
+.f4-sh-t b{font:700 16px/1.25 var(--display,inherit);color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html[data-theme="dark"] .f4-sh-t{color:#fff}
+}
+</style>
 </body></html>
