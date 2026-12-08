@@ -2677,4 +2677,5 @@ html[data-theme="dark"] .hdr.solid{background:rgba(0,0,0,.92) !important}
 </style>
 <style id="contact-stack-css">@media(max-width:900px){.two{grid-template-columns:minmax(0,1fr) !important}.cband{grid-template-columns:minmax(0,1fr) !important}.cband .form{width:100%;max-width:none}}</style>
 <script src="mmenu.js" defer></script>
+<script id="nocache-nav">document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[href]");if(!a)return;var h=a.getAttribute("href")||"";var m=h.match(/^(v[0-9a-z-]*\.html)(#.*)?$/);if(!m)return;a.setAttribute("href",m[1]+"?r="+Date.now()+(m[2]||""))},true);</script>
 </body></html>

@@ -1707,4 +1707,5 @@ lg.addEventListener('click',function(e){try{if(window.parent!==window&&typeof wi
 <style id="nav-current">.nav a[aria-current="page"]{color:#E2001A !important;font-weight:700;position:relative}.nav a[aria-current="page"]::after{content:"";position:absolute;left:0;right:0;bottom:6px;height:2px;border-radius:2px;background:#E2001A}html[data-theme="dark"] .nav a[aria-current="page"]{color:#FF3B52 !important}html[data-theme="dark"] .nav a[aria-current="page"]::after{background:#FF3B52}</style>
 <style id="contact-stack-css">@media(max-width:900px){.two{grid-template-columns:minmax(0,1fr) !important}.cband{grid-template-columns:minmax(0,1fr) !important}.cband .form{width:100%;max-width:none}}</style>
 <script src="mmenu.js" defer></script>
+<script id="nocache-nav">document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[href]");if(!a)return;var h=a.getAttribute("href")||"";var m=h.match(/^(v[0-9a-z-]*\.html)(#.*)?$/);if(!m)return;a.setAttribute("href",m[1]+"?r="+Date.now()+(m[2]||""))},true);</script>
 </body></html>
