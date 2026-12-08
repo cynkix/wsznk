@@ -3432,7 +3432,7 @@ html[data-theme="dark"] #ct20 .ct-zp{filter:drop-shadow(0 10px 22px rgba(0,0,0,.
 .sv.v-c .svc-off .svb-cols{display:none}
 .sv.v-c .pyr{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:center;margin-top:calc(-1 * clamp(8px,1vw,14px))}
 .pyr-pv{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:clamp(14px,2vw,28px);--rh:42px}
-.pyr-svg{display:block;width:200px;height:calc(var(--rh) * 9)}
+.pyr-svg{display:block;width:120px;height:calc(var(--rh) * 9)}
 .pyr-t{fill:#E7E9EE;transition:fill .25s}
 .pyr-t.rel{fill:#F5B5C0}.pyr-t.cur{fill:#E2001A}
 .pyr-svg g{cursor:pointer}
@@ -3470,11 +3470,11 @@ var REL=[[5,8],[6],[5,8],[6,7],[7],[0,2],[1,3],[3,4],[0,2]];
 var root=document.getElementById('pyr'),sec=document.getElementById('sequence');if(!root||!sec)return;
 
 function esc(x){return String(x).replace(/&/g,'&amp;').replace(/</g,'&lt;')}
-var RH=42,HW=98,H=RH*9,g='';
+var RH=42,HW=94,H=RH*9,g='';
 function xw(y){return HW*y/H}
-for(var k=0;k<9;k++){var y0=k*RH+2,y1=(k+1)*RH-2,c=function(y){return (100-xw(y)).toFixed(1)},d=function(y){return (100+xw(y)).toFixed(1)};
+for(var k=0;k<9;k++){var y0=k*RH+2,y1=(k+1)*RH-2,c=function(y){return (98-xw(y)).toFixed(1)},d=function(y){return '98'};
  g+='<g data-k="'+k+'"><polygon class="pyr-t" points="'+c(y0)+','+y0+' '+d(y0)+','+y0+' '+d(y1)+','+y1+' '+c(y1)+','+y1+'"/></g>'}
-root.innerHTML='<div class="pyr-pv"><svg class="pyr-svg" viewBox="0 0 200 '+H+'" preserveAspectRatio="none" aria-hidden="true">'+g+'</svg><ol class="pyr-ls">'+T.map(function(t,i){return '<li data-k="'+i+'"><button type="button" aria-label="Offre '+(i+1)+' : '+esc(t[0])+'"><i>'+(i+1)+'</i><span>'+esc(i===7?'Cloud Forge':t[0])+'</span></button></li>'}).join('')+'</ol></div><article class="pyr-cd" id="pyr-cd" aria-live="polite"></article>';
+root.innerHTML='<div class="pyr-pv"><svg class="pyr-svg" viewBox="0 0 100 '+H+'" preserveAspectRatio="none" aria-hidden="true">'+g+'</svg><ol class="pyr-ls">'+T.map(function(t,i){return '<li data-k="'+i+'"><button type="button" aria-label="Offre '+(i+1)+' : '+esc(t[0])+'"><i>'+(i+1)+'</i><span>'+esc(i===7?'Cloud Forge':t[0])+'</span></button></li>'}).join('')+'</ol></div><article class="pyr-cd" id="pyr-cd" aria-live="polite"></article>';
 var cd=document.getElementById('pyr-cd'),gs=[].slice.call(root.querySelectorAll('.pyr-svg g')),ls=[].slice.call(root.querySelectorAll('.pyr-ls li')),cur=-1,auto=true,tm=null,rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 function card(i){var f=i<5,ch=REL[i].map(function(j){return '<span>'+esc(T[j][0])+'</span>'}).join('');
  return '<p class="pyr-ey">'+(f?'Accélérateur méthodologique':'Programme – Impact métier')+'</p><h4>'+esc(T[i][0])+'</h4><p class="d">'+esc(T[i][1])+'</p><div class="pyr-ch"><b>'+(f?'Mobilisé dans nos programmes':'S’appuie sur')+'</b>'+ch+'</div><a class="pyr-go" href="v12-offres.html#offre-'+(i+1)+'">Voir le détail de l’offre<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>'}

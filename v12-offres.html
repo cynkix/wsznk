@@ -3280,7 +3280,7 @@ html[data-theme="dark"] .p9-nav span{color:#9AA4B8}
 <script>(function(){var P=window.PYR,sec=document.getElementById('ost-track'),list=document.getElementById('p9-list'),svg=document.getElementById('p9-svg');if(!P||!sec||!list||!svg)return;
 var T=P.T,V=P.V,REL=P.REL,esc=P.esc,X=["Agentic systems","Architectures modernes","Software Excellence","Data & IA","Infrastructures & Cloud","Product design & mgmt","Delivery Management","Conduite du changement"];
 function SN(i){return T[i].s.replace(/-\|/,'-').replace('|',' ')}
-var AX=66,TOP=14,BOT=676,W=330,GAP=18,N=9,LXR=424,H=(BOT-TOP)/N;
+var AX=372,TOP=14,BOT=676,W=335,GAP=18,N=9,LXR=440,H=(BOT-TOP)/N;
 function xw(y){return W*(y-TOP)/(BOT-TOP)}
 /* liste */
 list.innerHTML=T.map(function(o,i){var f=i<5,v=f?null:V[i-5];
@@ -3289,17 +3289,17 @@ list.innerHTML=T.map(function(o,i){var f=i<5,v=f?null:V[i-5];
 var items=[].slice.call(list.children);
 /* pyramide */
 var h='<defs><linearGradient id="p9g" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#EE2238"/><stop offset="1" stop-color="#BF1D67"/></linearGradient></defs>';
-for(var k=0;k<N;k++){var y0=TOP+k*H,y1=y0+H-GAP,ym=(y0+y1)/2,pts=[[AX,y0],[AX+xw(y0),y0],[AX+xw(y1),y1],[AX,y1]].map(function(q){return q[0].toFixed(1)+','+q[1].toFixed(1)}).join(' ');
- h+='<g class="p2g" data-k="'+k+'"><polygon class="p2t" points="'+pts+'"/><circle class="p2c" cx="'+(AX-30)+'" cy="'+ym.toFixed(1)+'" r="17"/><text class="p2n" x="'+(AX-30)+'" y="'+(ym+1).toFixed(1)+'">'+(k+1)+'</text></g>'}
+for(var k=0;k<N;k++){var y0=TOP+k*H,y1=y0+H-GAP,ym=(y0+y1)/2,pts=[[AX,y0],[AX-xw(y0),y0],[AX-xw(y1),y1],[AX,y1]].map(function(q){return q[0].toFixed(1)+','+q[1].toFixed(1)}).join(' ');
+ h+='<g class="p2g" data-k="'+k+'"><polygon class="p2t" points="'+pts+'"/><circle class="p2c" cx="'+(AX+36)+'" cy="'+ym.toFixed(1)+'" r="17"/><text class="p2n" x="'+(AX+36)+'" y="'+(ym+1).toFixed(1)+'">'+(k+1)+'</text></g>'}
 var ya=TOP+2.5*H,ys=TOP+7*H;
 h+='<g id="p9lab"></g>';svg.innerHTML=h;
 var gs=[].slice.call(svg.querySelectorAll('g.p2g')),lab=document.getElementById('p9lab');
 function lines(i){var s=SN(i);return s.length<=16?[s]:T[i].s.split('|')}
 function labels(i){var o='';for(var k=0;k<N;k++){var ym=TOP+k*H+(H-GAP)/2,L=(k===i&&SN(k).length>14)?T[k].s.split('|'):lines(k),rel=REL[i].indexOf(k)>-1,c=k===i?'cur':(rel?'rel':''),y=ym-(L.length-1)*11,x0=AX+xw(ym)+14;
  var tsp=function(x){return L.map(function(t,j){return '<tspan x="'+x+'" dy="'+(j?22:0)+'">'+esc(t)+'</tspan>'}).join('')};
- o+='<g data-k="'+k+'" class="p2lg"><line class="p2ld '+c+'" x1="'+x0.toFixed(1)+'" y1="'+ym.toFixed(1)+'" x2="'+(LXR-(k===i?20:10))+'" y2="'+ym.toFixed(1)+'"/>';
+ o+='<g data-k="'+k+'" class="p2lg">';
  if(k===i){var mx=Math.max.apply(null,L.map(function(t){return t.length})),w=mx*9.4+30,ph=L.length*22+22;
-  o+='<rect x="'+(LXR-15)+'" y="'+(ym-ph/2).toFixed(1)+'" width="'+w.toFixed(1)+'" height="'+ph+'" rx="12" fill="url(#p9g)"/>'}
+  o+='<rect x="'+(LXR-14)+'" y="'+(ym-ph/2).toFixed(1)+'" width="'+w.toFixed(1)+'" height="'+ph+'" rx="12" fill="url(#p9g)"/>'}
  o+='<text class="p2l '+c+'" text-anchor="start" dominant-baseline="central" x="'+LXR+'" y="'+y.toFixed(1)+'">'+tsp(LXR)+'</text></g>'}
  lab.innerHTML=o}
 var cur=-1;
