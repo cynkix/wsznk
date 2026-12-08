@@ -3616,4 +3616,8 @@ window.f4Pick=function(k,i){sel(k,i,false);var h=document.querySelector('.f4-s[d
 function go(){if(m[1]==='modele'&&window.f4Model){window.f4Model(n-1);return}if(m[1]==='expertise'){var c=document.getElementById('exp-'+n);if(c){c.scrollIntoView({block:'center',behavior:'smooth'});c.classList.add('hl');setTimeout(function(){c.classList.remove('hl')},2200);return}}if(m[1]==='offre'&&window.f4Pick){if(n<=5)window.f4Pick('a',n-1);else window.f4Pick('p',n-6);return}if(++t<20)setTimeout(go,150)}
 function go2(){go();setTimeout(function(){if(scrollY<400)go()},1100)}
 if(document.readyState==='complete')setTimeout(go2,250);else addEventListener('load',function(){setTimeout(go2,250)})})();</script>
+<script id="niveau-hash">(function(){var m=(window.__hash0||location.hash).match(/^#niveau-([pamx])$/);if(!m)return;var t=0;
+function go(){var s=document.querySelector('.f4-s[data-s="'+m[1]+'"] .f4-h');if(!s){if(++t<20)setTimeout(go,150);return}var nv=document.querySelector('.f4-nav'),off=(nv?nv.offsetHeight:0)+80;window.scrollTo({top:s.getBoundingClientRect().top+scrollY-off,behavior:'auto'})}
+function go2(){go();setTimeout(function(){if(scrollY<400)go()},1100)}
+if(document.readyState==='complete')setTimeout(go2,250);else addEventListener('load',function(){setTimeout(go2,250)})})();</script>
 </body></html>

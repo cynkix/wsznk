@@ -146,6 +146,20 @@ html[data-theme="dark"] .cmp-l,html[data-theme="dark"] .pyr .cmp-more .cmp-tl sm
 .pyr .cmp-more{margin-top:0}
 .pyr .cmp-more .cmp-t{padding:16px 20px 18px;border-radius:20px}
 @media(max-width:560px){.pyr .cmp-tl.cmp-tl-u:not(.cmp-hq){flex-direction:column;gap:2px}}
+
+/* titres tous identiques, flèche seule sur les cartes, blocs cliquables */
+.pyr .cmp-tl.cmp-tl-u,.pyr .cmp-tl.cmp-tl-u.cmp-hq{display:flex;align-items:baseline;gap:12px;margin:0 0 10px;font:700 clamp(18px,1.6vw,22px)/1.2 var(--display,inherit);letter-spacing:0;text-transform:none;color:#E2001A}
+.pyr .cmp-tl.cmp-tl-u.cmp-hq{margin:22px 0 12px}
+.pyr .cmp-t[data-l="p"] .cmp-tl.cmp-tl-u.cmp-hq{margin:0 0 12px}
+.pyr .cmp-tl.cmp-tl-u small,.pyr .cmp-more .cmp-tl.cmp-tl-u small{font:500 clamp(15px,1.25vw,17px) var(--display,inherit);color:#4b5468}
+.pyr .cmp-g.p a.cmp-i .cmp-ar{padding:0;background:none;box-shadow:none;width:36px;height:36px;justify-content:center;border-radius:50%;border:1.5px solid rgba(255,255,255,.55);margin-top:auto}
+.pyr .cmp-g.p a.cmp-i:hover .cmp-ar{background:linear-gradient(86deg,#EE2238 6%,#BF1D67 94%);border-color:transparent}
+.pyr .cmp-more a.cmp-t{display:block;text-decoration:none;color:inherit;position:relative;transition:transform .2s,box-shadow .2s,border-color .2s}
+.pyr .cmp-more a.cmp-t:hover{transform:translateY(-2px);border-color:rgba(226,0,26,.45);box-shadow:0 18px 30px -22px rgba(226,0,26,.5)}
+.pyr .cmp-more a.cmp-t:focus-visible{outline:2px solid #E2001A;outline-offset:3px}
+.pyr .cmp-lva{margin-left:auto;display:inline-flex;align-self:center;color:#E2001A;transition:transform .2s}
+.pyr .cmp-more a.cmp-t:hover .cmp-lva{transform:translateX(4px)}
+@media(max-width:560px){.pyr .cmp-tl.cmp-tl-u:not(.cmp-hq){flex-wrap:wrap;gap:2px 10px}.pyr .cmp-lva{position:absolute;right:16px;top:18px}}
 html[data-theme="dark"] .pyr .cmp-tl.cmp-tl-u{color:#FF5A70}
 html[data-theme="dark"] .pyr .cmp-tl.cmp-tl-u small{color:#aab1c0}
 </style>
@@ -1902,9 +1916,9 @@ html[data-theme="dark"] .tl20-top{background:rgba(14,16,21,.8)}
 
 <p class="cmp-tl cmp-tl-u cmp-hq">comment nous les mettons en œuvre</p>
 <div class="cmp-more" id="cmp-more">
-<section class="cmp-t" data-l="a"><p class="cmp-tl cmp-tl-u">Méthodes &amp; solutions<small>nos accélérateurs</small></p><div class="cmp-g a" id="cmp-a"></div></section>
-<section class="cmp-t" data-l="m"><p class="cmp-tl cmp-tl-u">Modèles opératoires<small>intégrés avec vos équipes</small></p><div class="cmp-g m" id="cmp-m"></div></section>
-<section class="cmp-t" data-l="x"><p class="cmp-tl cmp-tl-u">Expertises<small>le socle commun</small></p><div class="cmp-g x" id="cmp-x"></div></section>
+<a class="cmp-t cmp-lv" data-l="a" data-lv="a" href="v16-offres.html#niveau-a"><p class="cmp-tl cmp-tl-u">Méthodes &amp; solutions<small>nos accélérateurs</small></p><div class="cmp-g a" id="cmp-a"></div></a>
+<a class="cmp-t cmp-lv" data-l="m" data-lv="m" href="v16-offres.html#niveau-m"><p class="cmp-tl cmp-tl-u">Modèles opératoires<small>intégrés avec vos équipes</small></p><div class="cmp-g m" id="cmp-m"></div></a>
+<a class="cmp-t cmp-lv" data-l="x" data-lv="x" href="v16-offres.html#niveau-x"><p class="cmp-tl cmp-tl-u">Expertises</p><div class="cmp-g x" id="cmp-x"></div></a>
 </div>
 </div>
 <div class="cmp-all"><a class="cmp-go" href="v16-offres.html">Voir toutes les offres <svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
@@ -3641,8 +3655,9 @@ function esc(x){return String(x).replace(/&/g,'&amp;').replace(/</g,'&lt;')}
 var h=(location.pathname.split('/').pop()||'').replace(/\.html.*$/,'');if(!/^v\d+$/.test(h))h='v16';
 var AR='<svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 var e=document.getElementById('cmp-p');
-if(e)e.innerHTML=G.map(function(g,i){return '<a class="cmp-i" href="'+h+'-offres.html?r='+Date.now()+'#offre-'+(i+6)+'"><i class="cmp-n">0'+(i+1)+'</i><b>'+esc(g.t)+'</b><span>'+esc(BEN[i])+'</span><em class="cmp-ar">Consulter '+AR+'</em></a>'}).join('');
+if(e)e.innerHTML=G.map(function(g,i){return '<a class="cmp-i" href="'+h+'-offres.html?r='+Date.now()+'#offre-'+(i+6)+'" aria-label="Consulter '+esc(g.t)+'"><i class="cmp-n">0'+(i+1)+'</i><b>'+esc(g.t)+'</b><span>'+esc(BEN[i])+'</span><em class="cmp-ar">'+AR+'</em></a>'}).join('');
 function lab(id,arr){var el=document.getElementById(id);if(el)el.innerHTML=arr.map(function(t){return '<span class="cmp-l">'+esc(t)+'</span>'}).join('')}
+document.querySelectorAll('a.cmp-lv').forEach(function(a){a.href=h+'-offres.html?r='+Date.now()+'#niveau-'+a.getAttribute('data-lv');var t=a.querySelector('.cmp-tl');if(t)t.insertAdjacentHTML('beforeend','<span class="cmp-lva">'+AR+'</span>')});
 lab('cmp-a',A.map(function(a){return a.t}));lab('cmp-m',MS);lab('cmp-x',X);
 })();</script>
 
