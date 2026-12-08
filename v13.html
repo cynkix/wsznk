@@ -3580,9 +3580,17 @@ function apply(quick){var on={},rel={};
  if(act)act.querySelector('button').hidden=!sel.length;
  if(quick||cur===last){det.innerHTML=h;last=cur;return}
  last=cur;det.classList.add('sw');setTimeout(function(){det.innerHTML=h;det.classList.remove('sw')},150)}
-function toggle(k){auto=false;clearInterval(tm);var i=sel.indexOf(k);if(i>-1){sel.splice(i,1);cur=sel.length?sel[sel.length-1]:null}else{sel.push(k);cur=k}apply()}
+function toggle(k){if(auto)sel=[];auto=false;clearInterval(tm);var i=sel.indexOf(k);if(i>-1){sel.splice(i,1);cur=sel.length?sel[sel.length-1]:null}else{sel.push(k);cur=k}apply()}
 st.addEventListener('click',function(e){var b=e.target.closest('.cmp-i');if(b)toggle(b.getAttribute('data-k'))});
 if(act)act.querySelector('button').addEventListener('click',function(){auto=false;clearInterval(tm);sel=[];cur=null;apply()});
+det.addEventListener('click',function(e){var g=e.target.closest('.cmp-go');if(!g||auto||!sel.length)return;
+ var ta=document.querySelector('#contact textarea');if(!ta)return;
+ var LB={p:'Offre métier',a:'Building block',m:'Modèle opératoire',x:'Expertise'},H='Composition choisie sur le site :';
+ var blk=H+'\n'+sel.map(function(k){return '- '+LB[k[0]]+' : '+NAME[k[0]](+k.slice(1))}).join('\n');
+ var v=ta.value,i=v.indexOf(H);
+ if(i>-1){var j=v.indexOf('\n\n',i);v=v.slice(0,i)+blk+(j>-1?v.slice(j):'')}
+ else v=blk+(v.trim()?'\n\n'+v:'\n\n');
+ ta.value=v;ta.dispatchEvent(new Event('input',{bubbles:true}))});
 sel=['p0'];cur='p0';apply(true);
 if(!rm&&'IntersectionObserver' in window){new IntersectionObserver(function(es){es.forEach(function(e){clearInterval(tm);if(e.isIntersecting&&auto){var q=0;tm=setInterval(function(){if(!auto)return;q=(q+1)%4;sel=['p'+q];cur=sel[0];apply()},5200)}})},{threshold:.4}).observe(st)}
 
