@@ -1900,7 +1900,7 @@ main h2{font-size:clamp(30px,3.4vw,44px) !important;font-weight:600 !important;l
 <section class="ost pyr" id="pyramide" aria-labelledby="pyr-t">
 <div class="wrap ost-intro"><span class="ost-eb">Des solutions sur mesure, construites, exécutées et pilotées ensemble</span><h2 id="pyr-t">Le client n’en voit que <em>le sommet</em> de la pyramide.</h2><p>Cinq accélérateurs méthodologiques, disponibles à tout moment, reposent sur un socle : quatre programmes Impact Métier qui mobilisent toute l’ingénierie technique.</p></div>
 <div class="ost-track pyr-track" id="pyr-track"><div class="ost-stick"><div class="wrap ost-grid">
-<div class="pyr-dial"><svg id="pyr-svg" viewBox="0 0 720 620" role="group" aria-label="Pyramide des neuf solutions, du sommet à la base"></svg></div>
+<div class="pyr-dial"><svg id="pyr-svg" viewBox="0 0 720 660" role="group" aria-label="Pyramide des neuf solutions, du sommet à la base"></svg></div>
 <div class="pyr-card" id="pyr-card" aria-live="polite"></div>
 <ol class="ost-list" id="pyr-list"></ol>
 </div></div></div></section>
@@ -3129,50 +3129,50 @@ html:not([data-theme="dark"]) .ost-it.on .ost-n span{color:#bf1d67 !important}
 <style id="md-scale-low-css">.md-scale{border-bottom:0;padding-bottom:0;margin:clamp(8px,1.6vh,16px) 0 clamp(8px,1.4vh,14px)}.md-pn.md-in>*:not(.md-scale){animation:mdin .7s cubic-bezier(.22,.8,.24,1) both}</style>
 <style id="pyr-css">
 .pyr-track{height:auto}.pyr .ost-stick{position:static;height:auto;display:block;padding:0 0 clamp(50px,6vw,90px)}
-.pyr .ost-grid{grid-template-columns:minmax(0,1.2fr) minmax(320px,.8fr);align-items:center}
+.pyr .ost-grid{grid-template-columns:minmax(0,1.15fr) minmax(380px,.85fr) !important;gap:clamp(20px,2.4vw,40px) !important;align-items:stretch}
 .pyr .ost-list{display:none}
 .pyr .ost-intro{padding-bottom:clamp(10px,2vw,24px)}.pyr .ost-intro h2{max-width:20ch}
 /* fiche */
-.pyr-card{border-radius:28px;padding:clamp(26px,2.8vw,40px);background:linear-gradient(135deg,#ee2238,#bf1d67);color:#fff;min-height:460px;display:flex;flex-direction:column;box-shadow:0 24px 50px -22px rgba(238,34,56,.55)}
+.pyr-card{border-radius:28px;padding:clamp(24px,2.4vw,34px);background:linear-gradient(135deg,#ee2238,#bf1d67);color:#fff;height:clamp(690px,calc(100vh - 120px),800px);display:flex;flex-direction:column;box-shadow:0 24px 50px -22px rgba(238,34,56,.55)}
 .pyr-card small{font:700 12.5px var(--display,inherit);letter-spacing:.16em;text-transform:uppercase;color:#fff}
-.pyr-card h3{margin:10px 0 0;font:700 clamp(26px,2.6vw,36px)/1.1 var(--display,inherit);letter-spacing:-.01em;color:#fff}
-.pyr-card p{margin:16px 0 0;font-size:clamp(17px,1.4vw,19px);line-height:1.5;color:#fff}
+.pyr-card h3{margin:10px 0 0;font:700 clamp(24px,2.2vw,30px)/1.12 var(--display,inherit);letter-spacing:-.01em;color:#fff}
+.pyr-card p{margin:12px 0 0;font-size:clamp(15px,1.15vw,17px);line-height:1.5;color:#fff}
 .pyr-card ul{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:8px}
-.pyr-card li{position:relative;padding-left:20px;font-size:clamp(16px,1.3vw,18px);line-height:1.4}
+.pyr-card li{position:relative;padding-left:20px;font-size:clamp(15px,1.1vw,16px);line-height:1.4}
 .pyr-card li::before{content:"";position:absolute;left:0;top:.55em;width:8px;height:8px;border-radius:50%;background:#fff}
-.pc-ch{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}.pc-ch b{width:100%;font:700 12.5px var(--display,inherit);letter-spacing:.14em;text-transform:uppercase;color:#fff}
-.pc-ch span,.pc-jump{border:1px solid rgba(255,255,255,.6);background:rgba(255,255,255,.16);border-radius:999px;padding:6px 14px;font:600 15px var(--display,inherit);color:#fff}
+.pc-ch{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}.pc-ch b{width:100%;font:700 12.5px var(--display,inherit);letter-spacing:.14em;text-transform:uppercase;color:#fff}
+.pc-ch span,.pc-jump{border:1px solid rgba(255,255,255,.6);background:rgba(255,255,255,.16);border-radius:999px;padding:6px 14px;font:600 14px var(--display,inherit);color:#fff}
 .pc-jump{cursor:pointer}.pc-jump:hover,.pc-jump:focus-visible{background:#fff;color:#bf1d67}
 .pc-go{align-self:flex-start;margin-top:20px;padding:12px 22px;border-radius:999px;border:0;background:#fff;color:#0b0f19;font:700 16px/1 var(--display,inherit);cursor:pointer}.pc-go:hover{background:#ffe1e6}
-.pyr-nav{display:flex;align-items:center;gap:10px;margin-top:auto;padding-top:24px}
+.pyr-nav{display:flex;align-items:center;gap:10px;margin-top:auto;padding-top:16px}
 .pyr-nav button{width:44px;height:44px;border-radius:50%;border:1.5px solid #fff;background:transparent;color:#fff;font:700 18px/1 var(--display,inherit);cursor:pointer}
 .pyr-nav button:hover:not(:disabled){background:#fff;color:#bf1d67}.pyr-nav button:disabled{opacity:.4;cursor:default}
 .pyr-nav span{margin-left:auto;font:700 14px var(--display,inherit);letter-spacing:.12em;color:#fff}
 /* pyramide : aplats de couleur, deux faces avant, aucun trait sauf les repères texte */
 .pyr-dial{display:grid;place-items:center;min-width:0}
 .pyr-dial svg{width:100%;max-height:calc(100vh - 140px);height:auto;overflow:visible}
-.pyr-dial{background:#F4F4F5;border-radius:28px;padding:28px 24px}html[data-theme="dark"] .pyr-dial{background:#161A24}
+.pyr-dial{height:clamp(690px,calc(100vh - 120px),800px);background:#F4F4F5;border-radius:28px;padding:32px 28px;align-content:center}html[data-theme="dark"] .pyr-dial{background:#161A24}
 .pw{--f:#fff;fill:var(--f);stroke:var(--f);stroke-width:10;stroke-linejoin:round;transition:fill .3s,stroke .3s}
 .pw.pw-r{--f:#fff}
 html[data-theme="dark"] .pw{--f:#2B3347}
 .pyr g[data-k]:hover .pw{--f:#FBEAEC}html[data-theme="dark"] .pyr g[data-k]:hover .pw{--f:#3A4258}
 .pw.rel,.pyr g[data-k]:hover .pw.rel{--f:#F9E3E6}html[data-theme="dark"] .pw.rel{--f:#4A2A33}
 .pw.cur,.pyr g[data-k]:hover .pw.cur,html[data-theme="dark"] .pw.cur{--f:#E2001A}
-.pyr-n{fill:#14171F;font:700 19px var(--display,inherit);text-anchor:middle;dominant-baseline:central;pointer-events:none;transition:fill .3s}
+.pyr-n{fill:#14171F;font:700 18px var(--display,inherit);text-anchor:middle;dominant-baseline:central;pointer-events:none;transition:fill .3s}
 html[data-theme="dark"] .pyr-n{fill:#E8ECF4}
 .pyr-n.rel{fill:#D81B2F}html[data-theme="dark"] .pyr-n.rel{fill:#FF5A70}
 .pyr-n.cur{fill:#fff}
-.pyr-l{fill:#14171F;font:600 20px var(--display,inherit);transition:fill .3s}
+.pyr-l{fill:#14171F;font:500 16px var(--display,inherit);transition:fill .3s}
 html[data-theme="dark"] .pyr-l{fill:#E8ECF4}
-.pyr-l.cur{font-weight:800}
-.pyr-l.rel{fill:#E2001A;font-weight:800}html[data-theme="dark"] .pyr-l.rel{fill:#FF5A70}
+.pyr-l.cur{font-weight:700}
+.pyr-l.rel{fill:#E2001A;font-weight:600}html[data-theme="dark"] .pyr-l.rel{fill:#FF5A70}
 .pyr-ld{stroke:rgba(20,23,31,.3);stroke-width:1}html[data-theme="dark"] .pyr-ld{stroke:rgba(255,255,255,.3)}
 .pyr-ld.cur{stroke:#14171F;stroke-width:1.6}html[data-theme="dark"] .pyr-ld.cur{stroke:#fff}
 .pyr-ld.rel{stroke:#E2001A;stroke-width:2}html[data-theme="dark"] .pyr-ld.rel{stroke:#FF5A70}
 .pyr-gb{fill:#E2001A}.pyr-gb.u{fill:#3A4256}html[data-theme="dark"] .pyr-gb.u{fill:#8E97AA}
-.pyr-gt{fill:#E2001A;font:800 17px var(--display,inherit);letter-spacing:.08em;text-transform:uppercase}.pyr-gt.u{fill:#14171F}
+.pyr-gt{fill:#E2001A;font:700 15px var(--display,inherit);letter-spacing:.08em;text-transform:uppercase}.pyr-gt.u{fill:#14171F}
 html[data-theme="dark"] .pyr-gt{fill:#FF5A70}html[data-theme="dark"] .pyr-gt.u{fill:#fff}
-.pyr-gs{fill:#4B5468;font:600 15px var(--display,inherit)}html[data-theme="dark"] .pyr-gs{fill:#C7CFDD}
+.pyr-gs{fill:#4B5468;font:500 14px var(--display,inherit)}html[data-theme="dark"] .pyr-gs{fill:#C7CFDD}
 .pyr g[data-k]{cursor:pointer;outline:none}
 .pyr g[data-k]:focus-visible .pw{outline:none;filter:drop-shadow(0 0 0 #fff) drop-shadow(0 0 3px #fff)}
 .pyr g[data-k]:hover .pyr-l{text-decoration:underline}
@@ -3205,20 +3205,18 @@ var sec=document.getElementById('pyr-track'),list=document.getElementById('pyr-l
 function esc(x){return x.replace(/&/g,'&amp;')}
 list.innerHTML=T.map(function(o,i){var f=i<5;return '<li class="ost-it next" style="--k:'+i+'" data-i="'+i+'"><button type="button" class="ost-hd" aria-label="'+(i+1)+' : '+esc(o.t)+'"><span class="ost-n"><span>'+(i+1)+'</span></span><span class="ost-t"><small>'+(f?'Accélérateur méthodologique':'Programme – Impact Métier')+'</small>'+esc(o.t)+'</span></button><div class="ost-bd"><div>'+(o.p?'<p>'+esc(o.p)+'</p>':'<div class="ost-ch"><b>Nos axes</b>'+o.c.map(function(c){return '<span>'+esc(c)+'</span>'}).join('')+'</div>')+'</div></div></li>'}).join('');
 var items=[].slice.call(list.children);
-var CX=330,TOP=30,BOT=560,W=190,D=52,N=9,GAP=16;
+var CX=330,TOP=20,BOT=640,W=200,D=56,N=9,GAP=16;
 function yc(t){return TOP+t*(BOT-TOP)}
 function pt(t,side){var y=yc(t);return side==='L'?[CX-W*t,y]:side==='R'?[CX+W*t,y]:[CX,y+D*t]}
 function P(a){return a.map(function(p){return p[0].toFixed(1)+','+p[1].toFixed(1)}).join(' ')}
 var h='<defs><linearGradient id="pyrgL" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF5A70"/><stop offset="1" stop-color="#EE2238"/></linearGradient><linearGradient id="pyrgR" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#EE2238"/><stop offset="1" stop-color="#BF1D67"/></linearGradient></defs>';
 var dg=GAP/(BOT-TOP);
-for(var k=0;k<N;k++){var t0=k/N,t1=(k+1)/N-dg,tm=(k+.5)/N,g=k<5?'pw-a':'pw-s',
+for(var k=0;k<N;k++){var t0=k/N,t1=(k+1)/N-dg,tm=(t0+t1)/2,g=k<5?'pw-a':'pw-s',
  fl=[pt(t0,'L'),pt(t0,'F'),pt(t1,'F'),pt(t1,'L')],fr=[pt(t0,'F'),pt(t0,'R'),pt(t1,'R'),pt(t1,'F')],
- ex=pt(tm,'R'),ny=yc(tm)+D*tm,lines=T[k].s.split('|'),
+ ex=pt(tm,'R'),ny=(pt(t0,'F')[1]+pt(t1,'F')[1])/2,lines=T[k].s.split('|'),
  sh=function(q,dx){return q.map(function(p){return p[0]===CX?[p[0]+dx,p[1]]:p})},
- fl2=sh(fl,-4),fr2=sh(fr,4),
- nl=CX-W*tm*.5,nr=CX+W*tm*.5,
- nums=k<2?'<text class="pyr-n" x="'+CX+'" y="'+(ny+1).toFixed(1)+'">'+(k+1)+'</text>':'<text class="pyr-n" x="'+nl.toFixed(1)+'" y="'+(ny-D*tm*.5+1).toFixed(1)+'">'+(k+1)+'</text><text class="pyr-n" x="'+nr.toFixed(1)+'" y="'+(ny-D*tm*.5+1).toFixed(1)+'">'+(k+1)+'</text>';
- h+='<g data-k="'+k+'"><line class="pyr-ld" x1="'+(ex[0]+8).toFixed(1)+'" y1="'+ex[1].toFixed(1)+'" x2="526" y2="'+ex[1].toFixed(1)+'"/><polygon class="pw pw-l '+g+'" points="'+P(fl2)+'"/><polygon class="pw pw-r '+g+'" points="'+P(fr2)+'"/>'+nums+'<text class="pyr-l" x="536" y="'+(ex[1]+(lines.length>1?-9:1)).toFixed(1)+'" dominant-baseline="central">'+lines.map(function(l,j){return '<tspan x="536" dy="'+(j?24:0)+'">'+esc(l)+'</tspan>'}).join('')+'</text></g>'}
+ fl2=sh(fl,-4),fr2=sh(fr,4);
+ h+='<g data-k="'+k+'"><line class="pyr-ld" x1="'+(ex[0]+10).toFixed(1)+'" y1="'+ex[1].toFixed(1)+'" x2="546" y2="'+ex[1].toFixed(1)+'"/><polygon class="pw pw-l '+g+'" points="'+P(fl2)+'"/><polygon class="pw pw-r '+g+'" points="'+P(fr2)+'"/><text class="pyr-n" x="'+CX+'" y="'+(ny+1).toFixed(1)+'">'+(k+1)+'</text><text class="pyr-l" x="558" y="'+(ex[1]-(lines.length-1)*10).toFixed(1)+'" dominant-baseline="central">'+lines.map(function(l,j){return '<tspan x="558" dy="'+(j?20:0)+'">'+esc(l)+'</tspan>'}).join('')+'</text></g>'}
 var ya=yc(2.5/N),ys=yc(7.5/N);
 h+='<rect class="pyr-gb" x="0" y="'+(ya-30)+'" width="5" height="62" rx="2"/><text class="pyr-gt" x="16" y="'+(ya-8)+'">Accélérateurs</text><text class="pyr-gs" x="16" y="'+(ya+16)+'">méthodologiques</text>';
 h+='<rect class="pyr-gb u" x="0" y="'+(ys-34)+'" width="5" height="68" rx="2"/><text class="pyr-gt u" x="16" y="'+(ys-14)+'">Socle</text><text class="pyr-gs" x="16" y="'+(ys+6)+'">Programmes</text><text class="pyr-gs" x="16" y="'+(ys+24)+'">Impact Métier</text>';
