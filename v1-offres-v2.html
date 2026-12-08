@@ -3406,7 +3406,7 @@ function X_of(j){var r=[];X.forEach(function(x,i){if(x[1].indexOf(j)>-1)r.push(i
 function node(t,i){var ix=t+i;if(t==='a')return '<li><button type="button" class="nd" data-t="a" data-i="'+i+'" data-k="'+ix+'"><i>'+(i+1)+'</i><span><b>'+esc(T[i].t)+'</b></span></button></li>';
  if(t==='p')return '<li><button type="button" class="nd" data-t="p" data-i="'+i+'" data-k="'+ix+'"><i>'+(i+6)+'</i><span><b>'+esc(T[i+5].t)+'</b><em>'+esc(T[i+5].c.slice(0,2).join(' · '))+'</em></span></button></li>';
  return '<li><button type="button" class="nd" data-t="x" data-i="'+i+'" data-k="'+ix+'"><span><b>'+esc(X[i][0])+'</b></span></button></li>'}
-function col(c,eb,ti,t,n){var h='';for(var i=0;i<n;i++)h+=node(t,i);return '<div class="sys-col" data-c="'+c+'"><p class="sys-ch">'+eb+'<b>'+ti+'</b></p><ul>'+h+'</ul></div>'}
+function col(c,eb,ti,t,n){var h='';for(var i=0;i<n;i++)h+=node(t,i);return '<div class="sys-col" data-c="'+c+'"><p class="sys-ch"><b>'+ti+'</b></p><ul>'+h+'</ul></div>'}
 cols.innerHTML=col('a','Offres sous-jacentes','Accélérateurs','a',5)+col('p','Offres métier','Programmes','p',4)+col('x','Compétences mobilisées','Expertises','x',8);
 var nodes={};[].forEach.call(cols.querySelectorAll('.nd'),function(b){nodes[b.dataset.k]=b});
 var edges=[];function key(u,v){return u+'|'+v}
