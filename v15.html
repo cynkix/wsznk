@@ -3538,6 +3538,31 @@ html[data-theme="dark"] .cmp-cp li{color:#fff}
 .svp{display:none !important}
 .pyr .cmp-det h3{font-size:clamp(19px,1.8vw,24px)}
 </style>
+<style id="cmp-compact">
+.pyr .cmp-t{padding:10px clamp(12px,1.5vw,20px) 12px;border-radius:24px}
+.pyr .cmp-t[data-l="p"]{--w:68%}.pyr .cmp-t[data-l="a"]{--w:82%}.pyr .cmp-t[data-l="m"]{--w:94%}
+.pyr .cmp-tl{margin:0 0 8px;font-size:11px}.pyr .cmp-tl small{font-size:12px}
+.pyr .cmp-g{gap:8px}
+.pyr .cmp-g.p .cmp-i{min-height:50px;font-size:14px;padding:6px 10px}
+.pyr .cmp-g.a .cmp-i{min-height:42px;font-size:13px;padding:6px 8px}
+.pyr .cmp-g.m .cmp-i,.pyr .cmp-g.x .cmp-i{padding:6px 13px;font-size:13px}
+.pyr .cmp-lk{height:16px}
+.pyr .cmp-det{margin-top:8px;padding:clamp(14px,1.8vw,22px) clamp(16px,2vw,26px);border-radius:24px;gap:clamp(14px,2vw,26px)}
+.pyr .cmp-det h3{font-size:clamp(18px,1.6vw,21px);margin:0 0 6px}
+.pyr .cmp-ey{margin:0 0 4px;font-size:11px}
+.pyr .cmp-det .d{font-size:14px;line-height:1.45;margin:0 0 10px}
+.pyr .cmp-det ul.l{font-size:13.5px;line-height:1.4;margin:0 0 10px}
+.pyr .cmp-rl{margin:6px 0 0;gap:5px 6px}.pyr .cmp-rl b{min-width:92px;font-size:10px}.pyr .cmp-rl span{font-size:11.5px;padding:5px 9px}
+.pyr .cmp-cp{padding:14px 16px 16px;border-radius:18px}.pyr .cmp-cp li{font-size:13px}.pyr .cmp-cp p{font-size:13.5px;margin:0 0 10px}
+.pyr .cmp-go{padding:10px 18px;font-size:14px}
+.pyr .cmp-act{margin:8px 0 0}
+.cmp-open{display:inline-flex;align-items:center;gap:8px;margin:2px 0 4px;padding:9px 16px;border-radius:999px;font:700 13.5px var(--display,inherit);color:#fff !important;text-decoration:none;background:linear-gradient(86deg,#EE2238 6%,#BF1D67 94%);box-shadow:0 8px 18px -10px rgba(191,29,103,.6)}
+.cmp-open:hover{filter:brightness(1.08)}.cmp-open:focus-visible{outline:2px solid #E2001A;outline-offset:3px}
+.cpz-lead{margin:-6px auto 14px !important;font-size:clamp(13.5px,1.1vw,15.5px) !important}
+.svc .svc-off.svb-card{padding:clamp(20px,2.4vw,30px) clamp(18px,3vw,40px) !important;row-gap:12px}
+@media(max-width:900px){.pyr .cmp-t{margin-bottom:8px}.pyr .cmp-g.p .cmp-i{min-height:46px}}
+.pyr .cmp-det ul.l{display:flex;flex-wrap:wrap;gap:2px 16px;padding:0;list-style:none}.pyr .cmp-det ul.l li::before{content:"•";color:#E2001A;margin-right:6px}
+</style>
 <script id="cmp-js">(function(){
 var P=window.PYR;if(!P)return;var T=P.T,V=P.V;
 var A=T.slice(0,5),G=T.slice(5);
@@ -3564,9 +3589,10 @@ var sel=[],cur=null,auto=true,tm=null,rm=matchMedia('(prefers-reduced-motion:red
 [].forEach.call(st.querySelectorAll('.cmp-i'),function(b){btn[b.getAttribute('data-k')]=b});
 function chips(label,keys){return keys.length?'<div class="cmp-rl"><b>'+label+'</b>'+keys.map(function(k){return '<span>'+esc(NAME[k[0]](+k.slice(1)))+'</span>'}).join('')+'</div>':''}
 function by(keys,t){return keys.filter(function(k){return k[0]===t})}
+function openLink(n){var h=(location.pathname.split('/').pop()||'').replace(/\.html.*$/,'');if(!/^v\d+$/.test(h))h='v13';return '<a class="cmp-open" href="'+h+'-offres.html?r='+Date.now()+'#offre-'+n+'">Consulter l’offre <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>'}
 function info(k){var t=k[0],i=+k.slice(1),n=nb(k),h='';
- if(t==='p'){h='<p class="cmp-ey">Offre métier · Programme</p><h3>'+esc(G[i].t)+'</h3><p class="d">'+esc(V[i].l)+'</p>'+(G[i].c?'<ul class="l">'+G[i].c.map(function(c){return '<li>'+esc(c)+'</li>'}).join('')+'</ul>':'')+chips('Building blocks',by(n,'a'))+chips('Modèles',by(n,'m'))+chips('Expertises',by(n,'x'))}
- else if(t==='a'){h='<p class="cmp-ey">Building block · Accélérateur méthodologique</p><h3>'+esc(A[i].t)+'</h3><p class="d">'+esc(A[i].p)+'</p>'+chips('Mobilisé dans',by(n,'p'))}
+ if(t==='p'){h='<p class="cmp-ey">Offre métier · Programme</p><h3>'+esc(G[i].t)+'</h3><p class="d">'+esc(V[i].l)+'</p>'+(G[i].c?'<ul class="l">'+G[i].c.map(function(c){return '<li>'+esc(c)+'</li>'}).join('')+'</ul>':'')+openLink(i+6)+chips('Building blocks',by(n,'a'))+chips('Modèles',by(n,'m'))+chips('Expertises',by(n,'x'))}
+ else if(t==='a'){h='<p class="cmp-ey">Building block · Accélérateur méthodologique</p><h3>'+esc(A[i].t)+'</h3><p class="d">'+esc(A[i].p)+'</p>'+openLink(i+1)+chips('Mobilisé dans',by(n,'p'))}
  else if(t==='m'){var m=M[i];h='<p class="cmp-ey">Modèle opératoire · '+esc(m.w)+'</p><h3>'+esc(MS[i])+'</h3><p class="d">'+esc(m.g)+'. '+esc(m.d)+'</p><ul class="l">'+m.l.map(function(c){return '<li>'+esc(c)+'</li>'}).join('')+'</ul><p class="d"><b>Quand l’activer ?</b> '+esc(m.q)+'</p>'+chips('Applicable à',by(n,'p'))}
  else{h='<p class="cmp-ey">Expertise · Socle</p><h3>'+esc(X[i][0])+'</h3><div class="cmp-rl">'+KW[i].map(function(w){return '<span>'+esc(w)+'</span>'}).join('')+'</div>'+chips('Mobilisée dans',by(n,'p'))}
  return h}
