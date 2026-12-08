@@ -1885,7 +1885,7 @@ main h2{font-size:clamp(30px,3.4vw,44px) !important;font-weight:600 !important;l
 <section class="ost" id="offres-pile" aria-labelledby="ost-t">
 <div class="oh" id="oh"><effect-3d-duo id="oh-fx" count="18" speed="1.4" parallax="0.4" beam="7" aria-hidden="true"></effect-3d-duo><h1 id="ost-t">Neuf offres, sept modèles,<br>huit expertises :<br><em>un même système de delivery.</em></h1><p class="oh-p">L’offre dit ce que nous livrons. Le modèle opératoire dit comment nous intégrons vos équipes et votre organisation, et y déployons nos expertises.</p><a class="oh-cta" href="#ost-track" id="oh-cta">Découvrir</a></div>
 
-<div class="wrap p9-hd"><h2>Une lecture en 9 niveaux</h2><p>De la stratégie à l’impact métier.<br>Explorez les programmes qui créent de la valeur, puis les accélérateurs qui les rendent possibles.</p></div>
+<div class="wrap p9-hd"><h2>4 offres métier, 5 building blocks</h2><p>Les offres métier créent l’impact. Les building blocks les rendent possibles.<br>Explorez l’un, vous voyez l’autre.</p></div>
 <div class="ost-track pyr9" id="ost-track"><div class="ost-stick"><a class="ost-next" href="#reponses" aria-label="Passer aux modèles opératoires"><i>2</i>Modèles <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M8 2v11M3 8.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a><div class="wrap ost-grid">
 <ol class="ost-list" id="p9-list"></ol>
 <div class="p9-viz"><p class="p9-eb">Où se situe l’impact de cette offre</p><svg id="p9-svg" viewBox="0 0 740 690" role="group" aria-label="Demi-pyramide des neuf offres : l’offre active est en rouge, les offres liées en rose"></svg><ul class="p9-leg" aria-hidden="true"><li><i class="c"></i>Offre active</li><li><i class="r"></i>Offres liées</li><li><i></i>Autres offres</li></ul><div class="p9-nav"><button type="button" id="p9-prev" aria-label="Offre précédente">←</button><span id="p9-count" aria-live="polite">1 / 9</span><button type="button" id="p9-next" class="nx" aria-label="Offre suivante">→</button></div></div>
@@ -2386,8 +2386,8 @@ requestAnimationFrame(function(){host.classList.add('on');o.classList.add('full'
 host.querySelector('.od-x').addEventListener('click',close);host.querySelector('.od-bd').addEventListener('click',close);
 var b=host.querySelectorAll('.od-nav button');b[0].addEventListener('click',function(){go(-1)});b[1].addEventListener('click',function(){go(1)});
 document.addEventListener('keydown',key)}
-function nv(){var s=host&&host.querySelector('.od-nav span');if(s){s.setAttribute('aria-label','Offre '+(cur+1)+' sur '+D.length);s.innerHTML='Offre '+(cur+1)+' / '+D.length+'<span class="od-dots" aria-hidden="true">'+D.map(function(_,k){return '<i'+(k===cur?' class="on"':'')+'></i>'}).join('')+'</span>'}}
-function go(d){if(!host||busy)return;cur=(cur+d+D.length)%D.length;var o=host.querySelector('.od');o.setAttribute('aria-label',D[cur].t);o.innerHTML=body(cur);o.classList.remove('od-swap');void o.offsetWidth;o.classList.add('od-swap');nv()}
+function nv(){var s=host&&host.querySelector('.od-nav span');if(s){var Z=window.ZORD||D.map(function(_,k){return k}),pz=Z.indexOf(cur);s.setAttribute('aria-label','Offre '+(pz+1)+' sur '+D.length);s.innerHTML='Offre '+(pz+1)+' / '+D.length+'<span class="od-dots" aria-hidden="true">'+Z.map(function(dk){return '<i'+(dk===cur?' class="on"':'')+'></i>'}).join('')+'</span>'}}
+function go(d){if(!host||busy)return;var Z=window.ZORD||D.map(function(_,k){return k});cur=Z[(Z.indexOf(cur)+d+Z.length)%Z.length];var o=host.querySelector('.od');o.setAttribute('aria-label',D[cur].t);o.innerHTML=body(cur);o.classList.remove('od-swap');void o.offsetWidth;o.classList.add('od-swap');nv()}
 function close(){if(!host||busy)return;busy=true;var o=host.querySelector('.od'),c=fromEl||cardOf(cur);if(!fromEl)c.scrollIntoView({block:'nearest'});var r=c.getBoundingClientRect();host.classList.remove('on');o.classList.remove('full');o.style.left=r.left+'px';o.style.top=r.top+'px';o.style.width=r.width+'px';o.style.height=r.height+'px';
 setTimeout(function(){if(host){host.remove();host=null}document.documentElement.style.overflow='';document.removeEventListener('keydown',key);busy=false;if(last&&last.focus)last.focus()},680)}
 function key(e){if(e.key==='Escape'){e.preventDefault();close()}else if(e.key==='ArrowRight')go(1);else if(e.key==='ArrowLeft')go(-1)}
@@ -3195,7 +3195,7 @@ var V=[
 {l:"Remettre votre Legacy au service de votre valeur métier en décomposant la complexité en modules sous contrôle, mobilisant nos expertises techniques pointues au bon moment et au bon endroit.",m:["Diagnostic, audit 360°","Cadrage","Solution clés en mains","Régie & renfort","Programmes de transfo pilotés"],e:[1,2,6,7],r:[0,2],k:8}];
 function esc(x){return x.replace(/&/g,'&amp;')}
 var REL=T.map(function(_,i){if(i>=5)return V[i-5].r.slice();var a=[];V.forEach(function(v,j){if(v.r.indexOf(i)>-1)a.push(j+5)});return a});
-window.PYR={T:T,V:V,REL:REL,esc:esc};
+window.PYR={T:T,V:V,REL:REL,esc:esc};window.ZORD=[5,6,7,8,0,1,2,3,4];window.ZINV=[];ZORD.forEach(function(d,k){ZINV[d]=k});
 window.miniPyr=function(progs){var on={},rel={};progs.forEach(function(j){on[j+5]=1});progs.forEach(function(j){REL[j+5].forEach(function(a){if(!on[a])rel[a]=1})});
  var W=100,TOP=1,BOT=91,H=(BOT-TOP)/9,G=2,names=[],h='';
  for(var k=0;k<9;k++){var y0=TOP+k*H,y1=y0+H-G,x0=49*(y0-TOP)/(BOT-TOP),x1=49*(y1-TOP)/(BOT-TOP),c=on[k]?'on':rel[k]?'rel':'';if(c)names.push(T[k].t);
@@ -3276,22 +3276,24 @@ html[data-theme="dark"] .p9-nav button:hover:not(:disabled){border-color:#FF5A70
 html[data-theme="dark"] .p9-nav span{color:#9AA4B8}
 .p9-viz .p2g{cursor:pointer}
 @media(max-width:900px){.pyr9{height:auto}.p9-viz{display:none}.pyr9 .ost-grid{display:block}.pyr9 .ost-it,.pyr9 .ost-it.on,.pyr9 .ost-it.done,.pyr9 .ost-it.next{border-radius:20px;margin-bottom:12px}.pyr9 .ost-ch{flex-direction:column !important}}
+.p9br line{stroke:#E2001A;stroke-width:2;opacity:.45}.p9br text{fill:#E2001A;font:700 11px var(--display,inherit);letter-spacing:.14em}html[data-theme="dark"] .p9br line{stroke:#FF5A70}html[data-theme="dark"] .p9br text{fill:#FF5A70}
 </style>
 <script>(function(){var P=window.PYR,sec=document.getElementById('ost-track'),list=document.getElementById('p9-list'),svg=document.getElementById('p9-svg');if(!P||!sec||!list||!svg)return;
-var T=P.T,V=P.V,REL=P.REL,esc=P.esc,X=["Agentic systems","Architectures modernes","Software Excellence","Data & IA","Infrastructures & Cloud","Product design & mgmt","Delivery Management","Conduite du changement"];
+var ORD=window.ZORD,INV=window.ZINV,T=ORD.map(function(d){return P.T[d]}),V=ORD.map(function(d){return d>=5?P.V[d-5]:null}),REL=ORD.map(function(d){return P.REL[d].map(function(j){return INV[j]})}),esc=P.esc,X=["Agentic systems","Architectures modernes","Software Excellence","Data & IA","Infrastructures & Cloud","Product design & mgmt","Delivery Management","Conduite du changement"];
 function SN(i){return T[i].s.replace(/-\|/,'-').replace('|',' ')}
 var AX=372,TOP=14,BOT=676,W=335,GAP=18,N=9,LXR=440,H=(BOT-TOP)/N;
 function xw(y){return W*(y-TOP)/(BOT-TOP)}
 /* liste */
-list.innerHTML=T.map(function(o,i){var f=i<5,v=f?null:V[i-5];
- var chips=f?'<div class="ost-ch"><b>Mobilisé dans nos programmes</b>'+REL[i].map(function(j){return '<span>'+esc(SN(j))+'</span>'}).join('')+'</div>':'<div class="ost-ch ex"><b>Expertises</b>'+v.e.map(function(k){return '<span>'+esc(X[k])+'</span>'}).join('')+'</div><div class="ost-ch"><b>Modèles opératoires</b>'+v.m.map(function(m){return '<span>'+esc(m)+'</span>'}).join('')+'</div>';
- return '<li class="ost-it next" style="--k:'+i+'" data-i="'+i+'"><button type="button" class="ost-hd" aria-label="Offre '+(i+1)+' : '+esc(o.t)+'"><span class="ost-n"><span>'+(i+1)+'</span></span><span class="ost-t"><small>'+(f?'Accélérateur méthodologique':'Programme – Impact Métier')+'</small>'+esc(o.t)+'</span></button><div class="ost-bd"><div><p>'+esc(f?o.p:v.l)+'</p>'+chips+'<button type="button" class="ost-go">Découvrir l’offre</button></div></div></li>'}).join('');
+list.innerHTML=T.map(function(o,i){var f=i>=4,v=f?null:V[i];
+ var chips=f?'<div class="ost-ch"><b>Mobilisé dans nos offres métier</b>'+REL[i].map(function(j){return '<span>'+esc(SN(j))+'</span>'}).join('')+'</div>':'<div class="ost-ch"><b>S’appuie sur ces building blocks</b>'+REL[i].map(function(j){return '<span>'+esc(SN(j))+'</span>'}).join('')+'</div><div class="ost-ch ex"><b>Expertises</b>'+v.e.map(function(k){return '<span>'+esc(X[k])+'</span>'}).join('')+'</div><div class="ost-ch"><b>Modèles opératoires</b>'+v.m.map(function(m){return '<span>'+esc(m)+'</span>'}).join('')+'</div>';
+ return '<li class="ost-it next" style="--k:'+i+'" data-i="'+i+'"><button type="button" class="ost-hd" aria-label="Offre '+(i+1)+' : '+esc(o.t)+'"><span class="ost-n"><span>'+(i+1)+'</span></span><span class="ost-t"><small>'+(f?'Building block':'Offre métier')+'</small>'+esc(o.t)+'</span></button><div class="ost-bd"><div><p>'+esc(f?o.p:v.l)+'</p>'+chips+'<button type="button" class="ost-go">Découvrir l’offre</button></div></div></li>'}).join('');
 var items=[].slice.call(list.children);
 /* pyramide */
 var h='<defs><linearGradient id="p9g" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#EE2238"/><stop offset="1" stop-color="#BF1D67"/></linearGradient></defs>';
 for(var k=0;k<N;k++){var y0=TOP+k*H,y1=y0+H-GAP,ym=(y0+y1)/2,pts=[[AX,y0],[AX-xw(y0),y0],[AX-xw(y1),y1],[AX,y1]].map(function(q){return q[0].toFixed(1)+','+q[1].toFixed(1)}).join(' ');
  h+='<g class="p2g" data-k="'+k+'"><polygon class="p2t" points="'+pts+'"/><circle class="p2c" cx="'+(AX+36)+'" cy="'+ym.toFixed(1)+'" r="17"/><text class="p2n" x="'+(AX+36)+'" y="'+(ym+1).toFixed(1)+'">'+(k+1)+'</text></g>'}
 var ya=TOP+2.5*H,ys=TOP+7*H;
+(function(){function br(a,b,t){var y0=TOP+a*H+4,y1=TOP+b*H-GAP-4,ym=(y0+y1)/2;h+='<g class="p9br"><line x1="10" y1="'+y0+'" x2="10" y2="'+y1+'"/><text transform="translate(26 '+ym.toFixed(1)+') rotate(-90)" text-anchor="middle">'+t+'</text></g>'}br(0,4,'OFFRES MÉTIER');br(4,9,'BUILDING BLOCKS')})();
 h+='<g id="p9lab"></g>';svg.innerHTML=h;
 var gs=[].slice.call(svg.querySelectorAll('g.p2g')),lab=document.getElementById('p9lab');
 function lines(i){var s=SN(i);return s.length<=16?[s]:T[i].s.split('|')}
@@ -3311,14 +3313,14 @@ function goTo(i){if(innerWidth<=900){items[i].scrollIntoView({behavior:'smooth',
  var span=sec.offsetHeight-innerHeight,y=sec.getBoundingClientRect().top+scrollY+span*((i+.5)/N);scrollTo({top:y,behavior:'smooth'})}
 svg.addEventListener('click',function(e){var g=e.target.closest('[data-k]');if(g)goTo(+g.dataset.k)});
 (function(){var pv=document.getElementById('p9-prev'),nx=document.getElementById('p9-next');if(pv)pv.addEventListener('click',function(){goTo(Math.max(0,cur-1))});if(nx)nx.addEventListener('click',function(){goTo(Math.min(N-1,cur+1))})})();
-items.forEach(function(el,i){el.addEventListener('click',function(e){if(e.target.closest('.ost-go'))return;if(innerWidth<=900||el.classList.contains('on')){var g=el.querySelector('.ost-go');g._from=el;if(window.odOpen)window.odOpen(i,g);return}goTo(i)});
- el.querySelector('.ost-go').addEventListener('click',function(e){e.stopPropagation();var b=this;b._from=el;if(window.odOpen)window.odOpen(i,b)})});
+items.forEach(function(el,i){el.addEventListener('click',function(e){if(e.target.closest('.ost-go'))return;if(innerWidth<=900||el.classList.contains('on')){var g=el.querySelector('.ost-go');g._from=el;if(window.odOpen)window.odOpen(ORD[i],g);return}goTo(i)});
+ el.querySelector('.ost-go').addEventListener('click',function(e){e.stopPropagation();var b=this;b._from=el;if(window.odOpen)window.odOpen(ORD[i],b)})});
 var tick=false;
 function upd(){tick=false;var r=sec.getBoundingClientRect(),span=sec.offsetHeight-innerHeight;
  if(innerWidth<=900){var m=0;items.forEach(function(el,k){if(el.getBoundingClientRect().top<=innerHeight*.55)m=k});set(m);return}
  var p=Math.min(.999,Math.max(0,-r.top/span));set(Math.floor(p*N))}
 addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(upd)}},{passive:true});addEventListener('resize',upd);set(0);upd();
-(function(){var m=(window.__hash0||location.hash).match(/^#offre-([1-9])$/);if(!m)return;var i=+m[1]-1;
+(function(){var m=(window.__hash0||location.hash).match(/^#offre-([1-9])$/);if(!m)return;var i=INV[+m[1]-1];
  function go(){if(innerWidth<=900){set(i);items[i].scrollIntoView({block:'center'});return}var span=sec.offsetHeight-innerHeight,y=sec.getBoundingClientRect().top+scrollY+span*((i+.5)/N);scrollTo({top:y,behavior:'instant'});set(i)}
  if(document.readyState==='complete'){setTimeout(go,50);setTimeout(go,400)}else addEventListener('load',function(){setTimeout(go,50);setTimeout(go,400)})})();
 })();</script>
