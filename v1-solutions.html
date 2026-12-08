@@ -3139,6 +3139,13 @@ html:not([data-theme="dark"]) .ost-it.on .ost-n span{color:#bf1d67 !important}
 .pyr-card ul{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:8px}
 .pyr-card li{position:relative;padding-left:18px;font-size:clamp(15px,1.25vw,17px);line-height:1.4}
 .pyr-card li::before{content:"";position:absolute;left:0;top:.55em;width:7px;height:7px;border-radius:50%;background:#fff}
+.pyr-card{min-height:440px}.pyr-card ul{margin-top:14px}
+.pc-ch{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}.pc-ch b{width:100%;font:700 11px var(--display,inherit);letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.88)}
+.pc-ch span,.pc-jump{border:1px solid rgba(255,255,255,.45);background:rgba(255,255,255,.16);border-radius:999px;padding:5px 12px;font:600 13px var(--display,inherit);color:#fff}
+.pc-jump{cursor:pointer}.pc-jump:hover{background:#fff;color:#bf1d67}
+.pc-go{align-self:flex-start;margin-top:18px;padding:10px 18px;border-radius:999px;border:0;background:#fff;color:#0b0f19;font:700 14px/1 var(--display,inherit);cursor:pointer}.pc-go:hover{background:#ffe1e6}
+.pyr-t.rel{stroke:#fff;stroke-width:2.2;stroke-dasharray:none}.pyr-l.rel{fill:#fff;font-weight:700}.pyr-ld.rel{stroke:#fff;stroke-dasharray:none}
+html:not([data-theme="dark"]) .pyr-t.rel{stroke:#E2001A}html:not([data-theme="dark"]) .pyr-l.rel{fill:#E2001A}html:not([data-theme="dark"]) .pyr-ld.rel{stroke:#E2001A}
 .pyr-nav{display:flex;align-items:center;gap:10px;margin-top:auto;padding-top:24px}
 .pyr-nav button{width:40px;height:40px;border-radius:50%;border:1.5px solid rgba(255,255,255,.7);background:transparent;color:#fff;font:700 16px/1 var(--display,inherit);cursor:pointer}
 .pyr-nav button:hover:not(:disabled){background:#fff;color:#bf1d67}.pyr-nav button:disabled{opacity:.35;cursor:default}
@@ -3190,6 +3197,12 @@ var T=[
 {t:"Data-driven Organization",s:"Data-driven|Organization",c:["Master Data (gouvernance)","Fresh Data (temps réel)","Trusted Data (sécurisation)"]},
 {t:"Cloud Forge",s:"Cloud Forge|From strategy to value",c:["Valoriser les services cloud","Approche “BizDevOps” (Strat. métier / Tech / Exécution)"]},
 {t:"Valorisation du Legacy",s:"Valorisation|du Legacy",c:["Maîtriser l’existant (sécurisation, refactoring)","Moderniser (refacto, refontes)"]}];
+var X=["Agentic systems","Architectures modernes","Software Excellence","Data & IA","Infrastructures & Cloud","Product design & mgmt","Delivery Management","Conduite du changement"];
+var V=[
+{l:"Déploiement de l’IA dans les applicatifs métier pour accélérer les opérations, améliorer les parcours et générer un impact mesurable.",m:["Diagnostic flash","Cadrage","Solution clés en mains","Régie & renfort","Programmes de transfo pilotés"],e:[0,3,2,5],r:[0,1],k:0},
+{l:"Faire de la data un levier de décision, en maîtrisant la gouvernance, la plateforme et les usages métier.",m:["Diagnostic, audit 360°","Cadrage","Centre de compétences","Expertise ponctuelle et coaching","Programmes de transfo pilotés"],e:[3,1,7],r:[2,3],k:1},
+{l:"S’appuyer sur les services Cloud pour gagner en agilité, résilience et maîtrise des coûts, du cadrage à l’industrialisation.",m:["Diagnostic flash","Cadrage","Solution clés en mains","Centre de services","Régie & renfort"],e:[4,1,6],r:[2,4],k:2},
+{l:"Valoriser le legacy, rationaliser les architectures et moderniser étape par étape un SI plus simple, performant et durable.",m:["Diagnostic, audit 360°","Cadrage","Solution clés en mains","Régie & renfort","Programmes de transfo pilotés"],e:[1,2,6,7],r:[0,1],k:3}];
 var sec=document.getElementById('pyr-track'),list=document.getElementById('pyr-list'),svg=document.getElementById('pyr-svg');if(!sec||!list||!svg)return;
 function esc(x){return x.replace(/&/g,'&amp;')}
 list.innerHTML=T.map(function(o,i){var f=i<5;return '<li class="ost-it next" style="--k:'+i+'" data-i="'+i+'"><button type="button" class="ost-hd" aria-label="'+(i+1)+' : '+esc(o.t)+'"><span class="ost-n"><span>'+(i+1)+'</span></span><span class="ost-t"><small>'+(f?'Accélérateur':'Offre de valeur · socle')+'</small>'+esc(o.t)+'</span></button><div class="ost-bd"><div>'+(o.p?'<p>'+esc(o.p)+'</p>':'<div class="ost-ch"><b>Nos axes</b>'+o.c.map(function(c){return '<span>'+esc(c)+'</span>'}).join('')+'</div>')+'</div></div></li>'}).join('');
@@ -3204,14 +3217,19 @@ for(var k=0;k<9;k++){var y0=TOP+k*H,y1=y0+H-G,a=hw(y0),b=hw(y1),f=k>=5;
 var wy=TOP+5*H-G/2;
 h+='<line class="pyr-wl" x1="0" y1="'+wy+'" x2="640" y2="'+wy+'"/><text class="pyr-cap" x="4" y="'+(wy-10)+'">Accélérateurs</text><text class="pyr-cap u" x="4" y="'+(wy+20)+'">Socle</text>';
 svg.innerHTML=h;
+var REL=T.map(function(_,i){if(i>=5)return V[i-5].r.slice();var a=[];V.forEach(function(v,j){if(v.r.indexOf(i)>-1)a.push(j+5)});return a});
 var gs=[].slice.call(svg.querySelectorAll('g[data-k]')),card=document.getElementById('pyr-card');
 var cur=-1;
-function render(i){var o=T[i],f=i<5;card.innerHTML='<small>'+(f?'Accélérateur':'Offre de valeur · socle')+' · '+(i+1)+' / 9</small><h3>'+esc(o.t)+'</h3>'+(o.s.indexOf('|')>0&&o.s.split('|')[1].indexOf('strategy')>-1?'<div class="pc-sub">From strategy to value</div>':'')+(o.p?'<p>'+esc(o.p)+'</p>':'<ul>'+o.c.map(function(c){return '<li>'+esc(c)+'</li>'}).join('')+'</ul>')+'<div class="pyr-nav"><button type="button" data-d="-1" aria-label="Précédent"'+(i?'':' disabled')+'>↑</button><button type="button" data-d="1" aria-label="Suivant"'+(i<8?'':' disabled')+'>↓</button><span>'+(i<5?'ENABLER':'SOCLE')+'</span></div>'}
+function chips(label,arr,btn){return '<div class="pc-ch"><b>'+label+'</b>'+arr.map(function(c){return btn?'<button type="button" class="pc-jump" data-j="'+c[1]+'">'+esc(c[0])+'</button>':'<span>'+esc(c)+'</span>'}).join('')+'</div>'}
+function render(i){var o=T[i],f=i<5,v=f?null:V[i-5],h='<small>'+(f?'Accélérateur':'Offre de valeur · socle')+' · '+(i+1)+' / 9</small><h3>'+esc(o.t)+'</h3>';
+ if(f){h+='<p>'+esc(o.p)+'</p>'+chips('Mobilisé dans nos offres',REL[i].map(function(j){return [T[j].t,j]}),true)}
+ else{h+='<p>'+esc(v.l)+'</p><ul>'+o.c.map(function(c){return '<li>'+esc(c)+'</li>'}).join('')+'</ul>'+chips('Accélérateurs mobilisés',REL[i].map(function(j){return [T[j].t,j]}),true)+chips('Modèles opératoires',v.m)+'<button type="button" class="pc-go" data-k="'+v.k+'">Découvrir l’offre</button>'}
+ h+='<div class="pyr-nav"><button type="button" data-d="-1" aria-label="Précédent"'+(i?'':' disabled')+'>↑</button><button type="button" data-d="1" aria-label="Suivant"'+(i<8?'':' disabled')+'>↓</button><span>'+(f?'ENABLER':'SOCLE')+'</span></div>';card.innerHTML=h}
 function set(i){if(i===cur)return;cur=i;
  items.forEach(function(el,k){el.classList.toggle('on',k===i);el.classList.toggle('done',k<i);el.classList.toggle('next',k>i)});
- gs.forEach(function(g,k){g.setAttribute('aria-pressed',k===i);[].forEach.call(g.children,function(c){c.classList.add('b');c.classList.toggle('cur',k===i)})});
+ gs.forEach(function(g,k){g.setAttribute('aria-pressed',k===i);[].forEach.call(g.children,function(c){c.classList.add('b');c.classList.toggle('cur',k===i);c.classList.toggle('rel',REL[i].indexOf(k)>-1)})});
  render(i)}
-card.addEventListener('click',function(e){var b=e.target.closest('button[data-d]');if(b)set(Math.max(0,Math.min(8,cur+ +b.dataset.d)))});
+card.addEventListener('click',function(e){var b=e.target.closest('button[data-d]');if(b){set(Math.max(0,Math.min(8,cur+ +b.dataset.d)));return}var j=e.target.closest('.pc-jump');if(j){set(+j.dataset.j);return}var g=e.target.closest('.pc-go');if(g&&window.odOpen){g._from=g;window.odOpen(+g.dataset.k,g)}});
 gs.forEach(function(g,i){g.setAttribute('role','button');g.setAttribute('tabindex','0');g.setAttribute('aria-label',(i+1)+' : '+T[i].t);g.addEventListener('click',function(){set(i)});g.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();set(i)}else if(e.key==='ArrowDown'||e.key==='ArrowRight'){e.preventDefault();gs[Math.min(8,i+1)].focus();set(Math.min(8,i+1))}else if(e.key==='ArrowUp'||e.key==='ArrowLeft'){e.preventDefault();gs[Math.max(0,i-1)].focus();set(Math.max(0,i-1))}})});
 var tick=false;
 function upd(){tick=false;if(innerWidth>900)return;var m=0;items.forEach(function(el,k){if(el.getBoundingClientRect().top<=innerHeight*.55)m=k});set(m)}
