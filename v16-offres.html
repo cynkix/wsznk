@@ -3550,7 +3550,7 @@ function mini(o){return window.miniPyr?window.miniPyr(o):''}
 var fm=document.getElementById('f4-m'),curM=-1;
 if(fm){fm.classList.add('f4-md');fm.innerHTML='<ul class="f4-ml">'+MS.map(function(t,i){return '<li><button type="button" class="f4-mi" data-m="'+i+'" aria-pressed="false"><i>'+(i+1)+'</i><span><b>'+esc(t)+'</b><em>'+esc(MD[i][0])+'</em></span></button></li>'}).join('')+'</ul><article class="f4-mp" id="f4-mp" aria-live="polite"></article>'}
 function selM(i,scroll){if(!fm||i<0||i>6)return;curM=i;[].forEach.call(fm.querySelectorAll('.f4-mi'),function(b,k){b.classList.toggle('on',k===i);b.setAttribute('aria-pressed',k===i?'true':'false')});var m=MD[i],p=document.getElementById('f4-mp');
- p.innerHTML='<p class="f4-pe">'+esc(m[0])+'</p><h4>'+esc(MS[i])+'</h4><p class="f4-pg">'+esc(m[1])+'</p><p class="f4-pd">'+esc(m[2])+'</p><div class="f4-pc"><div><b>Livrables</b><ul>'+m[3].map(function(l){return '<li>'+esc(l)+'</li>'}).join('')+'</ul></div><div><b>Quand l’activer ?</b><p>'+esc(m[4])+'</p></div></div><div class="f4-po"><div class="mp">'+mini(m[5])+'</div><div><b>Offres métier concernées</b><span>'+m[5].map(function(j){return esc(PN[j])}).join(' · ')+'</span><div style="margin-top:6px"><em class="mp-k on" style="font-style:normal">Offre concernée</em><em class="mp-k rel" style="font-style:normal">Building block lié</em></div></div></div>';
+ p.innerHTML='<p class="f4-pe">'+esc(m[0])+'</p><h4>'+esc(MS[i])+'</h4><p class="f4-pg">'+esc(m[1])+'</p><p class="f4-pd">'+esc(m[2])+'</p><div class="f4-pc"><div><b>Livrables</b><ul>'+m[3].map(function(l){return '<li>'+esc(l)+'</li>'}).join('')+'</ul></div><div><b>Quand l’activer ?</b><p>'+esc(m[4])+'</p></div></div>';
  if(scroll&&innerWidth<900)p.scrollIntoView({block:'nearest',behavior:'smooth'})}
 if(fm)fm.addEventListener('click',function(e){var b=e.target.closest('.f4-mi');if(b)selM(+b.dataset.m,true)});
 window.f4Model=function(i){selM(i,false);var h=document.querySelector('.f4-s[data-s="m"] .f4-h');if(h){var g=h.nextElementSibling;scrollTo({top:h.getBoundingClientRect().top+scrollY-(window.f4Off?window.f4Off():150),behavior:'smooth'})}};
@@ -3583,7 +3583,6 @@ function render(k,i){var c=CFG[k],d=D[c.idx[i]],x=DX[d.t]||{sig:[],q:'',par:[]},
   :'<div><b>'+esc(c0.h)+'</b><ul>'+c0.p.map(function(t){return '<li>'+esc(t)+'</li>'}).join('')+'</ul></div>';
  var right=x.sig&&x.sig.length?'<div><b>Quand nous solliciter</b><ul>'+x.sig.map(function(t){return '<li>'+esc(t)+'</li>'}).join('')+'</ul></div>':'';
  var h='<p class="f4-pe">'+c.eb+' · '+String(i+1).padStart(2,'0')+' / 0'+c.n+'</p><h4>'+esc(d.t)+'</h4><p class="f4-pd f4-pd1">'+esc(d.lead)+'</p><div class="f4-pc">'+left+right+'</div>';
- if(k==='a')h+=chips('Offres métier concernées',d.r);
  if(x.q)h+='<blockquote class="f4-q">'+esc(x.q)+'</blockquote>';
  return h}
 function sel(k,i,scroll){var host=document.getElementById(CFG[k].id);if(!host||i<0||i>=CFG[k].idx.length)return;cur[k]=i;
@@ -3599,5 +3598,6 @@ window.f4Pick=function(k,i){sel(k,i,false);var h=document.querySelector('.f4-s[d
 })();</script>
 <script id="offre-hash">(function(){var m=(window.__hash0||location.hash).match(/^#(offre|modele|expertise)-(\d+)$/);if(!m)return;var n=+m[2],t=0,i=m[1]==='offre'?n-1:m[1]==='modele'?8+n:15+n;
 function go(){if(m[1]==='modele'&&window.f4Model){window.f4Model(n-1);return}if(m[1]==='expertise'){var c=document.getElementById('exp-'+n);if(c){c.scrollIntoView({block:'center',behavior:'smooth'});c.classList.add('hl');setTimeout(function(){c.classList.remove('hl')},2200);return}}if(m[1]==='offre'&&window.f4Pick){if(n<=5)window.f4Pick('a',n-1);else window.f4Pick('p',n-6);return}if(++t<20)setTimeout(go,150)}
-if(document.readyState==='complete')setTimeout(go,250);else addEventListener('load',function(){setTimeout(go,250)})})();</script>
+function go2(){go();setTimeout(function(){if(scrollY<400)go()},1100)}
+if(document.readyState==='complete')setTimeout(go2,250);else addEventListener('load',function(){setTimeout(go2,250)})})();</script>
 </body></html>
