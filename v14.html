@@ -103,6 +103,7 @@ html[data-theme="dark"] .sv .ai-k{fill:#D58BF7}
 .ov .sys-edges path{stroke:rgba(226,0,26,.28);stroke-width:1.2;opacity:1 !important}
 .ov-cap{margin:12px 0 0;text-align:center;font:500 12px var(--display,inherit);color:#6B7183}
 html[data-theme="dark"] .ov-n{background:#161A24;border-color:rgba(255,255,255,.16);color:#fff}html[data-theme="dark"] .ov-cap{color:#9AA4B8}
+.ov-n span{min-width:0}.ov-n b{display:block;font-weight:700}.ov-n em{display:block;margin-top:2px;font:500 10.5px/1.3 var(--body,inherit);font-style:normal;color:#5B6475}.ov-n:hover em{color:inherit}.ov-n[data-t="p"],.ov-n[data-t="a"]{min-height:44px}html[data-theme="dark"] .ov-n em{color:#aab1c0}
 @media(max-width:860px){.ov .sys-cols{grid-template-columns:minmax(0,1fr) !important}.ov .sys-col ul,.ov .sys-col[data-c="x"] ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.ov .sys-col[data-c="p"] ul{grid-template-columns:minmax(0,1fr)}.ov .sys-edges{display:none}}
 @media(max-width:560px){.ov .sys-col ul,.ov .sys-col[data-c="x"] ul{grid-template-columns:minmax(0,1fr)}}
 </style>
@@ -3656,8 +3657,9 @@ var cols=document.getElementById('sys-cols'),card=document.getElementById('sys-c
 function lk(h,t,n,x){return '<li><a class="ov-n" data-t="'+t+'" data-k="'+t+n+'" href="v14-offres.html#'+h+'">'+x+'</a></li>'}
 function col(c,ti,items){return '<div class="sys-col" data-c="'+c+'"><p class="sys-ch"><b>'+ti+'</b></p><ul>'+items+'</ul></div>'}
 var hp='',ha='',hm='',hx='';
-V.forEach(function(v,j){hp+=lk('offre-'+(j+6),'p',j,'<i>'+(j+1)+'</i><span>'+esc(T[j+5].t)+'</span>')});
-for(var i=0;i<5;i++)ha+=lk('offre-'+(i+1),'a',i,'<i>'+(i+5)+'</i><span>'+esc(T[i].t)+'</span>');
+var BL=["Conception, analyse de code, test, documentation…","Accélération du produit par les usages et la valeur","Petites équipes expertes, rapides et autonomes","Infra as a service, portail, self-service, automatisation","Mesure, DORA, amélioration continue"];
+V.forEach(function(v,j){hp+=lk('offre-'+(j+6),'p',j,'<i>'+(j+1)+'</i><span><b>'+esc(T[j+5].t)+'</b><em>'+esc(T[j+5].c.slice(0,2).join(' · '))+'</em></span>')});
+for(var i=0;i<5;i++)ha+=lk('offre-'+(i+1),'a',i,'<i>'+(i+5)+'</i><span><b>'+esc(T[i].t)+'</b><em>'+esc(BL[i])+'</em></span>');
 MS.forEach(function(m,i){hm+=lk('modele-'+(i+1),'m',i,'<span>'+esc(m)+'</span>')});
 X.forEach(function(x,i){hx+=lk('expertise-'+(i+1),'x',i,'<span>'+esc(x)+'</span>')});
 cols.innerHTML=col('p','Offres métier',hp)+col('a','Building blocks',ha)+col('m','Modèles opératoires',hm)+col('x','Expertises',hx);

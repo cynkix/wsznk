@@ -3439,7 +3439,7 @@ function nb(j){var r=[];A_of(j).forEach(function(a){r.push('a'+a)});M_of(j).forE
 function ps_of(k){var t=k[0],i=+k.slice(1);return t==='a'?P_of_a(i):t==='m'?MO[i]:X[i][1]}
 function node(t,i){var k=t+i,o='<li><button type="button" class="nd" data-t="'+t+'" data-i="'+i+'" data-k="'+k+'">';
  if(t==='p')return o+'<i>'+(i+1)+'</i><span><b>'+esc(T[i+5].t)+'</b><em>'+esc(T[i+5].c.slice(0,2).join(' · '))+'</em></span></button></li>';
- if(t==='a')return o+'<i>'+(i+5)+'</i><span><b>'+esc(T[i].t)+'</b></span></button></li>';
+ if(t==='a')return o+'<i>'+(i+5)+'</i><span><b>'+esc(T[i].t)+'</b><em>'+esc(["Conception, analyse de code, test, documentation…","Accélération du produit par les usages et la valeur","Petites équipes expertes, rapides et autonomes","Infra as a service, portail, self-service, automatisation","Mesure, DORA, amélioration continue"][i])+'</em></span></button></li>';
  if(t==='m')return o+'<span><b>'+esc(MS[i])+'</b></span></button></li>';
  return o+'<span><b>'+esc(X[i][0])+'</b></span></button></li>'}
 function col(c,ti,t,n){var h='';for(var i=0;i<n;i++)h+=node(t,i);return '<div class="sys-col" data-c="'+c+'"><p class="sys-ch"><b>'+ti+'</b></p><ul>'+h+'</ul></div>'}
