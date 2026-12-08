@@ -1898,7 +1898,7 @@ main h2{font-size:clamp(30px,3.4vw,44px) !important;font-weight:600 !important;l
 </div></section>
 
 <section class="ost pyr" id="pyramide" aria-labelledby="pyr-t">
-<div class="wrap ost-intro"><span class="ost-eb">Des solutions sur mesure, construites, exécutées et pilotées ensemble</span><h2 id="pyr-t">Le client n’en voit que <em>le sommet</em> de la pyramide.</h2><p>Neuf solutions s’empilent : cinq fondations que nous construisons avec vos équipes, puis quatre offres de valeur, visibles par le métier.</p></div>
+<div class="wrap ost-intro"><span class="ost-eb">Des solutions sur mesure, construites, exécutées et pilotées ensemble</span><h2 id="pyr-t">Le client n’en voit que <em>le sommet</em> de la pyramide.</h2><p>Neuf blocs s’empilent : cinq solutions au sommet, visibles par le métier, qui reposent sur quatre offres de valeur et toute l’ingénierie technique.</p></div>
 <div class="ost-track pyr-track" id="pyr-track"><div class="ost-stick"><div class="wrap ost-grid">
 <ol class="ost-list" id="pyr-list"></ol>
 <div class="pyr-dial" aria-hidden="true"><svg id="pyr-svg" viewBox="0 0 640 600"></svg></div>
@@ -3135,7 +3135,7 @@ html:not([data-theme="dark"]) .ost-it.on .ost-n span{color:#bf1d67 !important}
 .pyr-t{fill:none;stroke:rgba(255,255,255,.2);stroke-width:1.2;stroke-dasharray:3 5;transition:fill .5s,stroke .5s}
 .pyr-t.b.f{fill:rgba(255,255,255,.16);stroke:rgba(255,255,255,.34);stroke-dasharray:none}
 .pyr-t.b.v{fill:#ee2238;stroke:none}
-.pyr-t.cur{fill:url(#pyrg);stroke:none;filter:drop-shadow(0 0 12px rgba(238,34,56,.6))}
+.pyr-t.b.f.cur,.pyr-t.cur{fill:url(#pyrg);stroke:none;filter:drop-shadow(0 0 12px rgba(238,34,56,.6))}
 .pyr-n{fill:#fff;font:700 15px var(--display,inherit);text-anchor:middle;dominant-baseline:central;opacity:.35;pointer-events:none;transition:opacity .4s}
 .pyr-n.b{opacity:.85}.pyr-n.cur{opacity:1}
 .pyr-l{fill:#7e879a;font:600 13.5px var(--display,inherit);transition:fill .4s}
@@ -3143,7 +3143,7 @@ html:not([data-theme="dark"]) .ost-it.on .ost-n span{color:#bf1d67 !important}
 .pyr-ld{stroke:rgba(255,255,255,.16);stroke-width:1;stroke-dasharray:2 4;transition:stroke .4s}
 .pyr-ld.cur{stroke:#ff5a70;stroke-dasharray:none}
 .pyr-wl{stroke:#ff5a70;stroke-width:1.4;stroke-dasharray:6 6;opacity:.8}
-.pyr-cap{fill:#ff7b8e;font:700 11px var(--display,inherit);letter-spacing:.16em;text-transform:uppercase}
+.pyr-cap{fill:#ff7b8e;font:700 10px var(--display,inherit);letter-spacing:.08em;text-transform:uppercase}
 .pyr-cap.u{fill:#8e97aa}
 .pyr g[data-k]{cursor:pointer}
 html:not([data-theme="dark"]) .pyr-t{stroke:rgba(11,15,25,.2)}
@@ -3177,17 +3177,17 @@ var T=[
 {t:"Valorisation du Legacy",s:"Valorisation|du Legacy",c:["Maîtriser l’existant (sécurisation, refactoring)","Moderniser (refacto, refontes)"]}];
 var sec=document.getElementById('pyr-track'),list=document.getElementById('pyr-list'),svg=document.getElementById('pyr-svg');if(!sec||!list||!svg)return;
 function esc(x){return x.replace(/&/g,'&amp;')}
-list.innerHTML=T.map(function(o,i){var f=i<5;return '<li class="ost-it next" style="--k:'+i+'" data-i="'+i+'"><button type="button" class="ost-hd" aria-label="'+(i+1)+' : '+esc(o.t)+'"><span class="ost-n"><span>'+(i+1)+'</span></span><span class="ost-t"><small>'+(f?'Fondation':'Offre de valeur')+'</small>'+esc(o.t)+'</span></button><div class="ost-bd"><div>'+(o.p?'<p>'+esc(o.p)+'</p>':'<div class="ost-ch"><b>Nos axes</b>'+o.c.map(function(c){return '<span>'+esc(c)+'</span>'}).join('')+'</div>')+'</div></div></li>'}).join('');
+list.innerHTML=T.map(function(o,i){var f=i<5;return '<li class="ost-it next" style="--k:'+i+'" data-i="'+i+'"><button type="button" class="ost-hd" aria-label="'+(i+1)+' : '+esc(o.t)+'"><span class="ost-n"><span>'+(i+1)+'</span></span><span class="ost-t"><small>'+(f?'Solution':'Offre de valeur')+'</small>'+esc(o.t)+'</span></button><div class="ost-bd"><div>'+(o.p?'<p>'+esc(o.p)+'</p>':'<div class="ost-ch"><b>Nos axes</b>'+o.c.map(function(c){return '<span>'+esc(c)+'</span>'}).join('')+'</div>')+'</div></div></li>'}).join('');
 var items=[].slice.call(list.children);
 var NS='http://www.w3.org/2000/svg',CX=230,TOP=60,BOT=560,H=(BOT-TOP)/9,HW=205,G=3;
 function hw(y){return HW*(y-TOP)/(BOT-TOP)}
 var h='<defs><linearGradient id="pyrg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#EE2238"/><stop offset="1" stop-color="#BF1D67"/></linearGradient></defs>';
-for(var k=0;k<9;k++){var y1=BOT-k*H,y0=y1-H+G,a=hw(y0),b=hw(y1-G*.0),f=k<5;
+for(var k=0;k<9;k++){var y0=TOP+k*H,y1=y0+H-G,a=hw(y0),b=hw(y1),f=k>=5;
  var pts=(CX-a)+','+y0+' '+(CX+a)+','+y0+' '+(CX+b)+','+y1+' '+(CX-b)+','+y1;
  var ym=(y0+y1)/2,rx=CX+hw(ym)+6,lines=T[k].s.split('|');
- h+='<g data-k="'+k+'"><line class="pyr-ld" x1="'+rx+'" y1="'+ym+'" x2="452" y2="'+ym+'"/><polygon class="pyr-t '+(f?'f':'v')+'" points="'+pts+'"/><text class="pyr-n" x="'+CX+'" y="'+(ym+(k==8?10:0))+'">'+(k+1)+'</text><text class="pyr-l" x="460" y="'+(ym+(lines.length>1?-5:1))+'" dominant-baseline="central">'+lines.map(function(l,j){return '<tspan x="460" dy="'+(j?16:0)+'">'+esc(l)+'</tspan>'}).join('')+'</text></g>'}
-var wy=BOT-5*H+G/2-1;
-h+='<line class="pyr-wl" x1="0" y1="'+wy+'" x2="640" y2="'+wy+'"/><text class="pyr-cap" x="4" y="'+(wy-10)+'">Vu par le client</text><text class="pyr-cap u" x="4" y="'+(wy+20)+'">Fondations</text>';
+ h+='<g data-k="'+k+'"><line class="pyr-ld" x1="'+rx+'" y1="'+ym+'" x2="452" y2="'+ym+'"/><polygon class="pyr-t '+(f?'f':'v')+'" points="'+pts+'"/><text class="pyr-n" x="'+CX+'" y="'+(ym+(k==0?10:0))+'">'+(k+1)+'</text><text class="pyr-l" x="460" y="'+(ym+(lines.length>1?-5:1))+'" dominant-baseline="central">'+lines.map(function(l,j){return '<tspan x="460" dy="'+(j?16:0)+'">'+esc(l)+'</tspan>'}).join('')+'</text></g>'}
+var wy=TOP+5*H-G/2;
+h+='<line class="pyr-wl" x1="0" y1="'+wy+'" x2="640" y2="'+wy+'"/><text class="pyr-cap" x="4" y="'+(wy-10)+'">Vu par le client</text><text class="pyr-cap u" x="4" y="'+(wy+20)+'">Ingénierie</text>';
 svg.innerHTML=h;
 var gs=[].slice.call(svg.querySelectorAll('g[data-k]'));
 var cur=-1;
