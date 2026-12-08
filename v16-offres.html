@@ -3574,13 +3574,13 @@ var PN=["AI for Business Performance","Data to Business Value","Cloud Forge – 
 var XP=[[0],[1,2,3],[0,3],[0,1],[2],[0],[2,3],[1,3]];
 function mini(o){return window.miniPyr?window.miniPyr(o):''}
 var fm=document.getElementById('f4-m'),curM=-1;
-if(fm){fm.classList.add('f4-md');fm.innerHTML='<ul class="f4-ml">'+MS.map(function(t,i){return '<li><button type="button" class="f4-mi" data-m="'+i+'" aria-pressed="false"><i class="f4-ic">'+F4IC(F4KEY.m[i])+'</i><span><b>'+esc(t)+'</b><em>'+esc(MD[i][0])+'</em></span><u class="f4-chv">'+F4IC('chev',16)+'</u></button></li>'}).join('')+'</ul><article class="f4-mp" id="f4-mp" aria-live="polite"></article>'}
+if(fm){fm.classList.add('f4-md');fm.innerHTML='<ul class="f4-ml">'+MS.map(function(t,i){return '<li><button type="button" class="f4-mi" data-m="'+i+'" aria-pressed="false"><i class="f4-ic">'+F4IC(F4KEY.m[i])+'</i><span><b>'+esc(t)+'</b></span><u class="f4-chv">'+F4IC('chev',16)+'</u></button></li>'}).join('')+'</ul><article class="f4-mp" id="f4-mp" aria-live="polite"></article>'}
 var RG=[[1,3],[3,6],[8.6,40],[13,52],[52,104],[.2,4],[26,104]],TK=[['1 jour',.2],['1 sem.',1],['1 mois',4.3],['6 mois',26],['2 ans',104]],L0=Math.log10(.2),SP=Math.log10(104)-L0,pvA=0,pvW=4;
 function ps(w){return Math.max(0,Math.min(1,(Math.log10(w)-L0)/SP))*100}
 function scale(i,lab){var a=ps(RG[i][0]),b=ps(RG[i][1]);window.__sc={a:a,w:Math.max(4,b-a)};return '<div class="f4-sc"><div class="f4-sl">Durée<span>'+esc(lab)+'</span></div><div class="f4-st"><i class="f4-sb" style="left:'+pvA+'%;width:'+pvW+'%"></i>'+TK.map(function(t){return '<span style="left:'+ps(t[1])+'%">'+t[0]+'</span>'}).join('')+'</div></div>'}
 function anim(){var b=document.querySelector('#f4-mp .f4-sb'),t=window.__sc;if(!b||!t)return;requestAnimationFrame(function(){requestAnimationFrame(function(){b.style.left=t.a+'%';b.style.width=t.w+'%';pvA=t.a;pvW=t.w})})}
 function selM(i,scroll){if(!fm||i<0||i>6)return;curM=i;[].forEach.call(fm.querySelectorAll('.f4-mi'),function(b,k){b.classList.toggle('on',k===i);b.setAttribute('aria-pressed',k===i?'true':'false')});var m=MD[i],p=document.getElementById('f4-mp');
- p.innerHTML='<p class="f4-pe">'+esc(m[0])+'</p><h4>'+esc(MS[i])+'</h4><p class="f4-pg">'+esc(m[1])+'</p><p class="f4-pd">'+esc(m[2])+'</p><div class="f4-pc"><div><b><span class="f4-ci">'+F4IC('list',20)+'</span>Livrables</b><ul>'+m[3].map(function(l){return '<li>'+esc(l)+'</li>'}).join('')+'</ul></div><div><b><span class="f4-ci">'+F4IC('target',20)+'</span>Quand l’activer ?</b><p>'+esc(m[4])+'</p></div></div>'+scale(i,m[0]);
+ p.innerHTML='<h4>'+esc(MS[i])+'</h4><p class="f4-pg">'+esc(m[1])+'</p><p class="f4-pd">'+esc(m[2])+'</p><div class="f4-pc"><div><b><span class="f4-ci">'+F4IC('list',20)+'</span>Livrables</b><ul>'+m[3].map(function(l){return '<li>'+esc(l)+'</li>'}).join('')+'</ul></div><div><b><span class="f4-ci">'+F4IC('target',20)+'</span>Quand l’activer ?</b><p>'+esc(m[4])+'</p></div></div>'+scale(i,m[0]);
  anim();
  if(scroll&&innerWidth<900)p.scrollIntoView({block:'nearest',behavior:'smooth'})}
 if(fm)fm.addEventListener('click',function(e){var b=e.target.closest('.f4-mi');if(b)selM(+b.dataset.m,true)});
@@ -3684,5 +3684,11 @@ html[data-theme="dark"] .f4-eq .f4-ni{background:rgba(255,255,255,.1);color:#fff
 html[data-theme="dark"] .f4-s[data-s="p"] .f4-h small,html[data-theme="dark"] .f4-s[data-s="a"] .f4-h small,html[data-theme="dark"] .f4-s[data-s="m"] .f4-h small,html[data-theme="dark"] .f4-s[data-s="x"] .f4-h small{color:#fff}
 @media(max-width:900px){.f4-s[data-s="p"] .f4-h,.f4-s[data-s="a"] .f4-h,.f4-s[data-s="m"] .f4-h,.f4-s[data-s="x"] .f4-h{flex-wrap:wrap}.f4-s[data-s="p"] .f4-h small,.f4-s[data-s="a"] .f4-h small,.f4-s[data-s="m"] .f4-h small,.f4-s[data-s="x"] .f4-h small{display:block;flex-basis:100%;margin:4px 0 0;font-size:14px}.f4-s[data-s="p"] .f4-h small::before,.f4-s[data-s="a"] .f4-h small::before,.f4-s[data-s="m"] .f4-h small::before,.f4-s[data-s="x"] .f4-h small::before{display:none}}
 @media(max-width:560px){.f4-s[data-s="p"] .f4-h small,.f4-s[data-s="a"] .f4-h small,.f4-s[data-s="m"] .f4-h small,.f4-s[data-s="x"] .f4-h small{display:block !important}}
+</style>
+<style id="f4-v7f-css">
+.f4-mp h4{font-size:clamp(21px,1.9vw,26px);font-weight:700;letter-spacing:-.01em;margin:0 0 8px}
+.f4-mp .f4-pd1{font-size:clamp(14.5px,1.15vw,16px)}
+.f4-mp .f4-pg{font-size:15px}
+.f4-pc>div>b{font-weight:700;font-size:13px}
 </style>
 </body></html>
