@@ -1888,7 +1888,7 @@ main h2{font-size:clamp(30px,3.4vw,44px) !important;font-weight:600 !important;l
 <div id="ost-track" class="sys"><div class="wrap">
 <header class="sys-hd"><p class="sys-eb">Le système d’offres</p><h2 class="sys-h">Comment nos offres <em>se coordonnent</em></h2><p class="sys-lede">Quatre programmes répondent chacun à un enjeu métier. Cinq accélérateurs, les offres sous-jacentes, leur donnent méthode et vitesse. Les expertises font le lien. Cliquez une offre : le chemin qui la relie au reste du système s’illumine.</p></header>
 <div class="sys-card" id="sys-card"><svg class="sys-edges" id="sys-edges" aria-hidden="true"></svg><div class="sys-cols" id="sys-cols"></div>
-<ul class="sys-key" aria-hidden="true"><li><i class="k0"></i>Sélection</li><li><i class="k1"></i>Liée directement</li><li><i class="k2"></i>Liée par rebond</li></ul></div>
+<ul class="sys-key" aria-hidden="true"><li><i class="k0"></i>Sélection</li><li><i class="k1"></i>Liée directement</li><li><i class="k2"></i>Liée par rebond</li></ul><div class="sys-nav"><button type="button" id="sys-prev" aria-label="Offre précédente">←</button><span id="sys-count" aria-live="polite">6 / 9</span><button type="button" id="sys-next" aria-label="Offre suivante">→</button></div></div>
 <article class="sys-det" id="sys-det" aria-live="polite"></article>
 <a class="sys-next" href="#reponses"><i>2</i>Modèles opératoires <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M8 2v11M3 8.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
 </div></div></section>
@@ -3350,6 +3350,13 @@ addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(u
 .sys-key{list-style:none;margin:20px 0 0;padding:0;display:flex;gap:6px 22px;justify-content:center;flex-wrap:wrap;font:500 12.5px var(--display,inherit);color:#5B6475}
 .sys-key li{display:flex;align-items:center;gap:8px}.sys-key i{width:12px;height:12px;border-radius:4px;border:1.5px solid #E2001A;background:#FFF1F3}
 .sys-key i.k0{background:linear-gradient(135deg,#EE2238,#BF1D67);border-color:transparent}.sys-key i.k2{border-color:#F3B3BD;background:#fff}
+.sys-nav{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:10px}
+.sys-nav button{all:unset;box-sizing:border-box;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;border:1px solid rgba(11,15,25,.22);color:#4B5468;font:600 18px/1 system-ui,sans-serif;cursor:pointer;transition:border-color .2s,color .2s,opacity .2s}
+.sys-nav button:hover,.sys-nav button:focus-visible{border-color:#E2001A;color:#E2001A}
+.sys-nav button:focus-visible{outline:2px solid #E2001A;outline-offset:2px}
+.sys-nav span{min-width:56px;text-align:center;font:600 12px var(--display,inherit);letter-spacing:.08em;color:#6B7385}
+html[data-theme="dark"] .sys-nav button{border-color:rgba(255,255,255,.28);color:#C7CFDD}html[data-theme="dark"] .sys-nav button:hover{border-color:#FF5A70;color:#FF5A70}
+html[data-theme="dark"] .sys-nav span{color:#9AA4B8}
 .sys-det{margin-top:20px;border-radius:28px;color:#fff;background:linear-gradient(86deg,#EE2238 6%,#BF1D67 94%);padding:clamp(24px,3vw,40px);display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,3.4vw,56px);align-items:start;transition:opacity .2s}
 .sys-det.sw{opacity:0}
 .sys-det .eb{margin:0 0 8px;font:700 11.5px var(--display,inherit);letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.85)}
@@ -3430,8 +3437,13 @@ function detail(k){var t=k[0],i=+k.slice(1),eb,ti,d,gs='',cta='';
 function apply(k){var L=levels(k);Object.keys(nodes).forEach(function(n){var b=nodes[n];b.classList.remove('on','l1','l2','dim');b.setAttribute('aria-pressed',n===k?'true':'false');
   if(n===k)b.classList.add('on');else if(L.l1.indexOf(n)>-1)b.classList.add('l1');else if(L.l2.indexOf(n)>-1)b.classList.add('l2');else b.classList.add('dim')});
  svg.classList.add('has');edges.forEach(function(e){var kk=key(e.u,e.v);e.el.setAttribute('class',L.e1[kk]?'e1':L.e2[kk]?'e2':'');if(L.e1[kk]||L.e2[kk])svg.appendChild(e.el)})}
-function set(k,quick){if(k===cur)return;cur=k;apply(k);if(quick||rm){det.innerHTML=detail(k);return}det.classList.add('sw');setTimeout(function(){det.innerHTML=detail(cur);det.classList.remove('sw')},170)}
+function idx(k){var t=k[0],i=+k.slice(1);return t==='a'?i:t==='p'?i+5:-1}
+function keyOf(n){return n<5?'a'+n:'p'+(n-5)}
+function count(k){var n=idx(k),c=document.getElementById('sys-count');if(c)c.textContent=n<0?'Expertise':(n+1)+' / 9'}
+function set(k,quick){if(k===cur)return;cur=k;apply(k);count(k);if(quick||rm){det.innerHTML=detail(k);return}det.classList.add('sw');setTimeout(function(){det.innerHTML=detail(cur);det.classList.remove('sw')},170)}
 function user(k){auto=false;clearInterval(tm);set(k)}
+function step(d){var n=idx(cur);n=n<0?(d>0?0:8):(n+d+9)%9;user(keyOf(n))}
+var pv=document.getElementById('sys-prev'),nx=document.getElementById('sys-next');if(pv)pv.addEventListener('click',function(){step(-1)});if(nx)nx.addEventListener('click',function(){step(1)});
 cols.addEventListener('click',function(e){var b=e.target.closest('.nd');if(b)user(b.dataset.k)});
 det.addEventListener('click',function(e){var g=e.target.closest('[data-go]');if(g){user(g.dataset.go);return}var o=e.target.closest('[data-od]');if(o){o._from=det;if(window.odOpen)window.odOpen(+o.dataset.od,o)}});
 function layout(){draw();if(cur)apply(cur)}
