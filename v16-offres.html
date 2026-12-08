@@ -3583,10 +3583,8 @@ function render(k,i){var c=CFG[k],d=D[c.idx[i]],x=DX[d.t]||{sig:[],q:'',par:[]},
   :'<div><b>'+esc(c0.h)+'</b><ul>'+c0.p.map(function(t){return '<li>'+esc(t)+'</li>'}).join('')+'</ul></div>';
  var right=x.sig&&x.sig.length?'<div><b>Quand nous solliciter</b><ul>'+x.sig.map(function(t){return '<li>'+esc(t)+'</li>'}).join('')+'</ul></div>':'';
  var h='<p class="f4-pe">'+c.eb+' · '+String(i+1).padStart(2,'0')+' / 0'+c.n+'</p><h4>'+esc(d.t)+'</h4><p class="f4-pd f4-pd1">'+esc(d.lead)+'</p><div class="f4-pc">'+left+right+'</div>';
- if(k==='p')h+=chips('Expertises mobilisées',d.c[1]&&d.c[1].p)+chips('Modèles opératoires',d.c[2]&&d.c[2].p);
- else h+=chips('Offres métier concernées',d.r);
+ if(k==='a')h+=chips('Offres métier concernées',d.r);
  if(x.q)h+='<blockquote class="f4-q">'+esc(x.q)+'</blockquote>';
- if(x.par&&x.par.length)h+=chips('Partenaires',x.par);
  return h}
 function sel(k,i,scroll){var host=document.getElementById(CFG[k].id);if(!host||i<0||i>=CFG[k].idx.length)return;cur[k]=i;
  [].forEach.call(host.querySelectorAll('.f4-mi'),function(b,j){b.classList.toggle('on',j===i);b.setAttribute('aria-pressed',j===i?'true':'false')});
