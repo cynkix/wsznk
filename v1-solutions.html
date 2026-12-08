@@ -1887,7 +1887,7 @@ main h2{font-size:clamp(30px,3.4vw,44px) !important;font-weight:600 !important;l
 
 <div class="ost-track pyr9" id="ost-track"><div class="ost-stick"><a class="ost-next" href="#reponses" aria-label="Passer aux modèles opératoires"><i>2</i>Modèles <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M8 2v11M3 8.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a><div class="wrap ost-grid">
 <ol class="ost-list" id="p9-list"></ol>
-<div class="p9-viz"><p class="p9-eb">Où se situe l’impact de cette offre</p><svg id="p9-svg" viewBox="0 0 800 690" role="group" aria-label="Pyramide des neuf offres : l’offre active est en rouge, les offres liées en rose"></svg><ul class="p9-leg" aria-hidden="true"><li><i class="c"></i>Offre active</li><li><i class="r"></i>Offres liées</li><li><i></i>Autres offres</li></ul><div class="p9-nav"><button type="button" id="p9-prev" aria-label="Offre précédente">←</button><span id="p9-count" aria-live="polite">1 / 9</span><button type="button" id="p9-next" class="nx">Suivant<i aria-hidden="true">→</i></button></div></div>
+<div class="p9-viz"><p class="p9-eb">Où se situe l’impact de cette offre</p><svg id="p9-svg" viewBox="0 0 800 690" role="group" aria-label="Pyramide des neuf offres : l’offre active est en rouge, les offres liées en rose"></svg><ul class="p9-leg" aria-hidden="true"><li><i class="c"></i>Offre active</li><li><i class="r"></i>Offres liées</li><li><i></i>Autres offres</li></ul><div class="p9-nav"><button type="button" id="p9-prev" aria-label="Offre précédente">←</button><span id="p9-count" aria-live="polite">1 / 9</span><button type="button" id="p9-next" class="nx" aria-label="Offre suivante">→</button></div></div>
 </div></div></div></section>
 <section class="sx sx2" id="reponses-old" aria-hidden="true" hidden><div class="wrap">
 <div class="sx-pin"><div class="sx-b sx-b1"><h2 id="sx-t" class="sx-h2 rv4">Nos modèles opératoires <em>intègrent</em><br>vos équipes et votre organisation…</h2>
@@ -3224,6 +3224,9 @@ html[data-theme="dark"] .p2l{fill:#E8ECF4}
 .pyr9 .ost-grid{grid-template-columns:minmax(0,440px) minmax(0,1fr) !important;gap:clamp(20px,2.4vw,36px) !important;align-items:center}
 .pyr9 .ost-list{gap:6px}
 .pyr9 .ost-it,.pyr9 .ost-it.on,.pyr9 .ost-it.done,.pyr9 .ost-it.next{border-radius:16px;box-shadow:none;transform:none}
+.pyr9 .ost-it:not(.on){border-color:transparent !important;background:transparent !important;box-shadow:none !important}
+.pyr9 .ost-it:not(.on):hover,.pyr9 .ost-it:not(.on):focus-within{background:rgba(226,0,26,.05) !important}
+html[data-theme="dark"] .pyr9 .ost-it:not(.on):hover,html[data-theme="dark"] .pyr9 .ost-it:not(.on):focus-within{background:rgba(255,90,112,.1) !important}
 .pyr9 .ost-it.done{margin-bottom:-10px}
 .pyr9 .ost-it.done .ost-n::before{content:none !important}.pyr9 .ost-it.done .ost-n span{display:inline !important}
 html .pyr9 .ost-it.done .ost-n{background:transparent !important;border-color:#E2001A !important;color:#E2001A !important}
@@ -3257,6 +3260,7 @@ html[data-theme="dark"] .p9-leg{color:#C7CFDD}
 .p9-nav button{height:30px;min-width:30px;padding:0 12px;border-radius:999px;border:1px solid rgba(11,15,25,.22);background:transparent;color:#4B5468;font:600 12px var(--display,inherit);cursor:pointer;transition:background .2s,color .2s,border-color .2s}
 html[data-theme="dark"] .p9-nav button{border-color:rgba(255,255,255,.28);color:#C7CFDD}
 .p9-nav button.nx{display:inline-flex;align-items:center;gap:6px}
+.p9-nav #p9-prev,.p9-nav #p9-next{width:32px;height:32px;padding:0 !important;font-size:15px !important;line-height:1}
 .p9-nav button.nx i{font-style:normal;color:#E2001A}html[data-theme="dark"] .p9-nav button.nx i{color:#FF5A70}
 .p9-nav button:hover:not(:disabled),.p9-nav button:focus-visible{border-color:#E2001A;color:#E2001A}
 html[data-theme="dark"] .p9-nav button:hover:not(:disabled){border-color:#FF5A70;color:#FF5A70}
