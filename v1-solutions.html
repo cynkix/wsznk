@@ -3151,15 +3151,17 @@ html:not([data-theme="dark"]) .ost-it.on .ost-n span{color:#bf1d67 !important}
 /* pyramide : aplats de couleur, deux faces avant, aucun trait sauf les repères texte */
 .pyr-dial{display:grid;place-items:center;min-width:0}
 .pyr-dial svg{width:100%;max-height:calc(100vh - 140px);height:auto;overflow:visible}
-.pw{stroke:none;transition:fill .35s}
-.pw-a.pw-l{fill:#E2001A}.pw-a.pw-r{fill:#B80016}
-.pw-s.pw-l{fill:#3A4256}.pw-s.pw-r{fill:#272D3D}
-html[data-theme="dark"] .pw-s.pw-l{fill:#4A5470}html[data-theme="dark"] .pw-s.pw-r{fill:#364058}
-.pw.cur.pw-l{fill:url(#pyrgL)}.pw.cur.pw-r{fill:url(#pyrgR)}
-g.cur .pw{filter:drop-shadow(0 0 12px rgba(238,34,56,.55))}
-.pw-nd{fill:#fff;opacity:0;transition:opacity .3s}.pw-nd.cur{opacity:1}
-.pyr-n{fill:#fff;font:700 20px var(--display,inherit);text-anchor:middle;dominant-baseline:central;pointer-events:none}
-.pyr-n.cur{fill:#E2001A}
+.pyr-dial{background:#F4F4F5;border-radius:28px;padding:28px 24px}html[data-theme="dark"] .pyr-dial{background:#161A24}
+.pw{--f:#fff;fill:var(--f);stroke:var(--f);stroke-width:10;stroke-linejoin:round;transition:fill .3s,stroke .3s}
+.pw.pw-r{--f:#fff}
+html[data-theme="dark"] .pw{--f:#2B3347}
+.pyr g[data-k]:hover .pw{--f:#FBEAEC}html[data-theme="dark"] .pyr g[data-k]:hover .pw{--f:#3A4258}
+.pw.rel,.pyr g[data-k]:hover .pw.rel{--f:#F9E3E6}html[data-theme="dark"] .pw.rel{--f:#4A2A33}
+.pw.cur,.pyr g[data-k]:hover .pw.cur,html[data-theme="dark"] .pw.cur{--f:#E2001A}
+.pyr-n{fill:#14171F;font:700 19px var(--display,inherit);text-anchor:middle;dominant-baseline:central;pointer-events:none;transition:fill .3s}
+html[data-theme="dark"] .pyr-n{fill:#E8ECF4}
+.pyr-n.rel{fill:#D81B2F}html[data-theme="dark"] .pyr-n.rel{fill:#FF5A70}
+.pyr-n.cur{fill:#fff}
 .pyr-l{fill:#14171F;font:600 20px var(--display,inherit);transition:fill .3s}
 html[data-theme="dark"] .pyr-l{fill:#E8ECF4}
 .pyr-l.cur{font-weight:800}
@@ -3203,7 +3205,7 @@ var sec=document.getElementById('pyr-track'),list=document.getElementById('pyr-l
 function esc(x){return x.replace(/&/g,'&amp;')}
 list.innerHTML=T.map(function(o,i){var f=i<5;return '<li class="ost-it next" style="--k:'+i+'" data-i="'+i+'"><button type="button" class="ost-hd" aria-label="'+(i+1)+' : '+esc(o.t)+'"><span class="ost-n"><span>'+(i+1)+'</span></span><span class="ost-t"><small>'+(f?'Accélérateur méthodologique':'Programme – Impact Métier')+'</small>'+esc(o.t)+'</span></button><div class="ost-bd"><div>'+(o.p?'<p>'+esc(o.p)+'</p>':'<div class="ost-ch"><b>Nos axes</b>'+o.c.map(function(c){return '<span>'+esc(c)+'</span>'}).join('')+'</div>')+'</div></div></li>'}).join('');
 var items=[].slice.call(list.children);
-var CX=330,TOP=30,BOT=560,W=190,D=52,N=9,GAP=4;
+var CX=330,TOP=30,BOT=560,W=190,D=52,N=9,GAP=16;
 function yc(t){return TOP+t*(BOT-TOP)}
 function pt(t,side){var y=yc(t);return side==='L'?[CX-W*t,y]:side==='R'?[CX+W*t,y]:[CX,y+D*t]}
 function P(a){return a.map(function(p){return p[0].toFixed(1)+','+p[1].toFixed(1)}).join(' ')}
@@ -3211,8 +3213,12 @@ var h='<defs><linearGradient id="pyrgL" x1="0" y1="0" x2="1" y2="1"><stop offset
 var dg=GAP/(BOT-TOP);
 for(var k=0;k<N;k++){var t0=k/N,t1=(k+1)/N-dg,tm=(k+.5)/N,g=k<5?'pw-a':'pw-s',
  fl=[pt(t0,'L'),pt(t0,'F'),pt(t1,'F'),pt(t1,'L')],fr=[pt(t0,'F'),pt(t0,'R'),pt(t1,'R'),pt(t1,'F')],
- ex=pt(tm,'R'),ny=yc(tm)+D*tm,lines=T[k].s.split('|');
- h+='<g data-k="'+k+'"><line class="pyr-ld" x1="'+(ex[0]+8).toFixed(1)+'" y1="'+ex[1].toFixed(1)+'" x2="526" y2="'+ex[1].toFixed(1)+'"/><polygon class="pw pw-l '+g+'" points="'+P(fl)+'"/><polygon class="pw pw-r '+g+'" points="'+P(fr)+'"/><circle class="pw-nd" cx="'+CX+'" cy="'+ny.toFixed(1)+'" r="15"/><text class="pyr-n" x="'+CX+'" y="'+(ny+1).toFixed(1)+'">'+(k+1)+'</text><text class="pyr-l" x="536" y="'+(ex[1]+(lines.length>1?-9:1)).toFixed(1)+'" dominant-baseline="central">'+lines.map(function(l,j){return '<tspan x="536" dy="'+(j?24:0)+'">'+esc(l)+'</tspan>'}).join('')+'</text></g>'}
+ ex=pt(tm,'R'),ny=yc(tm)+D*tm,lines=T[k].s.split('|'),
+ sh=function(q,dx){return q.map(function(p){return p[0]===CX?[p[0]+dx,p[1]]:p})},
+ fl2=sh(fl,-4),fr2=sh(fr,4),
+ nl=CX-W*tm*.5,nr=CX+W*tm*.5,
+ nums=k<2?'<text class="pyr-n" x="'+CX+'" y="'+(ny+1).toFixed(1)+'">'+(k+1)+'</text>':'<text class="pyr-n" x="'+nl.toFixed(1)+'" y="'+(ny-D*tm*.5+1).toFixed(1)+'">'+(k+1)+'</text><text class="pyr-n" x="'+nr.toFixed(1)+'" y="'+(ny-D*tm*.5+1).toFixed(1)+'">'+(k+1)+'</text>';
+ h+='<g data-k="'+k+'"><line class="pyr-ld" x1="'+(ex[0]+8).toFixed(1)+'" y1="'+ex[1].toFixed(1)+'" x2="526" y2="'+ex[1].toFixed(1)+'"/><polygon class="pw pw-l '+g+'" points="'+P(fl2)+'"/><polygon class="pw pw-r '+g+'" points="'+P(fr2)+'"/>'+nums+'<text class="pyr-l" x="536" y="'+(ex[1]+(lines.length>1?-9:1)).toFixed(1)+'" dominant-baseline="central">'+lines.map(function(l,j){return '<tspan x="536" dy="'+(j?24:0)+'">'+esc(l)+'</tspan>'}).join('')+'</text></g>'}
 var ya=yc(2.5/N),ys=yc(7.5/N);
 h+='<rect class="pyr-gb" x="0" y="'+(ya-30)+'" width="5" height="62" rx="2"/><text class="pyr-gt" x="16" y="'+(ya-8)+'">Accélérateurs</text><text class="pyr-gs" x="16" y="'+(ya+16)+'">méthodologiques</text>';
 h+='<rect class="pyr-gb u" x="0" y="'+(ys-34)+'" width="5" height="68" rx="2"/><text class="pyr-gt u" x="16" y="'+(ys-14)+'">Socle</text><text class="pyr-gs" x="16" y="'+(ys+6)+'">Programmes</text><text class="pyr-gs" x="16" y="'+(ys+24)+'">Impact Métier</text>';
