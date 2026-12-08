@@ -1885,6 +1885,7 @@ main h2{font-size:clamp(30px,3.4vw,44px) !important;font-weight:600 !important;l
 <section class="ost" id="offres-pile" aria-labelledby="ost-t">
 <div class="oh" id="oh"><effect-3d-duo id="oh-fx" count="18" speed="1.4" parallax="0.4" beam="7" aria-hidden="true"></effect-3d-duo><h1 id="ost-t">Neuf offres, sept modèles,<br>huit expertises :<br><em>un même système de delivery.</em></h1><p class="oh-p">L’offre dit ce que nous livrons. Le modèle opératoire dit comment nous intégrons vos équipes et votre organisation, et y déployons nos expertises.</p><a class="oh-cta" href="#ost-track" id="oh-cta">Découvrir</a></div>
 
+<div class="wrap p9-hd"><h2>De la stratégie à l’impact métier.</h2><p>Explorez les programmes qui créent de la valeur, puis les accélérateurs qui les rendent possibles.</p></div>
 <div class="ost-track pyr9" id="ost-track"><div class="ost-stick"><a class="ost-next" href="#reponses" aria-label="Passer aux modèles opératoires"><i>2</i>Modèles <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M8 2v11M3 8.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a><div class="wrap ost-grid">
 <ol class="ost-list" id="p9-list"></ol>
 <div class="p9-viz"><p class="p9-eb">Où se situe l’impact de cette offre</p><svg id="p9-svg" viewBox="0 0 800 690" role="group" aria-label="Pyramide des neuf offres : l’offre active est en rouge, les offres liées en rose"></svg><ul class="p9-leg" aria-hidden="true"><li><i class="c"></i>Offre active</li><li><i class="r"></i>Offres liées</li><li><i></i>Autres offres</li></ul><div class="p9-nav"><button type="button" id="p9-prev" aria-label="Offre précédente">←</button><span id="p9-count" aria-live="polite">1 / 9</span><button type="button" id="p9-next" class="nx" aria-label="Offre suivante">→</button></div></div>
@@ -3221,6 +3222,11 @@ html[data-theme="dark"] .p2l{fill:#E8ECF4}
 
 <style id="p9-css">
 .pyr9{height:720vh}
+.p9-hd{text-align:center;padding-top:clamp(36px,6vh,64px);padding-bottom:clamp(8px,2vh,24px)}
+.p9-hd h2{display:block;width:100% !important;max-width:none !important;text-align:center !important;margin:0 !important;font:700 clamp(26px,2.8vw,40px)/1.15 var(--display,inherit) !important;letter-spacing:-.015em !important;color:#E2001A}
+.p9-hd p{margin:8px auto 0 !important;max-width:760px !important;text-align:center;font-size:clamp(14px,1.15vw,16px);line-height:1.4;color:#5B6475}
+html[data-theme="dark"] .p9-hd h2{color:#FF5A70}html[data-theme="dark"] .p9-hd p{color:#aab1c0}
+@media(max-width:900px){.p9-hd h2,.p9-hd p{text-align:left !important;margin-left:0 !important}.p9-hd{padding-bottom:18px}}
 .pyr9 .ost-grid{grid-template-columns:minmax(0,440px) minmax(0,1fr) !important;gap:clamp(20px,2.4vw,36px) !important;align-items:center}
 .pyr9 .ost-list{gap:6px}
 .pyr9 .ost-it,.pyr9 .ost-it.on,.pyr9 .ost-it.done,.pyr9 .ost-it.next{border-radius:16px;box-shadow:none;transform:none}
