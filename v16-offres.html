@@ -3695,4 +3695,17 @@ html[data-theme="dark"] .f4-s[data-s="p"] .f4-h small,html[data-theme="dark"] .f
 .f4-s[data-s="p"] .f4-g,.f4-s[data-s="a"] .f4-g,.f4-s[data-s="m"] .f4-g{margin-bottom:clamp(44px,6vw,84px)}
 @media(max-width:900px){.f4-s[data-s="p"] .f4-g,.f4-s[data-s="a"] .f4-g,.f4-s[data-s="m"] .f4-g{margin-bottom:36px}}
 </style>
+<script id="f4-focus">(function(){
+if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+var gs=[].slice.call(document.querySelectorAll('.f4-s .f4-g'));if(!gs.length)return;
+var tk=0;function cl(v,a,b){return Math.max(a,Math.min(b,v))}
+function upd(){tk=0;var vh=innerHeight,c=vh*.5+30,m=innerWidth<900?.55:1;
+ gs.forEach(function(g){var r=g.getBoundingClientRect();if(r.bottom<-200||r.top>vh+200){return}
+  var d=c<r.top?r.top-c:c>r.bottom?c-r.bottom:0,mid=(r.top+r.bottom)/2;
+  var k=cl(d/(vh*.6),0,1),o=1-k*.72*m,ty=cl((mid-c)*.05,-30,30)*m,sc=1-k*.025*m;
+  g.style.opacity=o.toFixed(3);g.style.transform='translate3d(0,'+ty.toFixed(1)+'px,0) scale('+sc.toFixed(4)+')'})}
+function rq(){if(!tk){tk=1;requestAnimationFrame(upd)}}
+gs.forEach(function(g){g.style.transformOrigin='50% 0';g.style.willChange='opacity,transform'});
+addEventListener('scroll',rq,{passive:true});addEventListener('resize',rq);addEventListener('load',function(){setTimeout(upd,300)});setTimeout(upd,200);
+})();</script>
 </body></html>
