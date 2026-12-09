@@ -3463,15 +3463,15 @@ html[data-theme="dark"] #ct20 .ct-zp{filter:drop-shadow(0 10px 22px rgba(0,0,0,.
 .pyr-cd h4{margin:0;font:700 clamp(21px,2.1vw,28px)/1.15 var(--display,inherit);letter-spacing:-.01em;color:var(--ink,#0B0C10)}
 .pyr-cd p.d{margin:0;font-size:clamp(15px,1.25vw,17px);line-height:1.5;color:var(--muted,#5B6475)}
 .pyr-ch{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;margin-top:auto}
-.pyr-ch b{font:700 10.5px var(--display,inherit);letter-spacing:.14em;text-transform:uppercase;color:#6B7183;margin-right:4px}
-.pyr-ch span{font:600 12px/1 var(--display,inherit);padding:6px 10px;border-radius:999px;border:1px solid var(--ink,#0B0C10);color:var(--ink,#0B0C10)}
+.pyr-ch b{flex:0 0 100%;font:700 10.5px var(--display,inherit);letter-spacing:.14em;text-transform:uppercase;color:#6B7183;margin-right:4px}
+.pyr-ch span{display:inline-flex;align-items:center;gap:8px;font:600 13px/1.2 var(--display,inherit);padding:0 10px 0 0;border:0;border-radius:0;background:none;color:var(--ink,#0B0C10)}.pyr-ch span:before{content:'';flex:none;width:5px;height:5px;border-radius:50%;background:#E2001A}
 .pyr-go{align-self:flex-start;display:inline-flex;align-items:center;gap:10px;margin-top:6px;padding:12px 20px;border-radius:999px;font:600 15px var(--display,inherit);color:#fff;text-decoration:none;background:linear-gradient(86deg,#EE2238 6%,#BF1D67 94%);box-shadow:0 10px 24px -10px rgba(191,29,103,.6);transition:filter .2s}
 .pyr-go:hover{filter:brightness(1.08)}
 html[data-theme="dark"] .pyr-t{fill:rgba(255,255,255,.14)}html[data-theme="dark"] .pyr-t.rel{fill:rgba(255,90,112,.4)}html[data-theme="dark"] .pyr-t.cur{fill:#FF5A70}
 html[data-theme="dark"] .pyr-ls button:hover,html[data-theme="dark"] .pyr-ls .cur button,html[data-theme="dark"] .pyr-ls .rel button{color:#fff}
 html[data-theme="dark"] .pyr-ls .cur button{background:rgba(255,90,112,.12)}
 html[data-theme="dark"] .pyr-cd{background:#14171E}
-html[data-theme="dark"] .pyr-cd h4,html[data-theme="dark"] .pyr-ch span{color:#fff;border-color:rgba(255,255,255,.7)}
+html[data-theme="dark"] .pyr-cd h4,html[data-theme="dark"] .pyr-ch span{color:#fff;border-color:transparent}
 @media(max-width:900px){.sv.v-c .pyr{grid-template-columns:1fr}}
 @media(max-width:520px){.pyr-svg{width:120px}.pyr-pv{--rh:40px}.pyr-ls button{padding:0 4px;gap:8px}}
 @media(prefers-reduced-motion:reduce){.pyr-cd{transition:none}.pyr-t{transition:none}}
