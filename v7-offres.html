@@ -3292,4 +3292,58 @@ new MutationObserver(sync).observe(list,{subtree:true,attributes:true,attributeF
 function go(i){if(i===cur())return;var span=sec.offsetHeight-innerHeight,y=sec.getBoundingClientRect().top+scrollY+span*((i+.5)/4);scrollTo({top:y,behavior:'smooth'})}
 w.addEventListener('click',function(e){var t=e.target.closest('[data-o]');if(t)go(+t.dataset.o)});
 tg.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;dial.setAttribute('data-v',b.dataset.v);[].forEach.call(tg.children,function(x){x.setAttribute('aria-pressed',x===b?'true':'false')})});
+})();</script><style id="dw-css">
+.dw{display:none;width:100%;box-sizing:border-box;padding:34px 34px 26px;margin:0}
+.ost-dial[data-v="dw"]>.dw{display:block}
+.ost-dial[data-v="dw"]>:not(.dw):not(.mxtg){display:none !important}
+.dw-in{animation:dwin .35s ease both}@keyframes dwin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.dw-g{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,2.6vw,40px)}
+.dw-c{padding-top:14px;border-top:1px solid rgba(11,15,25,.12)}
+.dw-c.red{border-top-color:#E2001A}
+.dw-t{display:block;margin:0 0 10px;font:700 11px var(--display,inherit);letter-spacing:.16em;text-transform:uppercase;color:#E2001A}
+.dw-c h3{margin:0 0 12px;font:700 20px/1.2 var(--display,inherit);color:#0b0f19}
+.dw-c ul{list-style:none;margin:0 0 12px;padding:0;display:grid;gap:7px}
+.dw-c li{position:relative;padding-left:18px;font-size:15px;line-height:1.4;color:#1d2433}
+.dw-c li:before{content:"";position:absolute;left:0;top:.55em;width:7px;height:7px;border-radius:50%;background:#E2001A}
+.dw-c p{margin:0;font-size:15px;line-height:1.55;color:#4b5468}
+.dw-r{margin-top:26px;padding-top:14px;border-top:1px solid rgba(11,15,25,.12)}
+.dw-r ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px 24px}
+.dw-r li{position:relative;padding-left:18px;font-size:15px;line-height:1.4;color:#1d2433}
+.dw-r li:before{content:"";position:absolute;left:0;top:.55em;width:7px;height:7px;border-radius:50%;background:#E2001A}
+html[data-theme="dark"] .dw-c h3,html[data-theme="dark"] .dw-c li,html[data-theme="dark"] .dw-r li{color:#e6eaf2}
+html[data-theme="dark"] .dw-c p{color:#c7cfdd}html[data-theme="dark"] .dw-c,html[data-theme="dark"] .dw-r{border-top-color:rgba(255,255,255,.18)}
+html[data-theme="dark"] .dw-t{color:#ff5a70}
+@media(max-width:900px){.dw{display:none !important}}
+</style><script id="dw-js">(function(){
+var dial=document.querySelector('.ost-dial'),list=document.getElementById('ost-list'),tg=document.querySelector('.mxtg');if(!dial||!list||!tg)return;
+var D=[
+{t:"AI for Business Performance",lead:"Déploiement de l’IA dans les applicatifs métier pour accélérer les opérations, améliorer les parcours et générer un impact mesurable.",
+ c:[{tag:"Notre promesse",h:"Mesurer la valeur, pas la vitesse",p:["Time-to-Value","Released Capacity Ratio","Jira"],x:"Les indicateurs suivent la capacité réallouée aux tâches à forte valeur, hors success fee."},
+    {tag:"Nos expertises",h:"Ce que nous mobilisons",p:["Agentic systems","Data & IA","Software Excellence","Product design & management"],x:"Les expertises Zenika réunies autour de l’usage métier."},
+    {tag:"Nos approches opérationnelles",h:"Comment nous intervenons",p:["Diagnostic flash","Cadrage","Solution clés en mains","Régie & renfort","Programmes de transfo pilotés"],x:"Nos approches intègrent vos équipes et votre organisation."}],
+ r:["AI-augmented SDLC","Lean Strike teams"]},
+{t:"Data-driven Organization",lead:"Faire de la data un levier de décision, en maîtrisant la gouvernance, la plateforme et les usages métier. Créer de la valeur et tirer de la valeur.",
+ c:[{tag:"Notre promesse",h:"Org, BU, équipes imbriqués",p:["Gouvernance","Plateforme","Usages métier"],x:"Chaque niveau hérite des règles du niveau supérieur et ajoute les siennes : des données gouvernées, partagées et sécurisées."},
+    {tag:"Nos expertises",h:"Ce que nous mobilisons",p:["Data & IA","Architectures modernes","Organisations, conduite du changement"],x:"Les expertises Zenika réunies autour de vos données."},
+    {tag:"Nos approches opérationnelles",h:"Comment nous intervenons",p:["Diagnostic flash, audit 360°","Cadrage","Centre de compétences","Expertise ponctuelle et coaching","Programmes de transfo pilotés"],x:"Nos approches intègrent vos équipes et votre organisation."}],
+ r:["Platform engineering","Product strategy & discovery"]},
+{t:"Cloud, from strategy to value",lead:"S’appuyer sur les services Cloud pour gagner en agilité, résilience et maîtrise des coûts, du cadrage à l’industrialisation.",
+ c:[{tag:"Notre promesse",h:"Du Nexus jusqu’aux agents",p:["Agilité","Résilience","Maîtrise des coûts"],x:"Le contexte, les droits et l’orchestration circulent jusqu’à l’exécution : stratégie métier, tech et exécution réunies."},
+    {tag:"Nos expertises",h:"Ce que nous mobilisons",p:["Infrastructures & Cloud","Architectures modernes","Delivery Management"],x:"Les expertises Zenika réunies, de la stratégie à l’exécution."},
+    {tag:"Nos approches opérationnelles",h:"Comment nous intervenons",p:["Diagnostic flash","Cadrage","Solution clés en mains","Centre de services","Régie & renfort"],x:"Nos approches intègrent vos équipes et votre organisation."}],
+ r:["Platform engineering","Performance-driven delivery"]},
+{t:"Modernisation des SI",lead:"Valoriser le legacy, rationaliser les architectures et moderniser étape par étape un SI plus simple, performant et durable.",
+ c:[{tag:"Notre promesse",h:"Valorisation du Legacy",p:["Valoriser le legacy","Rationaliser","Étape par étape"],x:"Chaque modernisation passe par la même porte : des contrôles automatiques (tests, scans, schémas), puis la validation d’une personne nommée."},
+    {tag:"Nos expertises",h:"Ce que nous mobilisons",p:["Architectures modernes","Software Excellence","Delivery Management","Organisations, conduite du changement"],x:"Les expertises Zenika réunies autour de votre patrimoine applicatif."},
+    {tag:"Nos approches opérationnelles",h:"Comment nous intervenons",p:["Diagnostic flash, audit 360°","Cadrage","Solution clés en mains","Régie & renfort","Programmes de transfo pilotés"],x:"Nos approches intègrent vos équipes et votre organisation."}],
+ r:["AI-augmented SDLC","Lean Strike teams"]}];
+function esc(x){return x.replace(/&/g,'&amp;').replace(/</g,'&lt;')}
+var w=document.createElement('div');w.className='dw';w.id='dw';dial.appendChild(w);
+var b=document.createElement('button');b.type='button';b.setAttribute('data-v','dw');b.setAttribute('aria-pressed','false');b.textContent='Détail';tg.appendChild(b);
+function ul(a){return '<ul>'+a.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul>'}
+function col(c,k){return '<div class="dw-c"><span class="dw-t">'+esc(c.tag)+'</span><h3>'+esc(c.h)+'</h3>'+ul(c.p)+'<p>'+esc(c.x)+'</p></div>'}
+var shown=-1;
+function render(){var i=-1;[].forEach.call(list.children,function(li,k){if(li.classList.contains('on'))i=k});if(i<0||i===shown)return;shown=i;var d=D[i];
+w.innerHTML='<div class="dw-in">'+'<div class="dw-g">'+col(d.c[0],0)+col(d.c[1],1)+'</div><div class="dw-r"><span class="dw-t">Building blocks associés</span>'+ul(d.r)+'</div></div>'}
+new MutationObserver(render).observe(list,{subtree:true,attributes:true,attributeFilter:['class']});render();
 })();</script></body></html>
