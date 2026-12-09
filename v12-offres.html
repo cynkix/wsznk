@@ -1888,7 +1888,7 @@ main h2{font-size:clamp(30px,3.4vw,44px) !important;font-weight:600 !important;l
 <div class="wrap p9-hd"><h2>4 offres métier, 5 building blocks</h2><p>Les offres métier créent l’impact. Les building blocks les rendent possibles.<br>Explorez l’un, vous voyez l’autre.</p></div>
 <div class="ost-track pyr9" id="ost-track"><div class="ost-stick"><a class="ost-next" href="#reponses" aria-label="Passer aux modèles opératoires"><i>2</i>Modèles <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M8 2v11M3 8.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a><div class="wrap ost-grid">
 <ol class="ost-list" id="p9-list"></ol>
-<div class="p9-viz"><p class="p9-eb">Où se situe l’impact de cette offre</p><svg id="p9-svg" viewBox="0 0 520 556" role="group" aria-label="Demi-pyramide des neuf offres : l’offre active est en rouge, les offres liées en rose"></svg><ul class="p9-leg" aria-hidden="true"><li><i class="c"></i>Offre active</li><li><i class="r"></i>Offres liées</li><li><i></i>Autres offres</li></ul><div class="p9-nav"><button type="button" id="p9-prev" aria-label="Offre précédente">←</button><span id="p9-count" aria-live="polite">1 / 9</span><button type="button" id="p9-next" class="nx" aria-label="Offre suivante">→</button></div></div>
+<div class="p9-viz"><p class="p9-eb">Où se situe l’impact de cette offre</p><svg id="p9-svg" viewBox="0 0 520 556" role="group" aria-label="Demi-pyramide des neuf offres : l’offre active est en rouge, les offres liées en rose"></svg><ul class="p9-leg" aria-hidden="true"><li><i class="c"></i>Sélection</li><li><i class="r"></i>Liés</li><li><i></i>Autres</li></ul><div class="p9-nav"><button type="button" id="p9-prev" aria-label="Offre précédente">←</button><span id="p9-count" aria-live="polite">1 / 9</span><button type="button" id="p9-next" class="nx" aria-label="Offre suivante">→</button></div></div>
 </div></div></div></section>
 <section class="sx sx2" id="reponses-old" aria-hidden="true" hidden><div class="wrap">
 <div class="sx-pin"><div class="sx-b sx-b1"><h2 id="sx-t" class="sx-h2 rv4">Nos modèles opératoires <em>intègrent</em><br>vos équipes et votre organisation…</h2>
@@ -3294,6 +3294,26 @@ html[data-theme="dark"] .p9-nav span{color:#9AA4B8}
 .pyr9 .ost-it.on .ost-bd>div{padding:6px 28px 28px}.pyr9 .ost-it.on .ost-n{width:44px;height:44px;font-size:17px}
 .pyr9 .ost-it.on .ost-ch span{font-size:15.5px !important}.pyr9 .ost-it.on .ost-go{margin-top:18px}
 .p9-eb{display:none}
+.pyr9 .ost-grid{grid-template-columns:minmax(0,.72fr) minmax(0,1.1fr) !important;gap:clamp(24px,3.4vw,56px) !important}
+.pyr9 .p9-viz{padding:14px 14px 10px;border-radius:24px}
+#p9-svg .p2t{fill:#fff !important;stroke:#D5D9E1 !important;stroke-width:1.5px !important;--f:#fff}
+#p9-svg .p2g:hover .p2t:not(.cur){stroke:#14171F !important}
+#p9-svg .p2t.rel{stroke:#E2001A !important;stroke-width:2.5px !important}
+#p9-svg .p2t.cur{fill:#E2001A !important;stroke:#E2001A !important}
+#p9-svg .p2n{text-anchor:start;font-size:15px;fill:#8A91A3;letter-spacing:.06em}#p9-svg .p2n.rel{fill:#E2001A}#p9-svg .p2n.cur{fill:#fff}
+#p9-svg .p2l{fill:#14171F;font-weight:600}#p9-svg .p2l.rel{fill:#E2001A;font-weight:700}#p9-svg .p2l.cur{fill:#fff}
+.p9pl.so{fill:#14171F}.p9cap.bbc{fill:#fff}
+#p9-svg .bb .p2t{fill:#232A3B !important;stroke:#232A3B !important}
+#p9-svg .bb:hover .p2t:not(.cur){fill:#2E374D !important;stroke:#2E374D !important}
+#p9-svg .bb .p2t.rel{stroke:#E2001A !important}#p9-svg .bb .p2t.cur{fill:#E2001A !important;stroke:#E2001A !important}
+#p9-svg .bb .p2l{fill:#fff}#p9-svg .bb .p2l.rel{fill:#fff}#p9-svg .bb .p2n{fill:#9AA4B8}#p9-svg .bb .p2n.rel{fill:#FF5A70}#p9-svg .bb .p2n.cur{fill:#fff}
+html[data-theme="dark"] #p9-svg .p2t{fill:#171C2A !important;stroke:#2B3347 !important}
+html[data-theme="dark"] #p9-svg .p2t.rel{stroke:#FF5A70 !important}html[data-theme="dark"] #p9-svg .p2t.cur{fill:#E2001A !important;stroke:#E2001A !important}
+html[data-theme="dark"] #p9-svg .p2l{fill:#E8ECF4}html[data-theme="dark"] #p9-svg .p2l.rel{fill:#FF5A70}html[data-theme="dark"] #p9-svg .p2l.cur{fill:#fff}
+html[data-theme="dark"] .p9pl.so{fill:#0B0F19}html[data-theme="dark"] #p9-svg .bb .p2t{fill:#1E2433 !important;stroke:#1E2433 !important}
+html[data-theme="dark"] #p9-svg .bb .p2l,html[data-theme="dark"] #p9-svg .bb .p2l.rel{fill:#fff}
+.p9-leg i{background:#fff;border:1.5px solid #D5D9E1}.p9-leg i.r{background:#fff;border:2px solid #E2001A}.p9-leg i.c{background:#E2001A;border-color:#E2001A}
+html[data-theme="dark"] .p9-leg i{background:#171C2A;border-color:#2B3347}html[data-theme="dark"] .p9-leg i.r{background:#171C2A;border-color:#FF5A70}html[data-theme="dark"] .p9-leg i.c{background:#E2001A;border-color:#E2001A}
 }
 </style>
 <script>(function(){var P=window.PYR,sec=document.getElementById('ost-track'),list=document.getElementById('p9-list'),svg=document.getElementById('p9-svg');if(!P||!sec||!list||!svg)return;
@@ -3311,9 +3331,9 @@ var h='<defs><linearGradient id="p9g" x1="0" y1="0" x2="1" y2="0"><stop offset="
 var PX=0,PW=520,GP=8,PAD=8,TH=104;
 function tile(k){var x,y,w;if(k<4){w=(PW-GP)/2;x=PX+(k%2)*(w+GP);y=34+Math.floor(k/2)*(TH+GP)}else{var c=k-4;if(c<3){w=(PW-2*PAD-2*GP)/3;x=PX+PAD+c*(w+GP);y=322}else{w=(PW-2*PAD-GP)/2;x=PX+PAD+(c-3)*(w+GP);y=322+TH+GP}}return {x:x,y:y,w:w,h:TH}}
 h+='<rect class="p9pl so" x="'+PX+'" y="282" width="'+PW+'" height="272" rx="22"/>';
-h+='<text class="p9cap" x="'+(PX+2)+'" y="20">OFFRES MÉTIER</text><text class="p9cap" x="'+(PX+PAD+6)+'" y="308">BUILDING BLOCKS</text>';
-for(var k=0;k<N;k++){var t=tile(k),L=T[k].s.split('|'),cx=t.x+24,cy=t.y+26,fs=k<4?17:15.5;
- h+='<g class="p2g" data-k="'+k+'"><rect class="p2t" x="'+t.x.toFixed(1)+'" y="'+t.y+'" width="'+t.w.toFixed(1)+'" height="'+t.h+'" rx="16"/><circle class="p2c" cx="'+cx.toFixed(1)+'" cy="'+cy+'" r="15"/><text class="p2n" x="'+cx.toFixed(1)+'" y="'+(cy+1)+'">'+(k+1)+'</text><text class="p2l" x="'+(t.x+14).toFixed(1)+'" y="'+(t.y+72)+'" style="font-size:'+fs+'px">'+L.map(function(q,j){return '<tspan x="'+(t.x+14).toFixed(1)+'" dy="'+(j?fs+4:0)+'">'+esc(q)+'</tspan>'}).join('')+'</text></g>'}
+h+='<text class="p9cap" x="'+(PX+2)+'" y="20">OFFRES MÉTIER</text><text class="p9cap bbc" x="'+(PX+PAD+6)+'" y="308">BUILDING BLOCKS</text>';
+for(var k=0;k<N;k++){var t=tile(k),L=T[k].s.split('|'),cx=t.x+24,cy=t.y+26,fs=k<4?19:17;
+ h+='<g class="p2g'+(k>=4?' bb':'')+'" data-k="'+k+'"><rect class="p2t" x="'+t.x.toFixed(1)+'" y="'+t.y+'" width="'+t.w.toFixed(1)+'" height="'+t.h+'" rx="16"/><text class="p2n" x="'+(t.x+14).toFixed(1)+'" y="'+(t.y+24)+'">'+(k+1)+'</text><text class="p2l" x="'+(t.x+14).toFixed(1)+'" y="'+(t.y+72)+'" style="font-size:'+fs+'px">'+L.map(function(q,j){return '<tspan x="'+(t.x+14).toFixed(1)+'" dy="'+(j?fs+4:0)+'">'+esc(q)+'</tspan>'}).join('')+'</text></g>'}
 svg.innerHTML=h;
 var gs=[].slice.call(svg.querySelectorAll('g.p2g'));
 var cn=document.getElementById('p9cn');
@@ -3323,7 +3343,7 @@ function labels(i){gs.forEach(function(g,k){var e=g.querySelector('.p2l');e.clas
 var cur=-1;
 function set(i){if(i===cur)return;cur=i;
  items.forEach(function(el,k){el.classList.toggle('on',k===i);el.classList.toggle('done',k<i);el.classList.toggle('next',k>i)});
- gs.forEach(function(g,k){var rel=REL[i].indexOf(k)>-1;g.classList.toggle('on',k===i);['.p2t','.p2c','.p2n'].forEach(function(q){var e=g.querySelector(q);e.classList.toggle('cur',k===i);e.classList.toggle('rel',rel)})});
+ gs.forEach(function(g,k){var rel=REL[i].indexOf(k)>-1;g.classList.toggle('on',k===i);['.p2t','.p2n'].forEach(function(q){var e=g.querySelector(q);e.classList.toggle('cur',k===i);e.classList.toggle('rel',rel&&k!==i)})});
  labels(i);var pv=document.getElementById('p9-prev'),nx=document.getElementById('p9-next'),ct=document.getElementById('p9-count');if(ct)ct.textContent=(i+1)+' / '+N;if(pv)pv.disabled=i===0;if(nx)nx.disabled=i===N-1}
 function goTo(i){if(innerWidth<=900){items[i].scrollIntoView({behavior:'smooth',block:'center'});return}
  var span=sec.offsetHeight-innerHeight,y=sec.getBoundingClientRect().top+scrollY+span*((i+.5)/N);scrollTo({top:y,behavior:'smooth'})}
