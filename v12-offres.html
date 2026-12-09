@@ -3278,7 +3278,7 @@ html[data-theme="dark"] .p9-nav span{color:#9AA4B8}
 @media(max-width:900px){.pyr9{height:auto}.p9-viz{display:none}.pyr9 .ost-grid{display:block}.pyr9 .ost-it,.pyr9 .ost-it.on,.pyr9 .ost-it.done,.pyr9 .ost-it.next{border-radius:20px;margin-bottom:12px}.pyr9 .ost-ch{flex-direction:column !important}}
 #p9-svg .p2t{stroke-width:0}#p9-svg .p2l{font-size:16px}
 .p9pl{fill:#F5F6F8}html[data-theme="dark"] .p9pl{fill:rgba(255,255,255,.04)}
-.p9dg{fill:#ECEDF1}html[data-theme="dark"] .p9dg{fill:rgba(255,255,255,.07)}
+.p9dg{fill:#F1F2F5}#p9cn path{fill:none;stroke:#E2001A;stroke-width:2.5;stroke-linecap:round;stroke-dasharray:1 7;opacity:.9}html[data-theme="dark"] #p9cn path{stroke:#FF5A70}.p9pl.so{fill:#ECEDF1}html[data-theme="dark"] .p9pl.so{fill:rgba(255,255,255,.08)}html[data-theme="dark"] .p9dg{fill:rgba(255,255,255,.07)}
 .p9cap{fill:#E2001A;font:700 12px var(--display,inherit);letter-spacing:.14em}html[data-theme="dark"] .p9cap{fill:#FF5A70}.p9cap.sm{fill:#6B7385;font-size:11px}html[data-theme="dark"] .p9cap.sm{fill:#9AA4B8}
 .p2s polygon{fill:#C3C7D2;stroke:#C3C7D2;stroke-width:12;stroke-linejoin:round}html[data-theme="dark"] .p2s polygon{fill:#171C2A;stroke:#171C2A}
 .p2s.rel polygon{fill:#E6B4BB;stroke:#E6B4BB}.p2s.cur polygon{fill:#A80016;stroke:#A80016}
@@ -3298,15 +3298,18 @@ var items=[].slice.call(list.children);
 var h='<defs><linearGradient id="p9g" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#EE2238"/><stop offset="1" stop-color="#BF1D67"/></linearGradient></defs>';
 var PX=4,PW=732,GP=8,PAD=8;
 function tile(k){var top=k<4,n=top?4:5,c=top?k:k-4,tw=(PW-2*PAD-(n-1)*GP)/n,th=top?150:150,x=PX+PAD+c*(tw+GP),y=top?64:456;return {x:x,y:y,w:tw,h:th}}
-h+='<rect class="p9pl" x="'+PX+'" y="20" width="'+PW+'" height="230" rx="22"/><rect class="p9pl" x="'+PX+'" y="412" width="'+PW+'" height="224" rx="22"/>';
-h+='<text class="p9cap" x="'+(PX+PAD+4)+'" y="48">OFFRES MÉTIER</text><text class="p9cap" x="'+(PX+PAD+4)+'" y="440">BUILDING BLOCKS</text>';
+h+='<rect class="p9pl so" x="'+PX+'" y="412" width="'+PW+'" height="224" rx="22"/>';
+h+='<text class="p9cap" x="'+(PX+PAD+4)+'" y="48">OFFRES MÉTIER</text><text class="p9cap" x="'+(PX+PW-PAD-4)+'" y="440" text-anchor="end">BUILDING BLOCKS</text>';
 h+='<polygon class="p9dg" points="'+(PX+PW-250)+',262 '+(PX+PW)+',262 '+(PX+250)+',400 '+PX+',400"/>';
-h+='<text class="p9cap sm" x="'+(PX+PW/2)+'" y="338" text-anchor="middle">LES OFFRES S’APPUIENT SUR LES BUILDING BLOCKS</text>';
+h+='<g id="p9cn"></g>';
 for(var k=0;k<N;k++){var t=tile(k),L=T[k].s.split('|'),cx=t.x+22,cy=t.y+24;
  h+='<g class="p2g" data-k="'+k+'"><rect class="p2t" x="'+t.x.toFixed(1)+'" y="'+t.y+'" width="'+t.w.toFixed(1)+'" height="'+t.h+'" rx="16"/><circle class="p2c" cx="'+cx.toFixed(1)+'" cy="'+cy+'" r="15"/><text class="p2n" x="'+cx.toFixed(1)+'" y="'+(cy+1)+'">'+(k+1)+'</text><text class="p2l" x="'+(t.x+12).toFixed(1)+'" y="'+(t.y+88)+'" style="font-size:'+(k<4?16:13.5)+'px">'+L.map(function(q,j){return '<tspan x="'+(t.x+12).toFixed(1)+'" dy="'+(j?20:0)+'">'+esc(q)+'</tspan>'}).join('')+'</text></g>'}
 svg.innerHTML=h;
 var gs=[].slice.call(svg.querySelectorAll('g.p2g'));
-function labels(i){gs.forEach(function(g,k){var e=g.querySelector('.p2l');e.classList.toggle('cur',k===i);e.classList.toggle('rel',k!==i&&REL[i].indexOf(k)>-1)})}
+var cn=document.getElementById('p9cn');
+function links(i){var o='',a=i<4?[i]:REL[i].filter(function(j){return j<4}),b=i<4?REL[i].filter(function(j){return j>=4}):[i];
+ a.forEach(function(x){b.forEach(function(y){var A=tile(x),B=tile(y),x1=A.x+A.w/2,y1=A.y+A.h,x2=B.x+B.w/2,y2=B.y;o+='<path d="M'+x1.toFixed(1)+' '+y1+' C'+x1.toFixed(1)+' '+(y1+120)+' '+x2.toFixed(1)+' '+(y2-120)+' '+x2.toFixed(1)+' '+y2+'"/>'})});cn.innerHTML=o}
+function labels(i){links(i);gs.forEach(function(g,k){var e=g.querySelector('.p2l');e.classList.toggle('cur',k===i);e.classList.toggle('rel',k!==i&&REL[i].indexOf(k)>-1)})}
 var cur=-1;
 function set(i){if(i===cur)return;cur=i;
  items.forEach(function(el,k){el.classList.toggle('on',k===i);el.classList.toggle('done',k<i);el.classList.toggle('next',k>i)});
