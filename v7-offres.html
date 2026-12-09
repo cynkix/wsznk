@@ -2161,7 +2161,7 @@ sel(0,false);upd()})();</script>
 /* Toujours repartir en haut au chargement (changement de version, rechargement) */
 (function(){
   try{if('scrollRestoration' in history)history.scrollRestoration='manual';}catch(e){}
-  var AN=null;try{var hh=location.hash.slice(1);if(hh)AN=document.getElementById(hh);}catch(e){}
+  var AN=null;try{var hh=location.hash.slice(1);window.__dl=hh;if(hh)AN=document.getElementById(hh);}catch(e){}
   try{if(location.hash&&!AN)history.replaceState(null,'',location.pathname+location.search);}catch(e){}
   function toAnchor(){if(!AN)return false;var h=document.documentElement,prev=h.style.scrollBehavior;h.style.scrollBehavior='auto';
     window.scrollTo(0,Math.max(0,window.scrollY+AN.getBoundingClientRect().top-110));h.style.scrollBehavior=prev;return true;}
@@ -3346,4 +3346,15 @@ var shown=-1;
 function render(){var i=-1;[].forEach.call(list.children,function(li,k){if(li.classList.contains('on'))i=k});if(i<0||i===shown)return;shown=i;var d=D[i];
 w.innerHTML='<div class="dw-in">'+'<div class="dw-g">'+col(d.c[0],0)+col(d.c[1],1)+'</div><div class="dw-r"><span class="dw-t">Building blocks associés</span>'+ul(d.r)+'</div></div>'}
 new MutationObserver(render).observe(list,{subtree:true,attributes:true,attributeFilter:['class']});render();
-})();</script></body></html>
+})();</script><script id="deeplink-js">(function(){
+var m=/^(bb|of)-(\d)$/.exec(window.__dl||'');if(!m)return;
+var kind=m[1],i=+m[2],T=document.getElementById(kind==='bb'?'bb-track':'ost-track'),n=kind==='bb'?5:4;if(!T||i>=n)return;
+function go(){var mob=innerWidth<=900,h=document.documentElement,pv=h.style.scrollBehavior;h.style.scrollBehavior='auto';
+ var r=T.getBoundingClientRect(),top=r.top+scrollY;
+ if(mob){var it=T.querySelectorAll(kind==='bb'?'.md-it':'.ost-it')[i];if(kind==='bb'){window.scrollTo(0,top-70);if(it&&!it.classList.contains('on')){var b=it.querySelector('button');if(b)b.click()}}else if(it){window.scrollTo(0,Math.max(0,it.getBoundingClientRect().top+scrollY-110))}}
+ else{var H=r.height-innerHeight;window.scrollTo(0,top+H*((i+.5)/n))}
+ h.style.scrollBehavior=pv}
+function run(){go();setTimeout(go,350)}
+if(document.readyState==='complete')setTimeout(run,300);else addEventListener('load',function(){setTimeout(run,500)});
+})();</script>
+</body></html>
