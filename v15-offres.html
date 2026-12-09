@@ -2716,7 +2716,7 @@ html:not([data-theme="dark"]) .wb.on text{fill:#ee2238 !important}
 .tabs.vis{opacity:1;transform:translate(-50%,0);pointer-events:auto}
 .tabs span{width:18px;height:1.5px;background:linear-gradient(90deg,#EE2238,#BF1D67);opacity:.5}
 .tabs button{display:inline-flex;align-items:center;gap:8px;padding:6px 15px 6px 7px;border:0;border-radius:999px;background:transparent;color:#4b5468;font:600 14px var(--display,inherit);cursor:pointer;transition:background .3s,color .3s}
-.tabs button i{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;border:1.5px solid currentColor;font:700 12px var(--display,inherit);font-style:normal}
+.tabs button i{display:grid;place-items:center;flex:none;box-sizing:border-box;width:22px;min-width:22px;height:22px;min-height:22px;aspect-ratio:1/1;line-height:1;padding:0;border-radius:50%;border:1.5px solid currentColor;font:700 12px var(--display,inherit);font-style:normal}
 .tabs button.on{background:linear-gradient(86deg,#EE2238 6%,#BF1D67 94%);color:#fff}
 .tabs button:focus-visible{outline:2px solid #EE2238;outline-offset:2px}
 html[data-theme="dark"] .tabs{background:rgba(18,21,27,.82);border-color:rgba(255,255,255,.14);box-shadow:0 8px 24px rgba(0,0,0,.45)}
