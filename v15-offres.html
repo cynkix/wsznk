@@ -1862,14 +1862,14 @@ html[data-theme="dark"] .sv .sv-gph{fill:#A0A6B3}
 :root[data-theme="dark"] .of-z path{stroke:#232830}
 @media (max-width:700px){.of-z{left:-10vw;width:90vw;opacity:.45}}
 
-/* modèle simplifié : deux bandeaux (modèles opératoires / expertises) */
+/* modèle simplifié : deux bandeaux (méthodes opératoires / expertises) */
 .sx2 .sx-bar.n7{--n:7}.sx2 .sx-bar.n8{--n:8}
 .sx2 .sx-bar.n7 .sx-m,.sx2 .sx-bar.n8 .sx-m{font-size:17px}
 .sx2 .sx-bar.n7+.sx-h2,.sx2 .sx-bar.n8+.sx-h2{margin-top:84px}
 @media (max-width:1100px){.sx2 .sx-bar.n7,.sx2 .sx-bar.n8{grid-template-columns:repeat(2,minmax(0,1fr))}.sx2 .sx-bar.n7>.sx-s:last-child{grid-column:1/-1}}
 @media (max-width:560px){.sx2 .sx-bar.n7,.sx2 .sx-bar.n8{grid-template-columns:1fr}}
 
-/* modèle opératoire : les deux bandeaux restent épinglés en haut, les expertises arrivent en scrollant */
+/* méthode opératoire : les deux bandeaux restent épinglés en haut, les expertises arrivent en scrollant */
 @media (min-width:1101px) and (min-height:720px){
   .sx2 .sx-pin{position:sticky;top:88px;z-index:3}
   .sx2 .sx-run{height:90vh}
@@ -1878,7 +1878,7 @@ html[data-theme="dark"] .sv .sv-gph{fill:#A0A6B3}
 }
 @media not all and (min-width:1101px) and (min-height:720px){.sx2 .sx-run{display:none}}
 
-/* modèle opératoire : mêmes cartes blanches à ombre que le reste de la page, plus de fond gris */
+/* méthode opératoire : mêmes cartes blanches à ombre que le reste de la page, plus de fond gris */
 @media (min-width:1101px){.sx2 .sx-bar.n7,.sx2 .sx-bar.n8{grid-template-columns:repeat(var(--n),minmax(0,1fr))}.sx2 .sx-bar.n7>.sx-s:last-child{grid-column:auto}}
 .sx2 .sx-bar.n7,.sx2 .sx-bar.n8{gap:14px;border-radius:0;overflow:visible;background:transparent !important;padding:0 0 28px}
 .sx2 .sx-bar .sx-s{background:#fff !important;border-radius:24px;box-shadow:var(--shadozika) !important;min-height:120px;padding:22px 14px}
@@ -1924,14 +1924,14 @@ main h2{font-size:clamp(30px,3.4vw,44px) !important;font-weight:600 !important;l
 </div>
 </section>
 <section class="ost" id="offres-pile" aria-labelledby="ost-t">
-<div class="oh" id="oh"><effect-3d-duo id="oh-fx" count="18" speed="1.4" parallax="0.4" beam="7" aria-hidden="true"></effect-3d-duo><h1 id="ost-t">Neuf offres, sept modèles,<br>huit expertises :<br><em>un même système de delivery.</em></h1><p class="oh-p">L’offre dit ce que nous livrons. Le modèle opératoire dit comment nous intégrons vos équipes et votre organisation, et y déployons nos expertises.</p><a class="oh-cta" href="#ost-track" id="oh-cta">Découvrir</a></div>
+<div class="oh" id="oh"><effect-3d-duo id="oh-fx" count="18" speed="1.4" parallax="0.4" beam="7" aria-hidden="true"></effect-3d-duo><h1 id="ost-t">Neuf offres, sept méthodes,<br>huit expertises :<br><em>un même système de delivery.</em></h1><p class="oh-p">L’offre dit ce que nous livrons. La méthode opératoire dit comment nous intégrons vos équipes et votre organisation, et y déployons nos expertises.</p><a class="oh-cta" href="#ost-track" id="oh-cta">Découvrir</a></div>
 
 <div id="ost-track" class="cpz f4"><div class="wrap">
 <header class="cmp-hd"><h2>De la stratégie à l’impact métier.</h2><p>Quatre niveaux, un même socle. Le schéma reste affiché pour naviguer : cliquez un niveau, puis une offre pour consulter son détail.</p></header>
 <div class="f4-lay"><nav class="f4-rail" id="f4-rail" aria-label="Les quatre niveaux"></nav><div class="f4-main">
 <section class="f4-s" data-s="p" aria-labelledby="f4-tp"><div class="f4-h"><i>1</i><h3 id="f4-tp">Offres métier</h3><small>Ce que nous livrons</small></div><div class="f4-g" id="f4-p"></div></section>
 <section class="f4-s" data-s="a" aria-labelledby="f4-ta"><div class="f4-h"><i>2</i><h3 id="f4-ta">Building blocks</h3><small>Les accélérateurs méthodologiques</small></div><div class="f4-g" id="f4-a"></div></section>
-<section class="f4-s" data-s="m" aria-labelledby="f4-tm"><div class="f4-h"><i>3</i><h3 id="f4-tm">Modèles opératoires</h3><small>Comment nous intégrons vos équipes</small></div><div class="f4-g" id="f4-m"></div></section>
+<section class="f4-s" data-s="m" aria-labelledby="f4-tm"><div class="f4-h"><i>3</i><h3 id="f4-tm">Méthodes opératoires</h3><small>Comment nous intégrons vos équipes</small></div><div class="f4-g" id="f4-m"></div></section>
 <section class="f4-s" data-s="x" aria-labelledby="f4-tx"><div class="f4-h"><i>4</i><h3 id="f4-tx">Expertises</h3><small>Le socle commun</small></div><div class="f4-g" id="f4-x"></div></section>
 </div></div>
 </div></div></section>
@@ -2287,7 +2287,7 @@ if(document.readyState==='complete')go();else addEventListener('load',go);setTim
 </script>
 
 <script>
-/* épinglage : au scroll, les modèles opératoires restent en haut et les expertises arrivent dessous */
+/* épinglage : au scroll, les méthodes opératoires restent en haut et les expertises arrivent dessous */
 (function(){var w=document.querySelector('.sx2 .wrap'),pin=document.querySelector('.sx-pin'),b2=document.querySelector('.sx-b2'),run=document.querySelector('.sx-run');if(!w||!pin||!b2||!run)return;
 var mq=window.matchMedia('(min-width:1101px) and (min-height:720px)');
 function u(){ if(!mq.matches){b2.style.opacity='';b2.style.transform='';return;}
@@ -2370,8 +2370,8 @@ var X=[["Agentic systems",[0]],["Architectures modernes",[1,2,3]],["Software Exc
 var KW=[['Agents IA','Orchestration','MCP'],['Microservices','Event-driven','Cloud native'],['Craft','Tests','CI/CD'],['Data platform','MLOps','GenAI'],['Kubernetes','FinOps','Plateformes'],['Discovery','UX','Product ops'],['Agilité','Pilotage','Run'],['Coaching','Gouvernance','Culture']];
 function pn(a){return a.map(function(j){return PN[j]})}
 var E=[];
-MS.forEach(function(t,i){var m=MD[i];E.push({t:t,eb:'Modèle opératoire',lead:m[1]+'.',c:[{tag:'Durée typique',h:m[0],p:[],x:m[2]},{tag:'Livrables',h:'Ce que vous obtenez',p:m[3],x:''},{tag:'Quand l’activer ?',h:'Cas d’usage',p:[],x:m[4]}],r:pn(m[5])})});
-X.forEach(function(x,i){E.push({t:x[0],eb:'Expertise',lead:'Une expertise portée par nos équipes, mobilisée dans '+x[1].length+(x[1].length>1?' offres métier':' offre métier')+', quel que soit le modèle opératoire retenu.',c:[{tag:'Domaines couverts',h:'Ce que nous mobilisons',p:KW[i],x:'Des savoir-faire concrets, déployés selon l’offre et le modèle retenus.'},{tag:'Offres métier',h:'Où elle est mobilisée',p:pn(x[1]),x:'Chaque offre métier détaille ses expertises dans sa page.'}],r:pn(x[1])})});
+MS.forEach(function(t,i){var m=MD[i];E.push({t:t,eb:'Méthode opératoire',lead:m[1]+'.',c:[{tag:'Durée typique',h:m[0],p:[],x:m[2]},{tag:'Livrables',h:'Ce que vous obtenez',p:m[3],x:''},{tag:'Quand l’activer ?',h:'Cas d’usage',p:[],x:m[4]}],r:pn(m[5])})});
+X.forEach(function(x,i){E.push({t:x[0],eb:'Expertise',lead:'Une expertise portée par nos équipes, mobilisée dans '+x[1].length+(x[1].length>1?' offres métier':' offre métier')+', quel que soit la méthode opératoire retenu.',c:[{tag:'Domaines couverts',h:'Ce que nous mobilisons',p:KW[i],x:'Des savoir-faire concrets, déployés selon l’offre et la méthode retenues.'},{tag:'Offres métier',h:'Où elle est mobilisée',p:pn(x[1]),x:'Chaque offre métier détaille ses expertises dans sa page.'}],r:pn(x[1])})});
 window.ODEXT=E})();</script>
 <script>(function(){
 var D=[
@@ -2393,22 +2393,22 @@ var D=[
 {t:"AI for Business Performance",lead:"Déploiement de l’IA dans les applicatifs métier pour accélérer les opérations, améliorer les parcours et générer un impact mesurable.",
  c:[{tag:"Notre promesse",h:"Mesurer la valeur, pas la vitesse",p:["Time-to-Value","Released Capacity Ratio","Jira"],x:"Les indicateurs suivent la capacité réallouée aux tâches à forte valeur, hors success fee."},
     {tag:"Nos expertises",h:"Ce que nous mobilisons",p:["Agentic systems","Data & IA","Software Excellence","Product design & management"],x:"Les expertises Zenika réunies autour de l’usage métier."},
-    {tag:"Nos modèles opératoires",h:"Comment nous intervenons",p:["Diagnostic flash","Cadrage","Solution clés en mains","Régie & renfort","Programmes de transfo pilotés"],x:"Nos modèles intègrent vos équipes et votre organisation."}],
+    {tag:"Nos méthodes opératoires",h:"Comment nous intervenons",p:["Diagnostic flash","Cadrage","Solution clés en mains","Régie & renfort","Programmes de transfo pilotés"],x:"Nos méthodes intègrent vos équipes et votre organisation."}],
  r:["AI-augmented SDLC","Lean Strike Teams"]},
 {t:"Data to Business Value",lead:"Faire de la data un levier de décision, en maîtrisant la gouvernance, la plateforme et les usages métier. Créer de la valeur et tirer de la valeur.",
  c:[{tag:"Notre promesse",h:"Org, BU, équipes imbriqués",p:["Gouvernance","Plateforme","Usages métier"],x:"Chaque niveau hérite des règles du niveau supérieur et ajoute les siennes : des données gouvernées, partagées et sécurisées."},
     {tag:"Nos expertises",h:"Ce que nous mobilisons",p:["Data & IA","Architectures modernes","Organisations, conduite du changement"],x:"Les expertises Zenika réunies autour de vos données."},
-    {tag:"Nos modèles opératoires",h:"Comment nous intervenons",p:["Diagnostic flash, audit 360°","Cadrage","Centre de compétences","Expertise ponctuelle et coaching","Programmes de transfo pilotés"],x:"Nos modèles intègrent vos équipes et votre organisation."}],
+    {tag:"Nos méthodes opératoires",h:"Comment nous intervenons",p:["Diagnostic flash, audit 360°","Cadrage","Centre de compétences","Expertise ponctuelle et coaching","Programmes de transfo pilotés"],x:"Nos méthodes intègrent vos équipes et votre organisation."}],
  r:["Platform Engineering","Product Strategy & Discovery"]},
 {t:"Cloud Forge – from Strategy to Value",lead:"S’appuyer sur les services Cloud pour gagner en agilité, résilience et maîtrise des coûts, du cadrage à l’industrialisation.",
  c:[{tag:"Notre promesse",h:"Du Nexus jusqu’aux agents",p:["Agilité","Résilience","Maîtrise des coûts"],x:"Le contexte, les droits et l’orchestration circulent jusqu’à l’exécution : stratégie métier, tech et exécution réunies."},
     {tag:"Nos expertises",h:"Ce que nous mobilisons",p:["Infrastructures & Cloud","Architectures modernes","Delivery Management"],x:"Les expertises Zenika réunies, de la stratégie à l’exécution."},
-    {tag:"Nos modèles opératoires",h:"Comment nous intervenons",p:["Diagnostic flash","Cadrage","Solution clés en mains","Centre de services","Régie & renfort"],x:"Nos modèles intègrent vos équipes et votre organisation."}],
+    {tag:"Nos méthodes opératoires",h:"Comment nous intervenons",p:["Diagnostic flash","Cadrage","Solution clés en mains","Centre de services","Régie & renfort"],x:"Nos méthodes intègrent vos équipes et votre organisation."}],
  r:["Platform Engineering","Performance-driven Delivery"]},
 {t:"Revalorisation du Legacy",lead:"Valoriser le legacy, rationaliser les architectures et moderniser étape par étape un SI plus simple, performant et durable.",
  c:[{tag:"Notre promesse",h:"Valorisation du Legacy",p:["Valoriser le legacy","Rationaliser","Étape par étape"],x:"Chaque modernisation passe par la même porte : des contrôles automatiques (tests, scans, schémas), puis la validation d’une personne nommée."},
     {tag:"Nos expertises",h:"Ce que nous mobilisons",p:["Architectures modernes","Software Excellence","Delivery Management","Organisations, conduite du changement"],x:"Les expertises Zenika réunies autour de votre patrimoine applicatif."},
-    {tag:"Nos modèles opératoires",h:"Comment nous intervenons",p:["Diagnostic flash, audit 360°","Cadrage","Solution clés en mains","Régie & renfort","Programmes de transfo pilotés"],x:"Nos modèles intègrent vos équipes et votre organisation."}],
+    {tag:"Nos méthodes opératoires",h:"Comment nous intervenons",p:["Diagnostic flash, audit 360°","Cadrage","Solution clés en mains","Régie & renfort","Programmes de transfo pilotés"],x:"Nos méthodes intègrent vos équipes et votre organisation."}],
  r:["AI-augmented SDLC","Lean Strike Teams"]}];
 D=D.concat(window.ODEXT||[]);
 var cards=[].slice.call(document.querySelectorAll('.sl4-duo > .sl4-card'));if(cards.length!==4)return;
@@ -2429,7 +2429,7 @@ host.querySelector('.od-x').addEventListener('click',close);host.querySelector('
 var b=host.querySelectorAll('.od-nav button');b[0].addEventListener('click',function(){go(-1)});b[1].addEventListener('click',function(){go(1)});
 document.addEventListener('keydown',key)}
 function rg(i){return i<5?[0,4]:i<9?[5,8]:i<16?[9,15]:[16,23]}
-function lb(i){return i<5?'Building block':i<9?'Offre métier':i<16?'Modèle opératoire':'Expertise'}
+function lb(i){return i<5?'Building block':i<9?'Offre métier':i<16?'Méthode opératoire':'Expertise'}
 function nv(){var s=host&&host.querySelector('.od-nav span');if(s){var R=rg(cur),n=R[1]-R[0]+1;s.setAttribute('aria-label',lb(cur)+' '+(cur-R[0]+1)+' sur '+n);s.innerHTML=lb(cur)+' '+(cur-R[0]+1)+' / '+n+'<span class="od-dots" aria-hidden="true">'+D.slice(R[0],R[1]+1).map(function(_,k){return '<i'+(k+R[0]===cur?' class="on"':'')+'></i>'}).join('')+'</span>'}}
 function go(d){if(!host||busy)return;var R=rg(cur),n=R[1]-R[0]+1;cur=R[0]+(cur-R[0]+d+n)%n;var o=host.querySelector('.od');o.setAttribute('aria-label',D[cur].t);o.innerHTML=body(cur);o.classList.remove('od-swap');void o.offsetWidth;o.classList.add('od-swap');nv()}
 function close(){if(!host||busy)return;busy=true;var o=host.querySelector('.od'),c=fromEl||cardOf(cur);if(!fromEl)c.scrollIntoView({block:'nearest'});var r=c.getBoundingClientRect();host.classList.remove('on');o.classList.remove('full');o.style.left=r.left+'px';o.style.top=r.top+'px';o.style.width=r.width+'px';o.style.height=r.height+'px';
@@ -2514,7 +2514,7 @@ var X=["Agentic systems","Architectures modernes","Software Excellence","Data & 
 var sec=document.getElementById('ost-track'),list=document.getElementById('ost-list'),svg=document.getElementById('ost-svg');if(!sec||!list||!svg)return;
 var NS='http://www.w3.org/2000/svg';
 function esc(x){return x.replace(/&/g,'&amp;')}
-list.innerHTML=O.map(function(o,i){return '<li class="ost-it next" style="--k:'+i+'" data-i="'+i+'"><button type="button" class="ost-hd" aria-label="Offre '+(i+1)+' : '+esc(o.t)+'"><span class="ost-n"><span>'+(i+1)+'</span></span><span class="ost-t"><small>Offre</small>'+esc(o.t)+'</span></button><div class="ost-bd"><div><p>'+esc(o.l)+'</p><div class="ost-ch ex"><b>Expertises</b>'+o.e.map(function(k){return '<span>'+esc(X[k])+'</span>'}).join('')+'</div><div class="ost-ch"><b>Modèles opératoires</b>'+o.m.map(function(m){return '<span>'+esc(m)+'</span>'}).join('')+'</div><button type="button" class="ost-go">Découvrir l’offre</button></div></div></li>'}).join('');
+list.innerHTML=O.map(function(o,i){return '<li class="ost-it next" style="--k:'+i+'" data-i="'+i+'"><button type="button" class="ost-hd" aria-label="Offre '+(i+1)+' : '+esc(o.t)+'"><span class="ost-n"><span>'+(i+1)+'</span></span><span class="ost-t"><small>Offre</small>'+esc(o.t)+'</span></button><div class="ost-bd"><div><p>'+esc(o.l)+'</p><div class="ost-ch ex"><b>Expertises</b>'+o.e.map(function(k){return '<span>'+esc(X[k])+'</span>'}).join('')+'</div><div class="ost-ch"><b>Méthodes opératoires</b>'+o.m.map(function(m){return '<span>'+esc(m)+'</span>'}).join('')+'</div><button type="button" class="ost-go">Découvrir l’offre</button></div></div></li>'}).join('');
 var items=[].slice.call(list.children);
 function P(r,a){a=a*Math.PI/180;return [300+r*Math.sin(a),300-r*Math.cos(a)]}
 function arc(a0,a1,r0,r1){var p=P(r1,a0),q=P(r1,a1),u=P(r0,a1),v=P(r0,a0);return 'M'+p+'A'+r1+' '+r1+' 0 0 1 '+q+'L'+u+'A'+r0+' '+r0+' 0 0 0 '+v+'Z'}
@@ -2698,7 +2698,7 @@ html:not([data-theme="dark"]) .od-p span{color:#0b0f19}
 html:not([data-theme="dark"]) .wb text{fill:#3a4152 !important}
 html:not([data-theme="dark"]) .wb.on text{fill:#ee2238 !important}
 </style>
-<nav class="tabs" id="otabs" aria-label="Repère de la page" hidden><button type="button" data-t="offres-pile" class="on"><i>1</i>Offres</button><span aria-hidden="true"></span><button type="button" data-t="reponses"><i>2</i>Modèles</button><span aria-hidden="true"></span><button type="button" data-t="expertises"><i>3</i>Expertises</button></nav>
+<nav class="tabs" id="otabs" aria-label="Repère de la page" hidden><button type="button" data-t="offres-pile" class="on"><i>1</i>Offres</button><span aria-hidden="true"></span><button type="button" data-t="reponses"><i>2</i>Méthodes</button><span aria-hidden="true"></span><button type="button" data-t="expertises"><i>3</i>Expertises</button></nav>
 <style id="otabs-css">
 .ost .oh h1{font-size:clamp(28px,3.9vw,52px) !important}
 .oh-fig svg{height:min(30vh,320px) !important}
@@ -2855,7 +2855,7 @@ function mini(o){return window.miniPyr?window.miniPyr(o):''}
 function badges(o){var h='';for(var k=0;k<4;k++)h+='<i class="'+(o.indexOf(k)>=0?'y':'')+'">'+(k+1)+'</i>';return h}
 var SH=["Diagnostic Flash, Audit 360° et Études","Cadrage Produit, Solution ou Projet","Solution Logicielle Clé en Mains","Régie & Renfort d’Équipe","Centre de Services & de Compétences","Expertise Ponctuelle, Coaching & Formation","Programmes de Transformation Pilotés"];
 var WS=["1 à 3 semaines","3 à 6 semaines","2 à 6 mois+","Trimestriel / semestriel","Engagement pluriannuel","1 jour à quelques semaines","6 à 24 mois"];
-list.innerHTML=M.map(function(m,i){return '<li class="md-it" data-i="'+i+'"><button type="button" class="md-hd" aria-label="Modèle '+(i+1)+' : '+esc(SH[i])+'"><span class="md-n">'+(i+1)+'</span><span class="md-t">'+esc(SH[i])+'<small>'+esc(WS[i])+'</small></span></button></li>'}).join('');
+list.innerHTML=M.map(function(m,i){return '<li class="md-it" data-i="'+i+'"><button type="button" class="md-hd" aria-label="Méthode '+(i+1)+' : '+esc(SH[i])+'"><span class="md-n">'+(i+1)+'</span><span class="md-t">'+esc(SH[i])+'<small>'+esc(WS[i])+'</small></span></button></li>'}).join('');
 if(tiles)tiles.innerHTML=X.map(function(x,i){return '<li class="md-tile" style="transition-delay:'+(i%4)*90+'ms"><span class="k" aria-label="Expertise '+(i+1)+'">0'+(i+1)+'</span><b>'+esc(x[0])+'</b><p class="kw">'+(KW[i]||[]).map(function(w){return '<span>'+esc(w)+'</span>'}).join('')+'</p><span class="mp"></span></li>'}).join('');
 var items=[].slice.call(list.children),n=M.length;
 var L0=Math.log10(.2),SP=Math.log10(104)-L0;function pos(w){return Math.max(0,Math.min(1,(Math.log10(w)-L0)/SP))*100}
@@ -3319,7 +3319,7 @@ var CX=400,TOP=14,BOT=676,W=220,GAP=9,N=9,LX=170,RX=630,H=(BOT-TOP)/N;
 function xw(y){return W*(y-TOP)/(BOT-TOP)}
 /* liste */
 list.innerHTML=T.map(function(o,i){var f=i<5,v=f?null:V[i-5];
- var chips=f?'<div class="ost-ch"><b>Mobilisé dans nos programmes</b>'+REL[i].map(function(j){return '<span>'+esc(SN(j))+'</span>'}).join('')+'</div>':'<div class="ost-ch ex"><b>Expertises</b>'+v.e.map(function(k){return '<span>'+esc(X[k])+'</span>'}).join('')+'</div><div class="ost-ch"><b>Modèles opératoires</b>'+v.m.map(function(m){return '<span>'+esc(m)+'</span>'}).join('')+'</div>';
+ var chips=f?'<div class="ost-ch"><b>Mobilisé dans nos programmes</b>'+REL[i].map(function(j){return '<span>'+esc(SN(j))+'</span>'}).join('')+'</div>':'<div class="ost-ch ex"><b>Expertises</b>'+v.e.map(function(k){return '<span>'+esc(X[k])+'</span>'}).join('')+'</div><div class="ost-ch"><b>Méthodes opératoires</b>'+v.m.map(function(m){return '<span>'+esc(m)+'</span>'}).join('')+'</div>';
  return '<li class="ost-it next" style="--k:'+i+'" data-i="'+i+'"><button type="button" class="ost-hd" aria-label="Offre '+(i+1)+' : '+esc(o.t)+'"><span class="ost-n"><span>'+(i+1)+'</span></span><span class="ost-t"><small>'+(f?'Accélérateur méthodologique':'Programme – Impact Métier')+'</small>'+esc(o.t)+'</span></button><div class="ost-bd"><div><p>'+esc(f?o.p:v.l)+'</p>'+chips+'<button type="button" class="ost-go">Découvrir l’offre</button></div></div></li>'}).join('');
 var items=[].slice.call(list.children);
 /* pyramide */
@@ -3445,7 +3445,7 @@ document.getElementById('ost-track').addEventListener('click',function(e){var b=
 <script id="f4-rail-js">(function(){
 var rail=document.getElementById('f4-rail');if(!rail)return;
 var P=window.PYR;if(!P)return;var T=P.T,V=P.V;
-var L=[['p','Offres métier',4,function(){return V.map(function(v,j){return [5+j,T[5+j].t]})}],['a','Building blocks',5,function(){return T.slice(0,5).map(function(t,i){return [i,t.t]})}],['m','Modèles opératoires',7,function(){return window.ODEXT.slice(0,7).map(function(e,i){return [9+i,e.t]})}],['x','Expertises',8,function(){return window.ODEXT.slice(7).map(function(e,i){return [16+i,e.t]})}]];
+var L=[['p','Offres métier',4,function(){return V.map(function(v,j){return [5+j,T[5+j].t]})}],['a','Building blocks',5,function(){return T.slice(0,5).map(function(t,i){return [i,t.t]})}],['m','Méthodes opératoires',7,function(){return window.ODEXT.slice(0,7).map(function(e,i){return [9+i,e.t]})}],['x','Expertises',8,function(){return window.ODEXT.slice(7).map(function(e,i){return [16+i,e.t]})}]];
 function esc(x){return String(x).replace(/&/g,'&amp;').replace(/</g,'&lt;')}
 rail.innerHTML=L.map(function(l){return '<div class="f4-rt" data-s="'+l[0]+'"><button type="button" class="f4-rb" data-s="'+l[0]+'"><b>'+l[1]+'</b><em>'+l[2]+'</em></button><ol>'+l[3]().map(function(it){return '<li><button type="button" data-od="'+it[0]+'">'+esc(it[1])+'</button></li>'}).join('')+'</ol></div>'}).join('');
 var secs=L.map(function(l){return document.querySelector('.f4-s[data-s="'+l[0]+'"]')}),tiers=[].slice.call(rail.querySelectorAll('.f4-rt')),cur='';
