@@ -3276,6 +3276,9 @@ html[data-theme="dark"] .p9-nav button:hover:not(:disabled){border-color:#FF5A70
 html[data-theme="dark"] .p9-nav span{color:#9AA4B8}
 .p9-viz .p2g{cursor:pointer}
 @media(max-width:900px){.pyr9{height:auto}.p9-viz{display:none}.pyr9 .ost-grid{display:block}.pyr9 .ost-it,.pyr9 .ost-it.on,.pyr9 .ost-it.done,.pyr9 .ost-it.next{border-radius:20px;margin-bottom:12px}.pyr9 .ost-ch{flex-direction:column !important}}
+.p2g{transition:transform .3s}.p2g:hover,.p2g.on{transform:translate(-9px,7px)}
+.p2s polygon{fill:#C3C7D2;stroke:#C3C7D2;stroke-width:12;stroke-linejoin:round}html[data-theme="dark"] .p2s polygon{fill:#171C2A;stroke:#171C2A}
+.p2s.rel polygon{fill:#E6B4BB;stroke:#E6B4BB}.p2s.cur polygon{fill:#A80016;stroke:#A80016}
 .p9br line{stroke:#E2001A;stroke-width:2;opacity:.45}.p9br text{fill:#E2001A;font:700 11px var(--display,inherit);letter-spacing:.14em}html[data-theme="dark"] .p9br line{stroke:#FF5A70}html[data-theme="dark"] .p9br text{fill:#FF5A70}
 </style>
 <script>(function(){var P=window.PYR,sec=document.getElementById('ost-track'),list=document.getElementById('p9-list'),svg=document.getElementById('p9-svg');if(!P||!sec||!list||!svg)return;
@@ -3292,8 +3295,9 @@ var items=[].slice.call(list.children);
 var h='<defs><linearGradient id="p9g" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#EE2238"/><stop offset="1" stop-color="#BF1D67"/></linearGradient></defs>';
 var ZX0=46,ZW=350,ZD=190,zA=TOP+H,zB=TOP+8*H-GAP,CX=440;
 function zc(y){var t=Math.min(1,Math.max(0,(y-zA)/(zB-zA)));return ZX0+ZW-ZD/2-t*(ZW-ZD)}
-for(var k=0;k<N;k++){var y0=TOP+k*H,y1=y0+H-GAP,ym=(y0+y1)/2,pts=(k===0||k===N-1)?[[ZX0,y0],[ZX0+ZW,y0],[ZX0+ZW,y1],[ZX0,y1]]:[[zc(y0)-ZD/2,y0],[zc(y0)+ZD/2,y0],[zc(y1)+ZD/2,y1],[zc(y1)-ZD/2,y1]];pts=pts.map(function(q){return q[0].toFixed(1)+','+q[1].toFixed(1)}).join(' ');
- h+='<g class="p2g" data-k="'+k+'"><polygon class="p2t" points="'+pts+'"/><circle class="p2c" cx="'+CX+'" cy="'+ym.toFixed(1)+'" r="17"/><text class="p2n" x="'+CX+'" y="'+(ym+1).toFixed(1)+'">'+(k+1)+'</text></g>'}
+for(var k=0;k<N;k++){var y0=TOP+k*H,y1=y0+H-GAP,ym=(y0+y1)/2,pts=(k===0||k===N-1)?[[ZX0,y0],[ZX0+ZW,y0],[ZX0+ZW,y1],[ZX0,y1]]:[[zc(y0)-ZD/2,y0],[zc(y0)+ZD/2,y0],[zc(y1)+ZD/2,y1],[zc(y1)-ZD/2,y1]];var raw=pts,dep=k<4?18:9,ext='';pts=raw.map(function(q){return q[0].toFixed(1)+','+q[1].toFixed(1)}).join(' ');
+ for(var d=dep;d>=2;d-=2){ext+='<polygon points="'+raw.map(function(q){return (q[0]+d*1.15).toFixed(1)+','+(q[1]-d*.75).toFixed(1)}).join(' ')+'"/>'}
+ h+='<g class="p2g" data-k="'+k+'"><g class="p2s">'+ext+'</g><polygon class="p2t" points="'+pts+'"/><circle class="p2c" cx="'+CX+'" cy="'+ym.toFixed(1)+'" r="17"/><text class="p2n" x="'+CX+'" y="'+(ym+1).toFixed(1)+'">'+(k+1)+'</text></g>'}
 var ya=TOP+2.5*H,ys=TOP+7*H;
 (function(){function br(a,b,t){var y0=TOP+a*H+4,y1=TOP+b*H-GAP-4,ym=(y0+y1)/2;h+='<g class="p9br"><line x1="10" y1="'+y0+'" x2="10" y2="'+y1+'"/><text transform="translate(26 '+ym.toFixed(1)+') rotate(-90)" text-anchor="middle">'+t+'</text></g>'}br(0,4,'OFFRES MÉTIER');br(4,9,'BUILDING BLOCKS')})();
 h+='<g id="p9lab"></g>';svg.innerHTML=h;
@@ -3309,7 +3313,7 @@ function labels(i){var o='';for(var k=0;k<N;k++){var ym=TOP+k*H+(H-GAP)/2,L=(k==
 var cur=-1;
 function set(i){if(i===cur)return;cur=i;
  items.forEach(function(el,k){el.classList.toggle('on',k===i);el.classList.toggle('done',k<i);el.classList.toggle('next',k>i)});
- gs.forEach(function(g,k){var rel=REL[i].indexOf(k)>-1;['.p2t','.p2c','.p2n'].forEach(function(q){var e=g.querySelector(q);e.classList.toggle('cur',k===i);e.classList.toggle('rel',rel)})});
+ gs.forEach(function(g,k){var rel=REL[i].indexOf(k)>-1;g.classList.toggle('on',k===i);['.p2s','.p2t','.p2c','.p2n'].forEach(function(q){var e=g.querySelector(q);e.classList.toggle('cur',k===i);e.classList.toggle('rel',rel)})});
  labels(i);var pv=document.getElementById('p9-prev'),nx=document.getElementById('p9-next'),ct=document.getElementById('p9-count');if(ct)ct.textContent=(i+1)+' / '+N;if(pv)pv.disabled=i===0;if(nx)nx.disabled=i===N-1}
 function goTo(i){if(innerWidth<=900){items[i].scrollIntoView({behavior:'smooth',block:'center'});return}
  var span=sec.offsetHeight-innerHeight,y=sec.getBoundingClientRect().top+scrollY+span*((i+.5)/N);scrollTo({top:y,behavior:'smooth'})}
