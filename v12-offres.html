@@ -1888,7 +1888,7 @@ main h2{font-size:clamp(30px,3.4vw,44px) !important;font-weight:600 !important;l
 <div class="wrap p9-hd"><h2>4 offres métier, 5 building blocks</h2><p>Les offres métier créent l’impact. Les building blocks les rendent possibles.<br>Explorez l’un, vous voyez l’autre.</p></div>
 <div class="ost-track pyr9" id="ost-track"><div class="ost-stick"><a class="ost-next" href="#reponses" aria-label="Passer aux modèles opératoires"><i>2</i>Modèles <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M8 2v11M3 8.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a><div class="wrap ost-grid">
 <ol class="ost-list" id="p9-list"></ol>
-<div class="p9-viz"><p class="p9-eb">Où se situe l’impact de cette offre</p><svg id="p9-svg" viewBox="0 0 740 690" role="group" aria-label="Demi-pyramide des neuf offres : l’offre active est en rouge, les offres liées en rose"></svg><ul class="p9-leg" aria-hidden="true"><li><i class="c"></i>Offre active</li><li><i class="r"></i>Offres liées</li><li><i></i>Autres offres</li></ul><div class="p9-nav"><button type="button" id="p9-prev" aria-label="Offre précédente">←</button><span id="p9-count" aria-live="polite">1 / 9</span><button type="button" id="p9-next" class="nx" aria-label="Offre suivante">→</button></div></div>
+<div class="p9-viz"><p class="p9-eb">Où se situe l’impact de cette offre</p><svg id="p9-svg" viewBox="0 0 520 556" role="group" aria-label="Demi-pyramide des neuf offres : l’offre active est en rouge, les offres liées en rose"></svg><ul class="p9-leg" aria-hidden="true"><li><i class="c"></i>Offre active</li><li><i class="r"></i>Offres liées</li><li><i></i>Autres offres</li></ul><div class="p9-nav"><button type="button" id="p9-prev" aria-label="Offre précédente">←</button><span id="p9-count" aria-live="polite">1 / 9</span><button type="button" id="p9-next" class="nx" aria-label="Offre suivante">→</button></div></div>
 </div></div></div></section>
 <section class="sx sx2" id="reponses-old" aria-hidden="true" hidden><div class="wrap">
 <div class="sx-pin"><div class="sx-b sx-b1"><h2 id="sx-t" class="sx-h2 rv4">Nos modèles opératoires <em>intègrent</em><br>vos équipes et votre organisation…</h2>
@@ -3283,6 +3283,18 @@ html[data-theme="dark"] .p9-nav span{color:#9AA4B8}
 .p2s polygon{fill:#C3C7D2;stroke:#C3C7D2;stroke-width:12;stroke-linejoin:round}html[data-theme="dark"] .p2s polygon{fill:#171C2A;stroke:#171C2A}
 .p2s.rel polygon{fill:#E6B4BB;stroke:#E6B4BB}.p2s.cur polygon{fill:#A80016;stroke:#A80016}
 .p9br line{stroke:#E2001A;stroke-width:2;opacity:.45}.p9br text{fill:#E2001A;font:700 11px var(--display,inherit);letter-spacing:.14em}html[data-theme="dark"] .p9br line{stroke:#FF5A70}html[data-theme="dark"] .p9br text{fill:#FF5A70}
+@media(min-width:901px){
+.pyr9 .ost-grid{grid-template-columns:minmax(0,1fr) minmax(0,.95fr) !important}
+.pyr9 .p9-viz{order:1}.pyr9 .ost-list{order:2}
+.pyr9 .ost-it:not(.on){display:none !important}
+.pyr9 .ost-it.on{margin:0;border-radius:28px;transform:none}
+.pyr9 .ost-it.on:hover{transform:none}
+.pyr9 .ost-bd p{font-size:clamp(16px,1.35vw,19px);line-height:1.6}
+.pyr9 .ost-it.on .ost-hd{padding:26px 28px 6px}.pyr9 .ost-it.on .ost-t{font-size:clamp(22px,2vw,28px) !important;line-height:1.2}.pyr9 .ost-it.on .ost-t small{font-size:12px !important;margin-bottom:6px}
+.pyr9 .ost-it.on .ost-bd>div{padding:6px 28px 28px}.pyr9 .ost-it.on .ost-n{width:44px;height:44px;font-size:17px}
+.pyr9 .ost-it.on .ost-ch span{font-size:15.5px !important}.pyr9 .ost-it.on .ost-go{margin-top:18px}
+.p9-eb{display:none}
+}
 </style>
 <script>(function(){var P=window.PYR,sec=document.getElementById('ost-track'),list=document.getElementById('p9-list'),svg=document.getElementById('p9-svg');if(!P||!sec||!list||!svg)return;
 var ORD=window.ZORD,INV=window.ZINV,T=ORD.map(function(d){return P.T[d]}),V=ORD.map(function(d){return d>=5?P.V[d-5]:null}),REL=ORD.map(function(d){return P.REL[d].map(function(j){return INV[j]})}),esc=P.esc,X=["Agentic systems","Architectures modernes","Software Excellence","Data & IA","Infrastructures & Cloud","Product design & mgmt","Delivery Management","Conduite du changement"];
@@ -3296,20 +3308,18 @@ list.innerHTML=T.map(function(o,i){var f=i>=4,v=f?null:V[i];
 var items=[].slice.call(list.children);
 /* pyramide */
 var h='<defs><linearGradient id="p9g" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#EE2238"/><stop offset="1" stop-color="#BF1D67"/></linearGradient></defs>';
-var PX=4,PW=732,GP=8,PAD=8;
-function tile(k){var top=k<4,n=top?4:5,c=top?k:k-4,tw=(PW-2*PAD-(n-1)*GP)/n,th=top?150:150,x=PX+PAD+c*(tw+GP),y=top?64:456;return {x:x,y:y,w:tw,h:th}}
-h+='<rect class="p9pl so" x="'+PX+'" y="412" width="'+PW+'" height="224" rx="22"/>';
-h+='<text class="p9cap" x="'+(PX+PAD+4)+'" y="48">OFFRES MÉTIER</text><text class="p9cap" x="'+(PX+PW-PAD-4)+'" y="440" text-anchor="end">BUILDING BLOCKS</text>';
-h+='<polygon class="p9dg" points="'+(PX+PW-250)+',262 '+(PX+PW)+',262 '+(PX+250)+',400 '+PX+',400"/>';
-h+='<g id="p9cn"></g>';
-for(var k=0;k<N;k++){var t=tile(k),L=T[k].s.split('|'),cx=t.x+22,cy=t.y+24;
- h+='<g class="p2g" data-k="'+k+'"><rect class="p2t" x="'+t.x.toFixed(1)+'" y="'+t.y+'" width="'+t.w.toFixed(1)+'" height="'+t.h+'" rx="16"/><circle class="p2c" cx="'+cx.toFixed(1)+'" cy="'+cy+'" r="15"/><text class="p2n" x="'+cx.toFixed(1)+'" y="'+(cy+1)+'">'+(k+1)+'</text><text class="p2l" x="'+(t.x+12).toFixed(1)+'" y="'+(t.y+88)+'" style="font-size:'+(k<4?16:13.5)+'px">'+L.map(function(q,j){return '<tspan x="'+(t.x+12).toFixed(1)+'" dy="'+(j?20:0)+'">'+esc(q)+'</tspan>'}).join('')+'</text></g>'}
+var PX=0,PW=520,GP=8,PAD=8,TH=104;
+function tile(k){var x,y,w;if(k<4){w=(PW-GP)/2;x=PX+(k%2)*(w+GP);y=34+Math.floor(k/2)*(TH+GP)}else{var c=k-4;if(c<3){w=(PW-2*PAD-2*GP)/3;x=PX+PAD+c*(w+GP);y=322}else{w=(PW-2*PAD-GP)/2;x=PX+PAD+(c-3)*(w+GP);y=322+TH+GP}}return {x:x,y:y,w:w,h:TH}}
+h+='<rect class="p9pl so" x="'+PX+'" y="282" width="'+PW+'" height="272" rx="22"/>';
+h+='<text class="p9cap" x="'+(PX+2)+'" y="20">OFFRES MÉTIER</text><text class="p9cap" x="'+(PX+PAD+6)+'" y="308">BUILDING BLOCKS</text>';
+for(var k=0;k<N;k++){var t=tile(k),L=T[k].s.split('|'),cx=t.x+24,cy=t.y+26,fs=k<4?17:15.5;
+ h+='<g class="p2g" data-k="'+k+'"><rect class="p2t" x="'+t.x.toFixed(1)+'" y="'+t.y+'" width="'+t.w.toFixed(1)+'" height="'+t.h+'" rx="16"/><circle class="p2c" cx="'+cx.toFixed(1)+'" cy="'+cy+'" r="15"/><text class="p2n" x="'+cx.toFixed(1)+'" y="'+(cy+1)+'">'+(k+1)+'</text><text class="p2l" x="'+(t.x+14).toFixed(1)+'" y="'+(t.y+72)+'" style="font-size:'+fs+'px">'+L.map(function(q,j){return '<tspan x="'+(t.x+14).toFixed(1)+'" dy="'+(j?fs+4:0)+'">'+esc(q)+'</tspan>'}).join('')+'</text></g>'}
 svg.innerHTML=h;
 var gs=[].slice.call(svg.querySelectorAll('g.p2g'));
 var cn=document.getElementById('p9cn');
 function links(i){var o='',a=i<4?[i]:REL[i].filter(function(j){return j<4}),b=i<4?REL[i].filter(function(j){return j>=4}):[i];
  a.forEach(function(x){b.forEach(function(y){var A=tile(x),B=tile(y),x1=A.x+A.w/2,y1=A.y+A.h,x2=B.x+B.w/2,y2=B.y;o+='<path d="M'+x1.toFixed(1)+' '+y1+' C'+x1.toFixed(1)+' '+(y1+120)+' '+x2.toFixed(1)+' '+(y2-120)+' '+x2.toFixed(1)+' '+y2+'"/>'})});cn.innerHTML=o}
-function labels(i){links(i);gs.forEach(function(g,k){var e=g.querySelector('.p2l');e.classList.toggle('cur',k===i);e.classList.toggle('rel',k!==i&&REL[i].indexOf(k)>-1)})}
+function labels(i){gs.forEach(function(g,k){var e=g.querySelector('.p2l');e.classList.toggle('cur',k===i);e.classList.toggle('rel',k!==i&&REL[i].indexOf(k)>-1)})}
 var cur=-1;
 function set(i){if(i===cur)return;cur=i;
  items.forEach(function(el,k){el.classList.toggle('on',k===i);el.classList.toggle('done',k<i);el.classList.toggle('next',k>i)});
