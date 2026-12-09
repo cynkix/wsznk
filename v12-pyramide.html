@@ -3484,8 +3484,8 @@ function set(i,quick){if(i===cur)return;cur=i;
  if(quick||rm){cd.innerHTML=card(i);return}
  cd.classList.add('sw');setTimeout(function(){cd.innerHTML=card(cur);cd.classList.remove('sw')},180)}
 function user(i){auto=false;clearInterval(tm);set(i)}
-gs.forEach(function(e,k){e.addEventListener('mouseenter',function(){user(k)});e.addEventListener('click',function(){user(k)})});
-ls.forEach(function(e,k){var b=e.firstChild;b.addEventListener('mouseenter',function(){user(k)});b.addEventListener('focus',function(){user(k)});b.addEventListener('click',function(){user(k)})});
+gs.forEach(function(e,k){e.addEventListener('click',function(){user(k)})});
+ls.forEach(function(e,k){var b=e.firstChild;b.addEventListener('focus',function(){user(k)});b.addEventListener('click',function(){user(k)})});
 set(5,true);
 if(!rm&&'IntersectionObserver' in window){new IntersectionObserver(function(es){es.forEach(function(e){clearInterval(tm);if(e.isIntersecting&&auto)tm=setInterval(function(){if(auto)set((cur+1)%9)},4500)})},{threshold:.5}).observe(root)}
 })();</script>
