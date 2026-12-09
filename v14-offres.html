@@ -2667,7 +2667,7 @@ html:not([data-theme="dark"]) .od-p span{color:#0b0f19}
 html:not([data-theme="dark"]) .wb text{fill:#3a4152 !important}
 html:not([data-theme="dark"]) .wb.on text{fill:#ee2238 !important}
 </style>
-<nav class="tabs" id="otabs" aria-label="Repère de la page" hidden><button type="button" data-t="offres-pile" class="on"><i>1</i>Offres</button><span aria-hidden="true"></span><button type="button" data-t="reponses"><i>2</i>Modèles</button><span aria-hidden="true"></span><button type="button" data-t="expertises"><i>3</i>Expertises</button></nav>
+<nav class="tabs" id="otabs" aria-label="Repère de la page" hidden><button type="button" data-t="f4-tp" class="on"><i>1</i>Offres</button><span aria-hidden="true"></span><button type="button" data-t="f4-ta"><i>2</i>Building blocks</button><span aria-hidden="true"></span><button type="button" data-t="reponses"><i>3</i>Modèles</button><span aria-hidden="true"></span><button type="button" data-t="expertises"><i>4</i>Expertises</button></nav>
 <style id="otabs-css">
 .ost .oh h1{font-size:clamp(28px,3.9vw,52px) !important}
 .oh-fig svg{height:min(30vh,320px) !important}
@@ -2686,8 +2686,8 @@ html[data-theme="dark"] .tabs button{color:#aab4c6}html[data-theme="dark"] .tabs
 @media(prefers-reduced-motion:reduce){.tabs{transition:none}}
 </style>
 <script>(function(){var n=document.getElementById('otabs'),A=document.getElementById('ost-track'),B=document.getElementById('reponses'),O=document.getElementById('offres');if(!n||!A||!B)return;var bt=[].slice.call(n.querySelectorAll('button'));
-bt.forEach(function(b){b.addEventListener('click',function(){var t=document.getElementById(b.dataset.t);if(!t)return;var y=b.dataset.t==='offres-pile'?document.getElementById('offres-pile').getBoundingClientRect().top+scrollY:t.getBoundingClientRect().top+scrollY-70;scrollTo({top:y,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})})});
-var tk=false;function upd(){tk=false;var vh=innerHeight,a=A.getBoundingClientRect(),b=B.getBoundingClientRect(),o=O?O.getBoundingClientRect():{top:1e9};var show=a.top<vh*.35&&o.top>vh*.4;n.classList.toggle('vis',show);var X=document.getElementById('expertises'),three=X&&X.getBoundingClientRect().top<vh*.5,two=b.top<vh*.5&&!three;bt[0].classList.toggle('on',!two&&!three);bt[1].classList.toggle('on',two);if(bt[2])bt[2].classList.toggle('on',!!three)}
+bt.forEach(function(b){b.addEventListener('click',function(){var t=document.getElementById(b.dataset.t);if(!t)return;var y=t.getBoundingClientRect().top+scrollY-(b.dataset.t.indexOf('f4-')===0?150:70);scrollTo({top:y,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})})});
+var tk=false;function upd(){tk=false;var vh=innerHeight,a=A.getBoundingClientRect(),b=B.getBoundingClientRect(),o=O?O.getBoundingClientRect():{top:1e9};var show=a.top<vh*.35&&o.top>vh*.4;n.classList.toggle('vis',show);var ids=['f4-tp','f4-ta','reponses','expertises'],cur=0;ids.forEach(function(id,k){var e=document.getElementById(id);if(e&&e.getBoundingClientRect().top<vh*.5)cur=k});bt.forEach(function(x,k){x.classList.toggle('on',k===cur)})}
 addEventListener('scroll',function(){if(!tk){tk=true;requestAnimationFrame(upd)}},{passive:true});addEventListener('resize',upd);upd()})();</script>
 <style id="ost-roue">
 /* proportions plus généreuses, cartes et panneau inspirés de « La roue » */
