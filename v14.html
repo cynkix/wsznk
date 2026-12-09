@@ -3700,4 +3700,26 @@ function go(k){k.classList.add('go')}
 if(!('IntersectionObserver' in window)){[].forEach.call(L,go);return}
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){go(e.target);io.unobserve(e.target)}})},{threshold:.35});[].forEach.call(L,function(k){io.observe(k)})})();</script>
 <style id="svb-t2-css">.svb-t2{color:#0B0F19 !important}.svb-t2 em{font-style:normal;color:#E2001A}html[data-theme="dark"] .svb-t2{color:#fff !important}html[data-theme="dark"] .svb-t2 em{color:#FF4A5E}</style>
+<style id="ov-flat-css">
+/* offres : pas de cadre interne, 4 colonnes, typo 15px+ comme le reste du site, tient dans un écran */
+.svc-off.svb-card{padding:clamp(24px,2.6vw,38px) clamp(22px,3vw,44px) clamp(24px,2.6vw,36px) !important;row-gap:clamp(14px,1.6vw,22px)}
+.svc-off .svb-t2{font-family:"Montserrat","Helvetica Neue",Arial,sans-serif !important;font-weight:700;font-size:clamp(26px,2.6vw,36px) !important}
+@media(max-height:800px) and (min-width:1001px){.svc-off .ov .sys-col ul{gap:6px}.svc-off .ov-n,.svc-off .ov-n[data-t="p"],.svc-off .ov-n[data-t="a"]{min-height:42px;padding:6px 12px}.svc-off .ov .sys-ch{margin-bottom:8px}}
+.svc-off .cpz-lead{margin-bottom:0}
+.svc-off .sys-card.ov{background:transparent !important;border:0 !important;box-shadow:none !important;border-radius:0;padding:0 !important;margin-top:clamp(6px,1vw,14px)}
+.svc-off .ov .sys-cols{grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.08fr) minmax(0,.96fr) !important;column-gap:clamp(18px,2.4vw,36px) !important;row-gap:0 !important}
+.svc-off .ov .sys-col[data-c="x"]{grid-column:auto}
+.svc-off .ov .sys-col[data-c="x"] ul{display:flex !important;flex-direction:column;gap:8px}
+.svc-off .ov .sys-ch{margin:0 0 12px}
+.svc-off .ov .sys-ch b{font-size:17px;font-weight:700;white-space:nowrap}
+.svc-off .ov .sys-col ul{gap:8px}
+.svc-off .ov-n,.svc-off .ov-n[data-t="p"],.svc-off .ov-n[data-t="a"]{min-height:46px;padding:8px 12px;gap:10px;border-radius:12px;font-size:15px;line-height:1.25}
+.svc-off .ov-n em{display:none}
+.svc-off .ov-n i{width:22px;height:22px;font-size:12px}
+.svc-off .ov-n[data-t="m"]::before,.svc-off .ov-n[data-t="x"]::before{width:8px;height:8px}
+.svc-off .ov-cap{display:none}
+.svc-off .ov .sys-edges path{stroke-width:1.4}
+@media(max-width:1000px){.svc-off .ov .sys-cols{grid-template-columns:minmax(0,1fr) minmax(0,1fr) !important;row-gap:28px !important}.svc-off .ov .sys-edges{display:none}}
+@media(max-width:620px){.svc-off .ov .sys-cols{grid-template-columns:minmax(0,1fr) !important}}
+</style>
 </body></html>
