@@ -39,6 +39,7 @@ body.in-proto{overflow:hidden}body.in-proto iframe{display:block}body.in-proto #
 .sep h2{margin:0;font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
 .sep p{margin:6px 0 0;font-size:14px;color:var(--muted)}
 .card .nw{position:absolute;top:26px;left:-44px;z-index:2;width:170px;padding:7px 0;text-align:center;transform:rotate(-45deg);background:linear-gradient(90deg,#4B3BE0,#7A3FE4);color:#fff;font-weight:800;font-size:15px;letter-spacing:.2em;text-transform:uppercase;box-shadow:0 6px 16px -4px rgba(60,40,180,.6);pointer-events:none}
+.card .nw.sel{top:30px;left:-52px;width:200px;padding:7px 0;font-weight:700;font-size:12px;letter-spacing:.12em;background:linear-gradient(90deg,#EE2238,#BF1D67);box-shadow:0 6px 16px -4px rgba(190,29,70,.55)}
 .card .th{aspect-ratio:8/5;background:#222;overflow:hidden;border-bottom:1px solid var(--line)}
 .card .th img{display:block;width:100%;height:100%;object-fit:cover;object-position:top;transition:transform .5s}
 .card:hover .th img{transform:scale(1.04)}
@@ -75,7 +76,7 @@ body.in-proto{overflow:hidden}body.in-proto iframe{display:block}body.in-proto #
 var VERSIONS=[
   {id:'v16',decl:true,file:'v16.html',name:'V3.7 · TechnoZ (offres composables)',main:true,isNew:true,note:'Page d’accueil renvoyant vers le détail des offres, et page Offres en quatre sections composables : offres métier, building blocks, modèles opératoires et expertises.'},
   {id:'v12',decl:true,file:'v12.html',name:'V3.2 · TechnoZ (amélioration)',main:true,isNew:true,note:'La V3 retravaillée : convictions techniques dès le début, puis offres métier et building blocks présentés en matrice cliquable. La page Offres détaille les offres, les modèles opératoires et les expertises.'},
-  {id:'v7',decl:true,file:'v7.html',name:'V3 · TechnoZ',main:true,note:'Esprit tech, contraste et impact visuel dès l’introduction. Ensuite, on repasse au déroulé, comme sur les autres pages, avec un effet adouci mais toujours présent.'},
+  {id:'v7',sel:true,decl:true,file:'v7.html',name:'V3 · TechnoZ',main:true,note:'Esprit tech, contraste et impact visuel dès l’introduction. Ensuite, on repasse au déroulé, comme sur les autres pages, avec un effet adouci mais toujours présent.'},
   {id:'v13',hide:true,file:'v13.html',name:'V3 ter · TechnoZ (4 étages)',main:true,note:'La V3.2 avec, en page d’accueil, le module en quatre étages : offres métier, building blocks, modèles opératoires et expertises, à sélectionner et combiner.'},
   {id:'v14',hide:true,file:'v14.html',name:'V5 · Système coordonné',main:true,note:'Accueil de la V3 ter reliée à la page Offres « système coordonné » (accélérateurs, programmes et expertises reliés entre eux). À retravailler.'},
   {id:'v15',hide:true,file:'v15.html',name:'V6 · À retravailler',main:true,note:'Copie de la V3 ter (accueil et page Offres à niveaux composables), prête à être retravaillée.'},
@@ -115,7 +116,7 @@ VERSIONS.filter(function(v){return v.main&&!v.hide;}).forEach(function(v){
   var g=v.decl?'d':'o';
   if(g!==lastG){lastG=g;var h=document.createElement('div');h.className='sep';h.innerHTML=g==='d'?'<h2>Déclinaisons de la V3</h2><p>La V3 retenue, déclinée pour proposer différentes versions de la page Offres.</p>':'<h2>Autres versions</h2>';grid.appendChild(h);}
   var a=document.createElement('a');a.className='card';a.href='#'+v.id;
-  a.innerHTML=(v.isNew?'<span class="nw">New</span>':'')+'<div class="th"><img src="img/home/'+v.id+'.webp" alt="Aperçu de '+v.name+'" loading="lazy"></div><div class="tx"><div class="nm">'+v.name+'</div><div class="nt">'+v.note+'</div><div class="go">Ouvrir le prototype</div></div>';
+  a.innerHTML=(v.isNew?'<span class="nw">New</span>':(v.sel?'<span class="nw sel">Sélectionnée</span>':''))+'<div class="th"><img src="img/home/'+v.id+'.webp" alt="Aperçu de '+v.name+'" loading="lazy"></div><div class="tx"><div class="nm">'+v.name+'</div><div class="nt">'+v.note+'</div><div class="go">Ouvrir le prototype</div></div>';
   a.addEventListener('click',function(e){e.preventDefault();show(v.id);});
   grid.appendChild(a);
 });
