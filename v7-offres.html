@@ -3282,8 +3282,8 @@ BB.forEach(function(b,k){h+='<span class="mx-c" data-b="'+k+'">'+b[0]+'</span>'}
 OF.forEach(function(o,i){h+='<span class="mx-r" data-o="'+i+'"><i>'+(i+1)+'</i>'+o+'</span>';BB.forEach(function(b,k){var y=b[1].indexOf(i)>-1;h+='<span class="mx-d'+(y?' e':'')+'" data-o="'+i+'" data-b="'+k+'"><b'+(y?' class="y"':'')+'></b></span>'})});
 h+='</div><p class="mx-lg"><b></b>Building block mobilisé dans l’offre</p></div>';
 var tg=document.createElement('div');tg.className='mxtg';tg.setAttribute('role','group');tg.setAttribute('aria-label','Mode d’affichage');
-tg.innerHTML='<button type="button" data-v="mx" aria-pressed="true">Matrice</button><button type="button" data-v="il" aria-pressed="false">Illustration</button>';
-dial.insertAdjacentHTML('beforeend',h);dial.appendChild(tg);dial.setAttribute('data-v','mx');dial.removeAttribute('aria-hidden');
+tg.innerHTML='<button type="button" data-v="dw" aria-pressed="true">Détail</button><button type="button" data-v="mx" aria-pressed="false">Matrice</button><button type="button" data-v="il" aria-pressed="false">Illustration</button>';
+dial.insertAdjacentHTML('beforeend',h);dial.appendChild(tg);dial.setAttribute('data-v','dw');dial.removeAttribute('aria-hidden');
 var w=document.getElementById('mxw');
 function cur(){var k=-1;[].forEach.call(list.children,function(li,i){if(li.classList.contains('on'))k=i});return k}
 function sync(){var i=cur();if(i<0)return;[].forEach.call(w.querySelectorAll('[data-o]'),function(e){e.classList.toggle('on',+e.dataset.o===i)});
@@ -3339,7 +3339,7 @@ var D=[
  r:["AI-augmented SDLC","Lean Strike teams"]}];
 function esc(x){return x.replace(/&/g,'&amp;').replace(/</g,'&lt;')}
 var w=document.createElement('div');w.className='dw';w.id='dw';dial.appendChild(w);
-var b=document.createElement('button');b.type='button';b.setAttribute('data-v','dw');b.setAttribute('aria-pressed','false');b.textContent='Détail';tg.appendChild(b);
+
 function ul(a){return '<ul>'+a.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul>'}
 function col(c,k){return '<div class="dw-c"><span class="dw-t">'+esc(c.tag)+'</span><h3>'+esc(c.h)+'</h3>'+ul(c.p)+'<p>'+esc(c.x)+'</p></div>'}
 var shown=-1;
