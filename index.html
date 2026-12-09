@@ -69,15 +69,24 @@ body.in-proto{overflow:hidden}body.in-proto iframe{display:block}body.in-proto #
 <script>
 /* Ajouter une idée : déposer vN.html, ajouter une ligne ici (main:true = vignette sur l'accueil, avec img/home/vN.webp). */
 var VERSIONS=[
+  {id:'v14',file:'v14.html',name:'V5 · Système coordonné',main:true,isNew:true,note:'Accueil de la V3 ter reliée à la page Offres « système coordonné » (accélérateurs, programmes et expertises reliés entre eux). À retravailler.'},
+  {id:'v16',file:'v16.html',name:'V7 · À retravailler',main:true,isNew:true,note:'Copie de la V3 ter (accueil en liens vers le détail, page Offres avec barre 1+2+3+4), pour retravailler le détail des offres autrement.'},
+  {id:'v15',file:'v15.html',name:'V6 · À retravailler',main:true,isNew:true,note:'Copie de la V3 ter (accueil et page Offres à niveaux composables), prête à être retravaillée.'},
+  {id:'v13',file:'v13.html',name:'V3 ter · TechnoZ (4 étages)',main:true,note:'La V3 bis avec, en page d’accueil, le module en quatre étages : offres métier, building blocks, modèles opératoires et expertises, à sélectionner et combiner.'},
+  {id:'v12',file:'v12.html',name:'V3 bis · TechnoZ (amélioration)',main:true,note:'La V3 retravaillée : convictions techniques dès le début, offres présentées en trois entrées (offres, modèles, expertises) et Z 3D plus discret.'},
+  {id:'v7',file:'v7.html',name:'V3 · TechnoZ',main:true,note:'Esprit tech, contraste et impact visuel dès l’introduction. Ensuite, on repasse au déroulé, comme sur les autres pages, avec un effet adouci mais toujours présent.'},
   {id:'v11',file:'v11.html',name:'V1 · Z 3D',main:true,note:'Le Z 3D en lignes reste à l’écran et se transforme au fil des sections. Au fur et à mesure que l’on déroule la page, le Z passe en boucle itérative, en timeline, puis en ligne.'},
   {id:'v8',file:'v8.html',name:'V2 · Landing',main:true,note:'Intro « classique » du web. À tester : un petit bouton sous le titre bascule l’illustration entre le Z 3D et le Z logo, et le bouton lune/soleil passe du mode clair au mode sombre.'},
-  {id:'v7',file:'v7.html',name:'V3 · TechnoZ',main:true,note:'Esprit tech, contraste et impact visuel dès l’introduction. Ensuite, on repasse au déroulé, comme sur les autres pages, avec un effet adouci mais toujours présent.'},
-  {id:'v12',file:'v12.html',name:'V3 bis · TechnoZ (amélioration)',main:true,isNew:true,note:'La V3 retravaillée : convictions techniques dès le début, offres présentées en trois entrées (offres, modèles, expertises) et Z 3D plus discret.'},
   {id:'v9',file:'v9.html',name:'V4 · Z Zenika',main:true,note:'Le Z Zenika plat avec ombre douce remplace le Z en lignes, puis trois icônes : itération, structure, code. Clair par défaut.'},
   {id:'v2',file:'v2.html',name:'Archive · Dégradé rouge',note:''},
   {id:'v4',file:'v4.html',name:'Archive · Hero',note:''},
   {id:'v3',file:'v3.html',name:'Archive · Intro Z 3D',note:''},
-  {id:'v6',file:'v6.html',name:'Archive · Six phases + programmes illustrés',note:''}
+  {id:'v6',file:'v6.html',name:'Archive · Six phases + programmes illustrés',note:''},
+  {id:'vo2',file:'v1-offres-v2.html',name:'Page Offres V2 · Système coordonné',main:true,note:'Autre concept que la pyramide, repris du Nexus PDLC Lens : accélérateurs, programmes et expertises reliés dans un graphe. On clique une offre et le chemin qui la relie au reste du système s’illumine.'},
+  {id:'voffres',file:'v1-solutions-archive.html',name:'Archive · Page Offres (avant pyramide)',note:'La page Offres telle qu’elle était avant le travail sur la pyramide à neuf niveaux.'},
+  {id:'vpy1',file:'v12-pyramide.html',name:'Archive · V3 bis demi-pyramide',note:'L’accueil et la page Offres de la V3 bis avec la demi-pyramide à neuf niveaux (accélérateurs puis programmes), avant la réorganisation.'},
+  {id:'vpy2',file:'v12-pyramide2.html',name:'Archive · V3 bis pyramide réordonnée',note:'La V3 bis avec la demi-pyramide réordonnée : quatre offres métier puis cinq building blocks, avant le passage à la matrice.'},
+  {id:'vopy',file:'v1-offres-pyramide.html',name:'Archive · Page Offres pyramide',note:'La page Offres avec la pyramide à neuf niveaux, archivée avant la nouvelle page Offres.'}
 ];
 var frame=document.getElementById('frame'),body=document.body;
 function find(id){return VERSIONS.filter(function(x){return x.id===id;})[0];}
