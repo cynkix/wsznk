@@ -36,6 +36,7 @@ body.in-proto{overflow:hidden}body.in-proto iframe{display:block}body.in-proto #
 .card{position:relative}
 .sep{grid-column:1/-1;margin:14px 0 2px;padding-top:26px;border-top:1px solid var(--line)}
 .sep:first-child{margin-top:0;padding-top:0;border-top:0}
+.arch{margin:56px 0 0;padding-top:22px;border-top:1px solid var(--line)}.arch h2{margin:0 0 10px;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}.arch ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px 22px}.arch a{font-size:13px;color:var(--muted);text-decoration:none;border-bottom:1px solid transparent}.arch a:hover{color:#E2001A;border-bottom-color:currentColor}
 .sep h2{margin:0;font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
 .sep p{margin:6px 0 0;font-size:14px;color:var(--muted)}
 .card .nw{position:absolute;top:26px;left:-44px;z-index:2;width:170px;padding:7px 0;text-align:center;transform:rotate(-45deg);background:linear-gradient(90deg,#4B3BE0,#7A3FE4);color:#fff;font-weight:800;font-size:15px;letter-spacing:.2em;text-transform:uppercase;box-shadow:0 6px 16px -4px rgba(60,40,180,.6);pointer-events:none}
@@ -68,6 +69,7 @@ body.in-proto{overflow:hidden}body.in-proto iframe{display:block}body.in-proto #
     <h1>Design Zenika <span>website v4</span></h1>
     <p>Voici plusieurs partis pris graphiques pour un même contenu.<br>Mode clair par défaut, mode sombre disponible. Version mobile en cours.</p><p class="p2">Le sélecteur de version, en haut à droite, permet de passer de l’une à l’autre ou de revenir ici.<br>Certaines versions proposent des variantes intégrées.</p></section>
   <div class="grid" id="grid"></div>
+  <nav class="arch" aria-label="Archives"><h2>Archives</h2><ul id="arch-list"></ul></nav>
   <p class="conf">Rappel confidentialité : ces prototypes sont internes à Zenika, contenus et chiffres provisoires.</p>
   <div class="ver">cv1</div>
 </main>
@@ -121,7 +123,9 @@ VERSIONS.filter(function(v){return v.main&&!v.hide;}).forEach(function(v){
   a.addEventListener('click',function(e){e.preventDefault();show(v.id);});
   grid.appendChild(a);
 });
-hsel.innerHTML='<option value="home" selected>Accueil · toutes les versions</option>'+'<optgroup label="Déclinaisons de la V3">'+VERSIONS.filter(function(v){return !v.hide&&v.decl;}).map(function(v){return '<option value="'+v.id+'">'+v.name+'</option>';}).join('')+'</optgroup><optgroup label="Autres versions">'+VERSIONS.filter(function(v){return !v.hide&&!v.decl;}).map(function(v){return '<option value="'+v.id+'">'+v.name+'</option>';}).join('')+'</optgroup>';
+hsel.innerHTML='<option value="home" selected>Accueil · toutes les versions</option>'+VERSIONS.filter(function(v){return !v.hide&&v.decl;}).map(function(v){return '<option value="'+v.id+'">'+v.name+'</option>';}).join('');
+var arch=document.getElementById('arch-list');
+VERSIONS.filter(function(v){return !v.main&&!v.hide;}).forEach(function(v){var li=document.createElement('li');li.innerHTML='<a href="'+v.file+'" target="_blank" rel="noopener">'+v.name+'</a>';arch.appendChild(li);});
 hsel.addEventListener('change',function(){show(hsel.value);hsel.value='home';});
 var start=(location.hash||'').slice(1);
 show(start||'home');
