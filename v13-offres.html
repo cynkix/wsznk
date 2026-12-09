@@ -3559,6 +3559,6 @@ addEventListener('scroll',spy,{passive:true});addEventListener('resize',function
 })();</script>
 
 <script id="offre-hash">(function(){var m=(window.__hash0||location.hash).match(/^#(offre|modele|expertise)-(\d+)$/);if(!m)return;var n=+m[2],t=0,i=m[1]==='offre'?n-1:m[1]==='modele'?8+n:15+n;
-function go(){if(m[1]==='modele'&&window.f4Model){window.f4Model(n-1);return}if(m[1]==='expertise'){var c=document.getElementById('exp-'+n);if(c){c.scrollIntoView({block:'center',behavior:'smooth'});c.classList.add('hl');setTimeout(function(){c.classList.remove('hl')},2200);return}}if(m[1]==='offre'&&window.odOpen){try{window.odOpen(i,null)}catch(e){}return}if(++t<20)setTimeout(go,150)}
+function go(){if(window.odOpen){try{window.odOpen(i,null)}catch(e){}return}if(++t<20)setTimeout(go,150)}
 if(document.readyState==='complete')setTimeout(go,250);else addEventListener('load',function(){setTimeout(go,250)})})();</script>
 </body></html>
