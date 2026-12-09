@@ -3877,4 +3877,27 @@ addEventListener('scroll',rq,{passive:true});addEventListener('resize',rq);setTi
 #contact .form,#contact .form label,#contact .form .rg{color:revert}
 #contact>.wrap{padding-top:96px !important}
 </style><style id="mq-outline-css">.hx-mq span{display:block;line-height:0;-webkit-text-stroke:0}.hx-mq svg{display:block;height:1em;width:auto;overflow:visible;fill:none;stroke:rgba(255,255,255,.14);stroke-width:1.5px;stroke-linejoin:round}.hx-mq svg path{vector-effect:non-scaling-stroke}</style><script>(function(){var s=document.getElementById('contact');if(!s)return;s.addEventListener('pointermove',function(e){var r=s.getBoundingClientRect();s.style.setProperty('--mx',(e.clientX-r.left)+'px');s.style.setProperty('--my',(e.clientY-r.top)+'px')})})();</script><style id="f4-bgl-css">.f4-mp{background-image:none !important}</style>
+<style id="f4-rel-css">
+.f4-mi.f4-rel{background:rgba(238,34,56,.07);border-color:rgba(238,34,56,.55);box-shadow:0 10px 22px -16px rgba(191,29,103,.6)}
+.f4-mi.f4-rel i.f4-ic{border-color:#F08FA0;color:#E2001A;background:#fff}
+.f4-mi.f4-rel .f4-chv{color:#E2001A;opacity:1}
+.f4-mi.f4-hv:not(.on){border-color:#E2001A}
+html[data-theme="dark"] .f4-mi.f4-rel{background:rgba(255,90,112,.14);border-color:rgba(255,90,112,.6)}
+html[data-theme="dark"] .f4-mi.f4-rel i.f4-ic{background:transparent;border-color:rgba(255,90,112,.7);color:#ff5a70}
+</style>
+<script id="f4-rel-js">(function(){
+var P=['AI for Business Performance','Data to Business Value','Cloud Forge – from Strategy to Value','Revalorisation du Legacy'];
+var B=['AI-augmented SDLC','Product Strategy & Discovery','Lean Strike Teams','Platform Engineering','Performance-driven Delivery'];
+var LK={'AI-augmented SDLC':[0,3],'Product Strategy & Discovery':[1],'Lean Strike Teams':[0,3],'Platform Engineering':[1,2],'Performance-driven Delivery':[2]};
+function name(b){var t=b.querySelector('b');return t?t.textContent.trim():''}
+function items(id){var h=document.getElementById(id);return h?[].slice.call(h.querySelectorAll('.f4-mi')):[]}
+function clear(){[].forEach.call(document.querySelectorAll('.f4-mi.f4-rel,.f4-mi.f4-hv'),function(e){e.classList.remove('f4-rel','f4-hv')})}
+function show(btn){clear();var host=btn.closest('#f4-p,#f4-a');if(!host)return;var n=name(btn);btn.classList.add('f4-hv');
+if(host.id==='f4-a'){var k=LK[n]||[],o=items('f4-p');k.forEach(function(i){if(o[i])o[i].classList.add('f4-rel')})}
+else{var pi=P.indexOf(n);if(pi<0)return;var o2=items('f4-a');B.forEach(function(b,i){if((LK[b]||[]).indexOf(pi)>=0&&o2[i])o2[i].classList.add('f4-rel')})}}
+document.addEventListener('mouseover',function(e){var b=e.target.closest&&e.target.closest('.f4-mi');if(b)show(b)});
+document.addEventListener('mouseout',function(e){var b=e.target.closest&&e.target.closest('.f4-mi');if(b&&!(e.relatedTarget&&b.contains(e.relatedTarget)))clear()});
+document.addEventListener('focusin',function(e){var b=e.target.closest&&e.target.closest('.f4-mi');if(b)show(b)});
+document.addEventListener('focusout',clear);
+})();</script>
 </body></html>
