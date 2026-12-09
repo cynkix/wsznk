@@ -3360,4 +3360,13 @@ function run(){go();setTimeout(go,350)}
 if(document.readyState==='complete')setTimeout(run,300);else addEventListener('load',function(){setTimeout(run,500)});
 })();</script>
 <style id="cta-right">.md-pf{justify-content:space-between}.md-pf .md-cta{margin-left:auto}.md-cta{font-weight:700;font-size:15px;padding:13px 22px}</style>
+<script id="cta-ctx">(function(){var last='';
+function clean(t){return (t||'').replace(/\s+/g,' ').replace(/^Offre\s*/,'').trim()}
+function ctx(a){var t,k;
+ if(a.closest('.dw')){var it=document.querySelector('#ost-list .ost-it.on .ost-t');t=it&&clean(it.textContent);k='votre offre'}
+ else if(a.closest('#bb-pn')){var h=document.querySelector('#bb-pn h3');t=h&&clean(h.textContent);k='le building block'}
+ else if(a.closest('#md-pn')){var h2=document.querySelector('#md-pn h3,#md-pt');t=h2&&clean(h2.textContent);k='l’approche opérationnelle'}
+ return t?'Bonjour, je souhaite échanger sur '+k+' « '+t+' ».':''}
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('.md-cta');if(!a)return;var m=document.getElementById('msg');if(!m)return;var c=ctx(a);if(!c)return;if(!m.value||m.value===last){m.value=c;last=c;m.dispatchEvent(new Event('input',{bubbles:true}))}},true);
+})();</script>
 </body></html>
