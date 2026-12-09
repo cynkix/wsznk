@@ -3608,4 +3608,21 @@ html[data-theme="dark"] .cmp-t[data-l="x"] .cmp-i{background:rgba(255,255,255,.0
 html[data-theme="dark"] .cmp-t[data-l="x"] .cmp-i:hover{border-color:#FF5A70;background:rgba(255,255,255,.06);color:#fff}
 </style>
 <style id="svc-b-fix">.sv.v-b .svb.svc,.sv.v-a .svb.svc{display:none}</style>
+<style id="svb-align-css">
+.svb-kws{display:grid !important;grid-template-columns:repeat(2,minmax(0,1fr)) !important;width:100%;max-width:800px !important;margin:clamp(2px,.6vw,8px) auto 0 !important;column-gap:clamp(32px,4vw,56px) !important;align-items:start}
+.svb-kws::before{display:none !important}
+.svb-kws>div,.svb-kws>div+div,.svb-kws>div:first-child{padding:0 !important;margin:0 !important;border:0 !important;min-width:0}
+.svb-kws .svb-k{position:relative;font-family:"Montserrat","Helvetica Neue",Arial,sans-serif !important;font-size:12.5px !important;font-weight:600 !important;letter-spacing:.12em !important;text-transform:uppercase !important;line-height:1.2;color:var(--muted,#5B6475) !important;border:0 !important;padding:0 0 12px 22px !important;margin:0 0 8px !important}
+.svb-kws .svb-k::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:#E2001A;transform:scaleX(0);transform-origin:left center;transition:transform 1s cubic-bezier(.3,.7,.2,1)}
+.svb-kws.go>div:first-child .svb-k::after{transform:scaleX(1)}
+.svb-kws.go>div+div .svb-k::after{transform:scaleX(1);transition-delay:.9s}
+.svb-kws .svb-kw li{font-size:15px !important;padding:6px 0 6px 22px !important}
+.svb-card:has(.svb-kws){padding-bottom:clamp(36px,4vw,56px)}
+@media(max-width:900px){.svb-kws{grid-template-columns:1fr !important;row-gap:28px;max-width:none !important}.svb-kws.go>div+div .svb-k::after{transition-delay:.3s}}
+@media(prefers-reduced-motion:reduce){.svb-kws .svb-k::after{transform:scaleX(1);transition:none}}
+</style>
+<script id="svb-line-js">(function(){var L=document.querySelectorAll('.svb-kws');if(!L.length)return;
+function go(k){k.classList.add('go')}
+if(!('IntersectionObserver' in window)){[].forEach.call(L,go);return}
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){go(e.target);io.unobserve(e.target)}})},{threshold:.35});[].forEach.call(L,function(k){io.observe(k)})})();</script>
 </body></html>
