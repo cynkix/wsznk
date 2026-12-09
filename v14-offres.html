@@ -2128,7 +2128,7 @@ main h2{font-size:clamp(30px,3.4vw,44px) !important;font-weight:600 !important;l
   function top(){var h=document.documentElement,prev=h.style.scrollBehavior;h.style.scrollBehavior='auto';
     try{window.scrollTo({top:0,left:0,behavior:'instant'});}catch(e){window.scrollTo(0,0);}
     h.scrollTop=0;if(document.body)document.body.scrollTop=0;h.style.scrollBehavior=prev;}
-  function go(){if(/^#offre-[1-9]$/.test(window.__hash0))return;if(!toAnchor())top();}
+  function go(){if(/^#(offre|modele|expertise)-\d+$/.test(window.__hash0))return;if(!toAnchor())top();}
   go();document.addEventListener('DOMContentLoaded',go);
   window.addEventListener('load',function(){go();setTimeout(go,60);setTimeout(go,250);setTimeout(go,700);});
   window.addEventListener('pageshow',go);
@@ -3495,7 +3495,9 @@ draw();set('p0',true);
 if(!rm&&'IntersectionObserver' in window){new IntersectionObserver(function(es){es.forEach(function(e){clearInterval(tm);if(e.isIntersecting&&auto){var q=0;tm=setInterval(function(){if(!auto)return;q=(q+1)%4;set('p'+q)},5200)}})},{threshold:.4}).observe(card)}
 var hc=document.getElementById('oh-cta');if(hc)hc.addEventListener('click',function(e){e.preventDefault();var s=document.getElementById('ost-track');window.scrollTo({top:s.getBoundingClientRect().top+scrollY-76+ (parseFloat(getComputedStyle(s).paddingTop)>0?60:0),behavior:rm?'auto':'smooth'})});
 })();</script>
-<script id="offre-hash">(function(){var m=(window.__hash0||location.hash).match(/^#(offre|modele|expertise)-(\d+)$/);if(!m)return;var n=+m[2],t=0,i=m[1]==='offre'?n-1:m[1]==='modele'?8+n:15+n;
-function go(){if(window.odOpen){try{window.odOpen(i,null)}catch(e){}return}if(++t<20)setTimeout(go,150)}
-if(document.readyState==='complete')setTimeout(go,250);else addEventListener('load',function(){setTimeout(go,250)})})();</script>
+<script id="offre-hash">(function(){var m=(window.__hash0||location.hash).match(/^#(offre|modele|expertise)-(\d+)$/);if(!m)return;var n=+m[2],t=0,k=m[1]==='offre'?(n<=5?'a'+(n-1):'p'+(n-6)):m[1]==='modele'?'m'+(n-1):'x'+(n-1);
+function go(){var b=document.querySelector('#sys-cols .nd[data-k="'+k+'"]');if(!b){if(++t<20)setTimeout(go,150);return}
+b.click();var h=document.documentElement,pv=h.style.scrollBehavior;h.style.scrollBehavior='auto';var s=document.getElementById('sys-card')||b;window.scrollTo(0,Math.max(0,scrollY+s.getBoundingClientRect().top-110));h.style.scrollBehavior=pv}
+function run(){setTimeout(go,250);setTimeout(go,1000)}
+if(document.readyState==='complete')run();else addEventListener('load',run)})();</script>
 </body></html>

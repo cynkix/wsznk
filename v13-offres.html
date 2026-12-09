@@ -158,6 +158,7 @@ html[data-theme="dark"] .mgd{fill:rgba(255,255,255,.2)}html[data-theme="dark"] .
 .f4-xd{margin:0;font-size:13.5px;line-height:1.45;color:#5B6475;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;max-width:none;min-height:calc(2*1.45em)}
 .f4-xt .f4-t{max-width:calc(100% - 76px);margin-top:2px}.f4-xt .mp{bottom:12px}
 .f4-xt.hl{border-color:#E2001A;box-shadow:0 0 0 3px rgba(226,0,26,.15)}
+.f4-c.hl{border-color:#E2001A;box-shadow:0 0 0 3px rgba(226,0,26,.15)}
 html[data-theme="dark"] .f4-xd{color:#aab1c0}
 </style>
 <style id="f4-big-css">
@@ -2249,7 +2250,7 @@ main h2{font-size:clamp(30px,3.4vw,44px) !important;font-weight:600 !important;l
   function top(){var h=document.documentElement,prev=h.style.scrollBehavior;h.style.scrollBehavior='auto';
     try{window.scrollTo({top:0,left:0,behavior:'instant'});}catch(e){window.scrollTo(0,0);}
     h.scrollTop=0;if(document.body)document.body.scrollTop=0;h.style.scrollBehavior=prev;}
-  function go(){if(/^#offre-[1-9]$/.test(window.__hash0))return;if(!toAnchor())top();}
+  function go(){if(/^#(offre|modele|expertise)-\d+$/.test(window.__hash0))return;if(!toAnchor())top();}
   go();document.addEventListener('DOMContentLoaded',go);
   window.addEventListener('load',function(){go();setTimeout(go,60);setTimeout(go,250);setTimeout(go,700);});
   window.addEventListener('pageshow',go);
@@ -3543,7 +3544,7 @@ if(fm)fm.addEventListener('click',function(e){var b=e.target.closest('.f4-mi');i
 window.f4Model=function(i){selM(i,false);var h=document.querySelector('.f4-s[data-s="m"] .f4-h');if(h){var g=h.nextElementSibling;scrollTo({top:h.getBoundingClientRect().top+scrollY-(window.f4Off?window.f4Off():150),behavior:'smooth'})}};
 if(window.PYR)setTimeout(function(){selM(0,false)},0);
 var XD=["Concevoir et industrialiser des agents IA fiables, orchestrés et sous contrôle.","Bâtir des systèmes modulaires, évolutifs et résilients, prêts pour le cloud.","Livrer du code de qualité grâce au craft, aux tests et à l’automatisation CI/CD.","Valoriser vos données, de la plateforme data à l’IA générative.","Fiabiliser et optimiser vos plateformes cloud et Kubernetes, FinOps compris.","Cadrer, concevoir et piloter des produits utiles, utilisables et mesurés.","Piloter la delivery avec agilité, des indicateurs clairs et un run maîtrisé.","Accompagner équipes et gouvernance dans le changement et la culture produit."];
-fill('f4-x',X.map(function(t,i){return '<article class="f4-c f4-xt" id="exp-'+(i+1)+'"><b>'+esc(t)+'</b><p class="f4-xd">'+esc(XD[i])+'</p><span class="f4-t">'+KW[i].map(function(w){return '<i>'+esc(w)+'</i>'}).join('')+'</span><span class="mp">'+mini(XP[i])+'</span></article>'}).join(''));
+fill('f4-x',X.map(function(t,i){return '<article class="f4-c f4-xt" id="exp-'+(i+1)+'"><b>'+esc(t)+'</b><p class="f4-xd">'+esc(XD[i])+'</p><span class="f4-t">'+KW[i].map(function(w){return '<i>'+esc(w)+'</i>'}).join('')+'</span></article>'}).join(''));
 document.getElementById('ost-track').addEventListener('click',function(e){var b=e.target.closest('.f4-c');if(!b||b.dataset.od==null)return;b._from=b;if(window.odOpen)window.odOpen(+b.dataset.od,b)});
 })();</script>
 <script id="f4-stack-js">(function(){
@@ -3559,6 +3560,6 @@ addEventListener('scroll',spy,{passive:true});addEventListener('resize',function
 })();</script>
 
 <script id="offre-hash">(function(){var m=(window.__hash0||location.hash).match(/^#(offre|modele|expertise)-(\d+)$/);if(!m)return;var n=+m[2],t=0,i=m[1]==='offre'?n-1:m[1]==='modele'?8+n:15+n;
-function go(){if(window.odOpen){try{window.odOpen(i,null)}catch(e){}return}if(++t<20)setTimeout(go,150)}
-if(document.readyState==='complete')setTimeout(go,250);else addEventListener('load',function(){setTimeout(go,250)})})();</script>
+function go(){if(m[1]==='modele'&&window.f4Model){window.f4Model(n-1);return}var c=m[1]==='expertise'?document.getElementById('exp-'+n):document.querySelector('.f4-c[data-od="'+i+'"]');if(c){c.scrollIntoView({block:'center',behavior:'smooth'});c.classList.add('hl');setTimeout(function(){c.classList.remove('hl')},2400);return}if(++t<20)setTimeout(go,150)}
+function run(){setTimeout(go,250);setTimeout(go,1000)}if(document.readyState==='complete')run();else addEventListener('load',run)})();</script>
 </body></html>
