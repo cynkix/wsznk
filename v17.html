@@ -3873,7 +3873,7 @@ draw();new MutationObserver(function(){setTimeout(draw,60)}).observe(document.do
 .sqr[data-lit~=p] .sqr-ln[data-s=p],.sqr[data-lit~=a] .sqr-ln[data-s=a],.sqr[data-lit~=m] .sqr-ln[data-s=m],.sqr[data-lit~=x] .sqr-ln[data-s=x]{opacity:1;box-shadow:0 0 10px rgba(226,0,26,.55)}
 @media(prefers-reduced-motion:reduce){.sqr-ln{transition:none}}
 /* survol d'un onglet (01 Offres…) : toute la face s'allume en noir (rollover seulement) */
-.sqr:not(.has)[data-face="p"] .sqr-f[data-f=p] .sqr-t,.sqr:not(.has)[data-face="a"] .sqr-f[data-f=a] .sqr-t,.sqr:not(.has)[data-face="m"] .sqr-f[data-f=m] .sqr-t,.sqr:not(.has)[data-face="x"] .sqr-f[data-f=x] .sqr-t{background:#0B0C10;color:#fff}
+.sqr:not(.has)[data-face="p"] .sqr-f[data-f=p] .sqr-t,.sqr:not(.has)[data-face="a"] .sqr-f[data-f=a] .sqr-t,.sqr:not(.has)[data-face="m"] .sqr-f[data-f=m] .sqr-t,.sqr:not(.has)[data-face="x"] .sqr-f[data-f=x] .sqr-t{background:linear-gradient(135deg,#EE2238,#BF1D67);color:#fff}
 html[data-theme="dark"] .sqr:not(.has)[data-face="p"] .sqr-f[data-f=p] .sqr-t,html[data-theme="dark"] .sqr:not(.has)[data-face="a"] .sqr-f[data-f=a] .sqr-t,html[data-theme="dark"] .sqr:not(.has)[data-face="m"] .sqr-f[data-f=m] .sqr-t,html[data-theme="dark"] .sqr:not(.has)[data-face="x"] .sqr-f[data-f=x] .sqr-t{background:linear-gradient(135deg,#EE2238,#BF1D67)}
 .sqr-f[data-f=p]{grid-area:top}.sqr-f[data-f=a]{grid-area:left}.sqr-f[data-f=m]{grid-area:right}.sqr-f[data-f=x]{grid-area:bot}
 .sqr-h{display:flex;align-items:baseline;gap:10px;margin:0 0 10px;font-family:var(--display);font-size:12.5px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:var(--ink)}
@@ -3952,7 +3952,7 @@ ring+='<div class="sqr-mid sqr-rv"><olyric-shapes class="sqr-z" theme="clair" sh
 var glyph=function(side){var e={p:'M6 5H28',a:'M5 6V28',m:'M29 6V28',x:'M6 29H28'}[side];return '<svg viewBox="0 0 34 34" aria-hidden="true"><rect x="5.5" y="5.5" width="23" height="23" rx="3" fill="none" stroke="currentColor" stroke-opacity=".35"/><path d="'+e+'" stroke="#E2001A" stroke-width="3" stroke-linecap="round"/></svg>'};
 var tabsH='<div class="sqr-tabs sqr-rv">'+FACES.map(function(f){return '<button type="button" class="sqr-tab" data-face="'+f[0]+'" aria-pressed="false">'+glyph(f[0])+'<div><small>'+f[1]+'</small><b>'+f[2]+'</b><span>'+f[3]+'</span></div></button>'}).join('')+'</div>';
 root.innerHTML='<canvas class="sqr-mx" aria-hidden="true"></canvas>'+tabsH+ring;
-var D=document.getElementById('sqr-d'),btn={},sel=null,hov=null,face='';
+var D=document.getElementById('sqr-d'),btn={},sel=null,hov=null,face='',hovF='';
 [].forEach.call(root.querySelectorAll('.sqr-t'),function(b){btn[b.getAttribute('data-k')]=b});
 var names=function(keys,t){var r=keys.filter(function(k){return k[0]===t}).map(function(k){return esc(NAME[t](+k.slice(1)))});return r.length?r.join(' · '):''};
 function line(label,keys,t){var n=names(keys,t);return n?'<p class="sqr-r"><b>'+label+'</b> — '+n+'</p>':''}
@@ -3969,8 +3969,9 @@ function render(){var k=hov||sel,h=k?info(k):(face?faceInfo(face):DEF);if(h===la
 function paint(){var k=hov||sel,on={},rel={};if(k){on[k]=1;nb(k).forEach(function(q){rel[q]=1})}
  Object.keys(btn).forEach(function(q){btn[q].classList.toggle('on',!!on[q]);btn[q].classList.toggle('rel',!on[q]&&!!rel[q])});
  root.classList.toggle('has',!!k);root.setAttribute('data-face',face);var lit={};if(k){lit[k[0]]=1;nb(k).forEach(function(q){lit[q[0]]=1})}else if(face)lit[face]=1;root.setAttribute('data-lit',Object.keys(lit).join(' '));LITM=k?k[0]:face;LITR={};if(k)nb(k).forEach(function(q){LITR[q[0]]=1});if(k!==lastK){lastK=k;kick(k)}
- [].forEach.call(root.querySelectorAll('.sqr-tab'),function(b){b.setAttribute('aria-pressed',b.getAttribute('data-face')===face?'true':'false')});render()}
+ [].forEach.call(root.querySelectorAll('.sqr-tab'),function(b){b.setAttribute('aria-pressed',b.getAttribute('data-face')===(face||hovF||(k?k[0]:''))?'true':'false')});render()}
 var wide=function(){return innerWidth>900};
+[].forEach.call(root.querySelectorAll('.sqr-f'),function(z){var f=z.getAttribute('data-f');z.addEventListener('mouseenter',function(){if(wide()){hovF=f;paint()}});z.addEventListener('mouseleave',function(){if(hovF===f){hovF='';paint()}})});
 [].forEach.call(root.querySelectorAll('.sqr-t'),function(b){var k=b.getAttribute('data-k');
  b.addEventListener('mouseenter',function(){if(wide()){hov=k;paint()}});
  b.addEventListener('mouseleave',function(){hov=null;paint()});
