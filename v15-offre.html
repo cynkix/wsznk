@@ -2210,8 +2210,7 @@ function renderItem(k,feed){var t=k[0],i=+k.slice(1),b=band(t),rel=nb(k),by=func
  else{main='<div class="of6-blk"><h2>Savoir-faire clés</h2>'+li(KW[i])+'</div>';side=group('Mobilisée dans les offres',by('p'))}
  var n=b.names.length,pv=t+((i+n-1)%n),nx=t+((i+1)%n);
  return '<div><p class="of6-ey"><i style="font-style:normal">'+b.n+'</i>'+esc(b.kw)+'<span>'+esc(b.kind)+'</span></p><h2 class="of6-t">'+esc(b.names[i])+'</h2>'+(lead?'<p class="of6-lead">'+esc(lead)+'</p>':'')
-  +(feed?'<div class="of6-cta"><button type="button" class="of6-more" data-more="'+k+'" aria-haspopup="dialog">Voir le détail<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></button></div>':'')
-  +(feed?'':'<div class="of6-cols'+(main?'':' one')+'">'+(main?'<div>'+main+'</div>':'')+'<div>'+side+'</div></div>')
+  +'<div class="of6-cols'+(main?'':' one')+'">'+(main?'<div>'+main+'</div>':'')+'<div>'+side+'</div></div>'
   +(feed?'':'<div class="of6-nav"><a class="pv" href="#'+pv+'" data-k="'+pv+'"><small>← Précédent</small>'+esc(name(pv))+'</a><a class="nx" href="#'+nx+'" data-k="'+nx+'"><small>Suivant →</small>'+esc(name(nx))+'</a></div>'+'<div class="of6-ph"><b>Détail de l’offre</b>Contenu et mise en page à venir, d’après la maquette de la page offre.</div>')+'</div>'}
 function feedHTML(){var h='<div class="of6-feed">';BANDS.forEach(function(b){h+='<section class="of6-fb" id="s-'+b.k+'"><h2 class="of6-bh">'+icon(+b.n-1)+'<span>Nos '+esc(b.kw.toLowerCase())+'</span></h2><p class="of6-lead">'+esc(b.tag)+'</p></section>';b.names.forEach(function(nm,i){var k=b.k+i;h+='<article class="of6-fi" id="s-'+k+'" data-s="'+k+'">'+renderItem(k,'feed')+'</article>'})});return h+'</div>'}
 var mdl=null,mdK=null,lastFocus=null;
