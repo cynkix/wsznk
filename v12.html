@@ -3695,7 +3695,7 @@ function apply(){
 var uiTouched=false;['wheel','touchstart','keydown','mousedown'].forEach(function(e){addEventListener(e,function(){uiTouched=true},{passive:true,once:true})});
 function upd(){tk=false;var r=wrap.getBoundingClientRect(),vh=innerHeight;sw.classList.toggle('show',r.top<vh*.7&&r.bottom>vh*.3&&innerWidth>900);
  if(!active)return;var T0=parseFloat(getComputedStyle(card).top)||92,t=tr.getBoundingClientRect(),p=(T0-t.top)/extra;
- if(!wrap.classList.contains('svb2-ph')&&card.getBoundingClientRect().top<vh*.42){wrap.classList.add('svb2-ph');setTimeout(function(){wrap.classList.add('svb2-in');
+ if(!wrap.classList.contains('svb2-ph')&&card.getBoundingClientRect().top<vh*.62){wrap.classList.add('svb2-ph');setTimeout(function(){wrap.classList.add('svb2-in');
   /* sans geste de la personne, la suite (nouvelle phrase puis matrice) démarre toute seule, pour ne pas laisser une zone vide */
   setTimeout(function(){if(uiTouched||!active)return;var T1=parseFloat(getComputedStyle(card).top)||92,t1=tr.getBoundingClientRect(),d1=T1-t1.top,v1=innerHeight;if(d1<.19*v1)scrollTo({top:scrollY+(.27*v1-d1),behavior:'smooth'})},4800)},950)}var d=T0-t.top,vh2=innerHeight;wrap.classList.toggle('svb2-s2',d>=.19*vh2);wrap.classList.toggle('svb2-s3',d>=.8*vh2);
  if(mode==='C'&&pyr){var k=d>=.9*vh2?Math.min(8,Math.floor((d-.9*vh2)/(.28*vh2))):-1;if(d>=.8*vh2)pick(Math.max(k,0))}}
