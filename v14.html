@@ -4031,6 +4031,17 @@ html[data-theme="dark"] .fz-so{background:#0B0C10;box-shadow:none}
 html[data-theme="dark"] .fz-so .fz-gh{color:#fff}
 html[data-theme="dark"] .fz-so .fz-t{background:#232A3B;color:#fff}
 html[data-theme="dark"] .fz-so .fz-t::before{color:#FF6683}
+/* V3.5 : fils plus fins, textes approches/expertises en poids normal, tags constat/impacts alignés sur les deux panneaux */
+.fz-in path{stroke-width:1.3;stroke-opacity:.7}
+.fz-in circle{r:3.5}
+.fz-ed path{stroke-width:1.5}
+.fz-ed.has path.on{stroke-width:2}
+.fz-ed .fz-db{r:4}.fz-ed .fz-do{r:5.5}
+.fz-bt li{font-weight:500}
+.fz-bt li{font-family:var(--body,inherit)}
+.fz-s2 .fz-tags,.fz-tags{column-gap:clamp(90px,10vw,150px)}
+.fz-tags ul{gap:6px 22px}
+.fz-tags li{font-size:12px;font-weight:500}
 </style>
 <script id="fz-in-js">
 (function(){var key='';function go(){var so=document.querySelector('.fz-on .fz-so');if(!so)return;var ul=so.querySelector('.fz-ul');if(!ul)return;var lis=[].slice.call(ul.children),R=so.getBoundingClientRect();
