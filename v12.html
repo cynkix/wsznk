@@ -3689,7 +3689,7 @@ function apply(){
  wrap.classList.add('svb2-on');var ok=mode!=='A'&&fits();wrap.classList.toggle('svb2-on',ok);wrap.classList.toggle('svb2-c',ok&&mode==='C');active=ok;pyrMove(ok&&mode==='C');
  [].forEach.call(sw.querySelectorAll('button'),function(b){b.setAttribute('aria-pressed',String(b.getAttribute('data-m')===mode))});
  if(ok){var h=card.offsetHeight;extra=Math.round(innerHeight*(mode==='C'?3.7:1.6));tr.style.height=(h+extra)+'px';card.style.setProperty('--svb2-top',Math.max(88,(innerHeight-h)/2)+'px');
-  var st=tr.querySelector('.svb2-st'),tg=tr.querySelector('.svb2-tags'),mh=tr.querySelector('.svb2-mx').offsetHeight,th=tg.offsetHeight;wrap.classList.add('svb2-s2');tg.style.transition='none';var sm=tg.offsetHeight;tg.offsetHeight;tg.style.transition='';wrap.classList.remove('svb2-s2');st.style.setProperty('--svb2-ty',(mh+26)+'px');var dh=tr.querySelector('.svb2-dt').offsetHeight,rh=mode==='C'?tr.querySelector('.svb2-real').offsetHeight:0;st.style.setProperty('--svb2-sh',Math.max(th,mh+26+sm,mh+26+dh,rh)+'px');h=card.offsetHeight;tr.style.height=(h+extra)+'px';card.style.setProperty('--svb2-top',Math.max(88,(innerHeight-h)/2)+'px')}
+  var st=tr.querySelector('.svb2-st'),tg=tr.querySelector('.svb2-tags'),mh=tr.querySelector('.svb2-mx').offsetHeight,th=tg.offsetHeight;wrap.classList.add('svb2-s2');tg.style.transition='none';var sm=tg.offsetHeight;tg.offsetHeight;tg.style.transition='';wrap.classList.remove('svb2-s2');st.style.setProperty('--svb2-ty',(mh+26)+'px');var dh=tr.querySelector('.svb2-dt').offsetHeight,rh=mode==='C'?Math.max(tr.querySelector('.svb2-real').offsetHeight,pyr?pyr.offsetHeight:0):0;st.style.setProperty('--svb2-sh',Math.max(th,mh+26+sm,mh+26+dh,rh)+'px');h=card.offsetHeight;tr.style.height=(h+extra)+'px';card.style.setProperty('--svb2-top',Math.max(88,(innerHeight-h)/2)+'px')}
  else{tr.style.height='';tr.style.removeProperty('display');card.parentNode.style.display='';wrap.classList.remove('svb2-s2','svb2-s3')}
  upd()}
 var uiTouched=false;['wheel','touchstart','keydown','mousedown'].forEach(function(e){addEventListener(e,function(){uiTouched=true},{passive:true,once:true})});
@@ -3734,7 +3734,7 @@ html[data-theme="dark"] body .svb2-s2 .svb2-tags>div:first-child li::before{back
 <style id="pyr-cardlink-css">
 /* la carte de l'offre est elle-même le lien vers le détail : plus de bouton, pour ne pas le confondre avec « Voir toutes les offres » */
 html body .pyr-cd{position:relative;cursor:pointer;transition:border-color .25s ease,box-shadow .25s ease}
-html body .pyr-cd .pyr-go{position:absolute;inset:0;margin:0;padding:0;border-radius:inherit;font-size:0;line-height:0;background:none !important;box-shadow:none !important;color:transparent;gap:0;z-index:2}
+html body .pyr-cd .pyr-go{position:absolute;top:0;left:0;right:0;bottom:0;width:100%;height:100%;align-self:stretch;display:block;margin:0;padding:0;border-radius:inherit;font-size:0;line-height:0;background:none !important;box-shadow:none !important;color:transparent;gap:0;z-index:2}
 html body .pyr-cd .pyr-go svg{display:none}
 html body .pyr-cd::after{content:"";position:absolute;top:22px;right:22px;width:34px;height:34px;border-radius:50%;box-shadow:inset 0 0 0 1.5px rgba(11,15,25,.18);background:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%234b5468%22 stroke-width=%222.2%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M7 17 17 7M8 7h9v9%22/%3E%3C/svg%3E") center/16px no-repeat;pointer-events:none;transition:box-shadow .25s ease,background-color .25s ease}
 html body .pyr-cd:hover{border-color:#E2001A;box-shadow:0 14px 34px -18px rgba(226,0,26,.45)}
@@ -3753,6 +3753,11 @@ addEventListener('scroll',function(){requestAnimationFrame(u)},{passive:true});a
 .svb2-hd h3:first-child .hb{white-space:normal;max-width:min(100%,1040px)}
 .svb2-s3 .svb2-hd h3:first-child{grid-column:1 / -1}
 .svb2-s3 .svb2-hd h3:nth-child(2){position:absolute;visibility:hidden;pointer-events:none}
+</style>
+<style id="svb2-s3-balance">
+/* phrase sur 2 lignes en matrice : la matrice remonte pour retrouver de l'air en bas de la carte */
+.svb2-c.svb2-s3 .svb2-real{top:-34px}
+.svb2-c.svb2-s3 .svb2-dt{top:-34px}
 </style>
 <style id="svb2-all-css">
 .svb2-all{position:absolute;right:clamp(24px,4vw,56px);bottom:clamp(16px,1.8vw,26px);display:inline-flex;align-items:center;gap:8px;padding:9px 18px;border-radius:999px;background:linear-gradient(135deg,#EE2238,#BF1D67);color:#fff !important;font:700 13px var(--display,inherit);text-decoration:none !important;box-shadow:0 8px 20px -10px rgba(191,29,103,.7);opacity:0;pointer-events:none;transform:translateY(8px);transition:opacity .5s ease,transform .5s ease,filter .2s;z-index:5}
