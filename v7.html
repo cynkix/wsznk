@@ -3512,11 +3512,12 @@ if(window.ResizeObserver)new ResizeObserver(draw).observe(cols);
 </script>
 <style id="v3-dark-css">
 /* V3 : la carte du dessous passe en negatif (fond noir) pour faire ressortir la carte offres ; CTA remplace « Et pour les mettre en oeuvre » */
-.svc .v3k-card{background:#0B0C10 !important;box-shadow:none !important}
-.svc .v3k-hd h3,.svc .v3k-k,.svc .v3k-tags li{color:#fff !important}
-.svc .v3k-hd h3 em{color:#FF3B52 !important}
-.svc .v3k-tags li::before{background:transparent !important;color:#FF3B52 !important;border-color:#FF3B52 !important}
-.svc .v3k-tags li::after{background:#FF3B52 !important}
+.svc .v3k-card{transition:background-color .5s ease}
+.svc.v3-neg .v3k-card{background:#0B0C10 !important;box-shadow:none !important}
+.svc.v3-neg .v3k-hd h3,.svc.v3-neg .v3k-k,.svc.v3-neg .v3k-tags li{color:#fff !important}
+.svc.v3-neg .v3k-hd h3 em{color:#FF3B52 !important}
+.svc.v3-neg .v3k-tags li::before{background:transparent !important;color:#FF3B52 !important;border-color:#FF3B52 !important}
+.svc.v3-neg .v3k-tags li::after{background:#FF3B52 !important}
 .svc .svc-off .svc-sep,.svc .svc-off .svc-cols2{display:none !important}
 .svc .svc-off .v3-all{display:flex;justify-content:center;margin:clamp(22px,2.6vw,34px) 0 clamp(6px,1vw,10px)}
 @media(min-width:901px){.sv-cta#solutions{display:none !important}}
@@ -3525,5 +3526,10 @@ if(window.ResizeObserver)new ResizeObserver(draw).observe(cols);
 (function(){var sep=document.querySelector('.svc-off .svc-sep');if(!sep)return;var d=document.createElement('div');d.className='v3-all';
 d.innerHTML='<a class="zx-btn" href="v7-offres.html">Voir toutes les offres<svg class="zx-ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>';
 sep.parentNode.insertBefore(d,sep)})();
+</script>
+<script id="v3-neg-js">
+(function(){var w=document.querySelector('.svc'),c=w&&w.querySelector('.v3k-card'),o=w&&w.querySelector('.svc-off');if(!c||!o)return;
+function u(){var on=innerWidth>900&&o.getBoundingClientRect().top<c.getBoundingClientRect().bottom-60;w.classList.toggle('v3-neg',on)}
+addEventListener('scroll',u,{passive:true});addEventListener('resize',u);u()})();
 </script>
 </body></html>
