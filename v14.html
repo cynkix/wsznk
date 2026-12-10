@@ -3842,6 +3842,7 @@ tr.innerHTML='<div class="svb-card fz-card"><div class="fz-hd"><h3><em>Nous maî
 +'<div class="fz-bt"><div><p class="fz-k">Approches opérationnelles</p><ul>'+AP.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul></div><div><p class="fz-k">Expertises</p><ul class="fz-ex">'+EX.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul></div></div>'
 +'</div></div>';
 a.parentNode.insertBefore(tr,a);
+(function(){var n=0;function wr(node){[].slice.call(node.childNodes).forEach(function(c){if(c.nodeType===3){var f=document.createDocumentFragment();c.textContent.split('').forEach(function(ch){if(ch===' '||ch==='\u00a0'){f.appendChild(document.createTextNode(ch));return}var sp=document.createElement('span');sp.className='fz-ch';sp.style.setProperty('--c',n++);sp.textContent=ch;f.appendChild(sp)});c.parentNode.replaceChild(f,c)}else if(c.nodeType===1&&c.tagName!=='BR')wr(c)})}tr.querySelectorAll('.fz-hd h3').forEach(wr)})();
 var card=tr.firstChild,mx=tr.querySelector('.fz-mx'),svg=tr.querySelector('.fz-ed'),T={b:[],o:[]};
 [].forEach.call(tr.querySelectorAll('.fz-t'),function(b){T[b.dataset.s][+b.dataset.i]=b});
 var paths=[];
@@ -3872,7 +3873,7 @@ function apply(){
  upd()}
 function upd(){tk=false;var r=wrap.getBoundingClientRect(),vh=innerHeight;sw.classList.toggle('show',r.top<vh*.7&&r.bottom>vh*.3&&innerWidth>900);
  if(!active)return;var T0=parseFloat(getComputedStyle(card).top)||92,t=tr.getBoundingClientRect(),p=(T0-t.top)/extra;
- var sm=p>=.03;wrap.classList.toggle('fz-sm',sm);if(sm)wrap.classList.add('fz-go');
+ if(!wrap.classList.contains('fz-lit')&&r.top<vh*.7)wrap.classList.add('fz-lit');var sm=p>=.03;wrap.classList.toggle('fz-sm',sm);if(sm)wrap.classList.add('fz-go');
  wrap.classList.toggle('fz-s2',p>=.12);wrap.classList.toggle('fz-s3',p>=.5)}
 function rq(){if(!tk){tk=true;requestAnimationFrame(upd)}}
 sw.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;mode=b.dataset.m;try{localStorage.setItem(KEY,mode)}catch(x){}apply()});
@@ -3913,5 +3914,15 @@ html[data-theme="dark"] .fz-cue{color:#9AA4B8}
 .fz-bt>div{display:grid;grid-template-columns:clamp(130px,13vw,190px) 1fr;align-items:start;column-gap:16px}
 .fz-bt .fz-k{margin:8px 0 0 !important}
 .fz-bt li{min-height:30px !important;padding:4px 11px !important}
+</style>
+<style id="fz5e-css">
+/* V3.5 B : les lettres de la phrase s'allument une à une (gris très clair vers leurs couleurs) pour attirer l'oeil */
+.fz-on:not(.fz-lit) .fz-hd .fz-ch{color:#E6E8ED !important;-webkit-text-fill-color:#E6E8ED !important}
+.fz-on.fz-lit .fz-hd .fz-ch{animation:fzlit .7s ease backwards;animation-delay:calc(var(--c)*.04s + .15s)}
+@keyframes fzlit{from{color:#E6E8ED;-webkit-text-fill-color:#E6E8ED}}
+html[data-theme="dark"] .fz-on:not(.fz-lit) .fz-hd .fz-ch{color:#2B303B !important;-webkit-text-fill-color:#2B303B !important}
+html[data-theme="dark"] .fz-on.fz-lit .fz-hd .fz-ch{animation-name:fzlitd}
+@keyframes fzlitd{from{color:#2B303B;-webkit-text-fill-color:#2B303B}}
+@media(prefers-reduced-motion:reduce){.fz-on .fz-hd .fz-ch{animation:none !important;color:inherit !important}}
 </style>
 </body></html>
