@@ -4004,23 +4004,41 @@ html[data-theme="dark"] .fz-s2 .fz-tags li{color:#C8CEDB}
 .fz-ed.has .fz-do.on{r:9}
 </style>
 <style id="fz5h-css">
-/* V3.5 : les building blocks arrivent un par un (on les ajoute les uns aux autres), puis fusionnent un instant en un seul bloc avant de se dissocier ; les offres métier et les liens suivent */
-.fz-so .fz-t{transform:translateX(-46px) scale(.9);transition-duration:.25s,.25s,.25s,.45s,.7s;transition-timing-function:ease,ease,ease,ease,cubic-bezier(.2,1.35,.4,1)}
+/* V3.5 : les building blocks arrivent un par un (on les ajoute les uns aux autres) ; puis des liens internes montrent qu'ils se combinent entre eux ; panneau clair */
+.fz-on:not(.fz-s2) .fz-so .fz-t{transform:translateX(-46px) scale(.9)}
+.fz-so .fz-t{transition-duration:.25s,.25s,.25s,.45s,.7s;transition-timing-function:ease,ease,ease,ease,cubic-bezier(.2,1.35,.4,1)}
 .fz-lt .fz-t{transition-duration:.25s,.25s,.25s,.5s,.6s}
 .fz-s2 .fz-so .fz-t::before{animation:fzplus .7s cubic-bezier(.2,1.5,.4,1) both;animation-delay:calc(var(--bd,0s) + .15s)}
 @keyframes fzplus{0%{transform:scale(0) rotate(-90deg);opacity:0}60%{transform:scale(1.5) rotate(0deg);opacity:1}100%{transform:scale(1) rotate(0deg);opacity:1}}
-.fz-s2 .fz-so .fz-ul{animation:fzfuse 1.5s cubic-bezier(.6,0,.3,1) 3.15s both}
-@keyframes fzfuse{0%{gap:7px}35%,60%{gap:0}100%{gap:7px}}
-.fz-s2 .fz-so{animation:fzglow 1.5s ease 3.15s both}
-@keyframes fzglow{0%,100%{box-shadow:0 0 0 0 rgba(226,0,26,0)}45%{box-shadow:0 0 0 5px rgba(226,0,26,.28),0 0 28px rgba(226,0,26,.35)}}
-.fz-s2 .fz-so .fz-ul li:not(:first-child):not(:last-child) .fz-t{animation:fzmerge 1.5s cubic-bezier(.6,0,.3,1) 3.15s both}
-.fz-s2 .fz-so .fz-ul li:first-child .fz-t{animation:fzmergeT 1.5s cubic-bezier(.6,0,.3,1) 3.15s both}
-.fz-s2 .fz-so .fz-ul li:last-child .fz-t{animation:fzmergeB 1.5s cubic-bezier(.6,0,.3,1) 3.15s both}
-@keyframes fzmerge{35%,60%{border-radius:0}}
-@keyframes fzmergeT{35%,60%{border-radius:12px 12px 0 0}}
-@keyframes fzmergeB{35%,60%{border-radius:0 0 12px 12px}}
+.fz-so{position:relative;background:#fff;box-shadow:0 10px 34px rgba(11,15,25,.09)}
+.fz-so .fz-gh{color:#0B0F19}
+.fz-so .fz-t{background:#F1F2F6;color:#0B0F19}
+.fz-so .fz-t::before{color:#E2001A}
+.fz-so .fz-t.rel::before{color:#E2001A}
+.fz-so .fz-t.cur::before{color:#fff}
+.fz-so .fz-ul{margin-left:34px}
+.fz-in{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible;pointer-events:none;z-index:1}
+.fz-in path{fill:none;stroke:#E2001A;stroke-width:2.2;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;stroke-opacity:.8;transition:stroke-dashoffset .7s ease 0s}
+.fz-in circle{fill:#E2001A;opacity:0;transition:opacity .3s ease 0s}
+.fz-s2 .fz-in path{stroke-dashoffset:0;transition-delay:calc(3.3s + var(--k)*.12s)}
+.fz-s2 .fz-in circle{opacity:1;transition-delay:calc(3.1s + var(--k)*.12s)}
+.fz-s2 .fz-so{animation:fzpulse 1.2s ease 3.3s both}
+@keyframes fzpulse{0%,100%{box-shadow:0 10px 34px rgba(11,15,25,.09)}50%{box-shadow:0 10px 34px rgba(226,0,26,.22),0 0 0 3px rgba(226,0,26,.18)}}
 .fz-ed path,.fz-ed .fz-dt{transition-delay:0s}
 .fz-s2 .fz-ed path{transition-delay:calc(4.5s + var(--k)*.07s),0s,0s}
 .fz-ed .fz-dt{transition:opacity .4s ease 4.5s,fill .25s,r .25s}
+html[data-theme="dark"] .fz-so{background:#0B0C10;box-shadow:none}
+html[data-theme="dark"] .fz-so .fz-gh{color:#fff}
+html[data-theme="dark"] .fz-so .fz-t{background:#232A3B;color:#fff}
+html[data-theme="dark"] .fz-so .fz-t::before{color:#FF6683}
 </style>
+<script id="fz-in-js">
+(function(){var key='';function go(){var so=document.querySelector('.fz-on .fz-so');if(!so)return;var ul=so.querySelector('.fz-ul');if(!ul)return;var lis=[].slice.call(ul.children),R=so.getBoundingClientRect();
+var ys=lis.map(function(l){var r=l.getBoundingClientRect();return Math.round(r.top+r.height/2-R.top)});var k=ys.join(',')+'|'+Math.round(R.width);if(k===key&&so.querySelector('.fz-in'))return;key=k;
+var old=so.querySelector('.fz-in');if(old)old.remove();var u=ul.getBoundingClientRect(),x=Math.round(u.left-R.left-14),NS='http://www.w3.org/2000/svg',svg=document.createElementNS(NS,'svg');svg.setAttribute('class','fz-in');svg.setAttribute('aria-hidden','true');
+var P=[[0,1,0],[1,2,0],[2,3,0],[3,4,0],[0,2,15],[1,3,15],[2,4,15],[0,3,24],[1,4,24]],h='';
+P.forEach(function(p,i){var y1=ys[p[0]],y2=ys[p[1]];if(y1==null||y2==null)return;var d=p[2]?'M'+x+' '+y1+' C'+(x-p[2]*1.6)+' '+y1+' '+(x-p[2]*1.6)+' '+y2+' '+x+' '+y2:'M'+x+' '+y1+' L'+x+' '+y2;h+='<path pathLength="1" style="--k:'+i+'" d="'+d+'"/>'});
+ys.forEach(function(y,i){h+='<circle style="--k:'+i+'" cx="'+x+'" cy="'+y+'" r="4.5"/>'});svg.innerHTML=h;so.appendChild(svg)}
+setInterval(go,700);window.addEventListener('resize',function(){key=''});setTimeout(go,300)})();
+</script>
 </body></html>
