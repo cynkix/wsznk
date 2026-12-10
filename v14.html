@@ -3865,7 +3865,7 @@ function apply(){
  var ok=mode==='B'&&innerWidth>900&&!reduce;
  if(ok){var hd=tr.querySelector('.fz-hd'),wasSm=wrap.classList.contains('fz-sm');wrap.classList.remove('fz-sm');hd.style.minHeight='';var h3s=[].slice.call(hd.querySelectorAll('h3'));h3s.forEach(function(x){x.style.transition='none'});var hh=hd.offsetHeight;h3s.forEach(function(x){x.offsetHeight;x.style.transition=''});if(wasSm)wrap.classList.add('fz-sm');var ch=card.offsetHeight;card.style.setProperty('--fz-c',Math.max(0,Math.round((ch-hh)/2-hd.offsetTop-6))+'px');if(!card.querySelector('.fz-cue')){var cu=document.createElement('div');cu.className='fz-cue';cu.setAttribute('aria-hidden','true');cu.innerHTML='<span>Faites défiler</span><i></i>';card.appendChild(cu)}
  var mh=mx.offsetHeight,th=tg.offsetHeight,bh=bt.offsetHeight;wrap.classList.add('fz-s2');tg.style.transition='none';var sm=tg.offsetHeight;tg.offsetHeight;tg.style.transition='';wrap.classList.remove('fz-s2');
-  st.style.setProperty('--fz-ty',(mh+14)+'px');st.style.setProperty('--fz-sh',Math.max(th,mh+14+sm,mh+14+bh)+'px');
+  st.style.setProperty('--fz-ty',(mh+14)+'px');st.style.setProperty('--fz-sm',(sm+20)+'px');st.style.setProperty('--fz-sh',Math.max(th,sm+20+mh+14+bh)+'px');
   wrap.classList.add('fz-sm');var h=card.offsetHeight;if(!wasSm)wrap.classList.remove('fz-sm');ok=h+100<=innerHeight;
   if(ok){extra=Math.round(innerHeight*.4);tr.style.height=(h+extra)+'px';card.style.setProperty('--fz-top',Math.max(88,(innerHeight-h)/2)+'px');draw()}}
  if(ok){pinY=Math.round(tr.getBoundingClientRect().top+scrollY-(Math.max(88,(innerHeight-h)/2)));if(!inited){inited=true;done=scrollY>pinY+1;prevY=scrollY;if(done)setStep(LAST)}}
@@ -3968,5 +3968,22 @@ html[data-theme="dark"] .fz-on.fz-lit .fz-hd em .fz-ch{color:#E2001A !important;
 .fz-all a:hover{filter:brightness(1.06)}
 .fz-all a:focus-visible,.fz-bt li a:focus-visible{outline:2px solid #E2001A;outline-offset:2px}
 .fz-t{text-decoration:none}
+</style>
+<style id="fz5f-css">
+/* V3.5 B : les mots-clés (constat, impacts) restent, en petit, au-dessus des blocs méthodes & solutions / votre enjeu */
+.fz-on.fz-s2 .fz-tags{opacity:1;pointer-events:auto;transform:none}
+.fz-on.fz-s2 .fz-mx{transform:translateY(var(--fz-sm,90px))}
+.fz-bt{top:calc(var(--fz-ty,300px) + var(--fz-sm,90px))}
+.fz-s2 .fz-tags li{color:#3b4254}
+.fz-s2 .fz-tags ul{display:flex;flex-wrap:wrap;gap:3px 16px}
+.fz-s2 .fz-tags li{font-size:11px}
+html[data-theme="dark"] .fz-s2 .fz-tags li{color:#C8CEDB}
+.fz-ul{height:200px;gap:7px}
+.fz-bt{gap:10px !important}
+.fz-bt li{min-height:24px !important;padding:2px 9px !important;font-size:11px !important;border-radius:9px}
+.fz-bt ul{gap:5px}
+.fz-bt .fz-k{margin-top:5px !important}
+.fz-card.svb-card{row-gap:0}
+.fz-st{margin-top:22px}
 </style>
 </body></html>
