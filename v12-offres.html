@@ -3424,4 +3424,6 @@ function ctx(a){var t,k;
  return t?'Bonjour, je souhaite échanger sur '+k+' « '+t+' ».':''}
 document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('.md-cta');if(!a)return;var m=document.getElementById('msg');if(!m)return;var c=ctx(a);if(!c)return;if(!m.value||m.value===last){m.value=c;last=c;m.dispatchEvent(new Event('input',{bubbles:true}))}},true);
 })();</script>
+<style id="fofull-sw-css">.fosw{position:fixed;left:18px;bottom:18px;z-index:9000;display:flex;gap:2px;padding:4px;border-radius:999px;background:#fff;box-shadow:0 8px 28px rgba(11,15,25,.18),0 0 0 1px rgba(11,15,25,.08);font:700 12px var(--display,inherit)}.fosw a{padding:8px 14px;border-radius:999px;color:#4b5468;text-decoration:none}.fosw a small{font-weight:500;opacity:.7;margin-left:4px}.fosw a.on{background:linear-gradient(135deg,#EE2238,#BF1D67);color:#fff}html[data-theme="dark"] .fosw{background:#161A24}html[data-theme="dark"] .fosw a{color:#B6BECF}html[data-theme="dark"] .fosw a.on{color:#fff}@media(max-width:900px){.fosw{display:none}}</style>
+<div class="fosw" role="group" aria-label="Variante de la page offres"><a href="v12-offres.html" class="on" aria-current="page">Résumé<small>actuelle</small></a><a href="v12-offres-full.html">Offre complète<small>sans modale</small></a></div>
 </body></html>
