@@ -3956,4 +3956,26 @@ apply();
 })();
 </script>
 
+<style id="svs-ly-css">
+/* lien tags / 4 couches : repère d'arête (haut = offres, gauche = building blocks, droite = méthodes, bas = expertises) + nom de la couche */
+.svs-kw li[data-s]::before{width:10px;height:10px;border-radius:2px;background:transparent;border:1px solid #C5CAD5;box-sizing:border-box}
+.svs-kw li[data-s=p]::before{border-top:3px solid #E2001A}
+.svs-kw li[data-s=x]::before{border-bottom:3px solid #E2001A}
+.svs-kw li[data-s=a]::before{border-left:3px solid #E2001A}
+.svs-kw li[data-s=m]::before{border-right:3px solid #E2001A}
+.svs-kw li[data-s]::after{content:attr(data-l);order:3;font-family:var(--display);font-size:.62em;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:#8A91A1;white-space:nowrap}
+html body .svsB .svs-card.b-st2 .svs-kw li[data-s]::after{display:none}
+html[data-theme="dark"] .svs-kw li[data-s]::before{border-color:#4A5163}
+html[data-theme="dark"] .svs-kw li[data-s=p]::before{border-top-color:#FF4A5E}
+html[data-theme="dark"] .svs-kw li[data-s=x]::before{border-bottom-color:#FF4A5E}
+html[data-theme="dark"] .svs-kw li[data-s=a]::before{border-left-color:#FF4A5E}
+html[data-theme="dark"] .svs-kw li[data-s=m]::before{border-right-color:#FF4A5E}
+html[data-theme="dark"] .svs-kw li[data-s]::after{color:#8F97A8}
+</style>
+<script id="svs-ly-js">
+(function(){var N={p:'Offres',a:'Building blocks',m:'Méthodes',x:'Expertises'};
+var M={'Données fragmentées':'x','Systèmes legacy':'p','Architecture mille-feuilles':'x','Silos organisationnels':'m','Transformation permanente':'m','Complexité croissante':'a','Pression sur les coûts':'p',
+'Alignement avec la stratégie d’entreprise':'p','Sécurité, conformité, durabilité':'x','Pertinence des logiciels pour les métiers':'a','Bénéfices tangibles de l’IA':'p','Réduction du time-to-market':'m','Innovation continue':'a'};
+document.querySelectorAll('.svs-kw li').forEach(function(li){var k=M[li.textContent.trim()];if(k){li.setAttribute('data-s',k);li.setAttribute('data-l',N[k])}})})();
+</script>
 </body></html>
