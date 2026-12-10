@@ -4134,7 +4134,7 @@ html[data-theme="dark"] body .svs-card .svs-it b,html[data-theme="dark"] body .s
 html[data-theme="dark"] body .svs-card .svs-it span,html[data-theme="dark"] body .svs-card .svs-l .svs-lbl::after{color:#aab1c0 !important}
 html[data-theme="dark"] .svs-orb path.o1{stroke:rgba(255,255,255,.2)}html[data-theme="dark"] .svs-orb path.o2{stroke:rgba(255,255,255,.09)}
 html[data-theme="dark"] body .svs-card .svs-mid::after{background-color:#0f1117}
-.svs-sq{display:none;position:absolute;left:0;top:0;pointer-events:none;z-index:3;overflow:visible}
+.svs-sq{display:none;position:absolute;left:0;top:0;pointer-events:none;z-index:3}
 .svsB .svs-sq{display:block}
 .svsB .svs-card .svs-mid::after{display:none !important}
 .svs-sq .q1{fill:#fff;stroke:rgba(226,0,26,.55);stroke-width:1.2;vector-effect:non-scaling-stroke}
@@ -4144,36 +4144,29 @@ html[data-theme="dark"] body .svs-card .svs-mid::after{background-color:#0f1117}
 html[data-theme="dark"] .svs-sq .q1{fill:#0f1117}html[data-theme="dark"] .svs-sq .q2{stroke:rgba(255,255,255,.2)}
 </style>
 <script id="svs-orb-js">
-(function(){var card=document.querySelector('.svs-card');if(!card)return;
-var wrap=card.closest('.svs'),NS='http://www.w3.org/2000/svg',svg=document.createElementNS(NS,'svg');
-svg.setAttribute('class','svs-sq');svg.setAttribute('viewBox','0 0 100 100');svg.setAttribute('aria-hidden','true');
-svg.innerHTML='<rect class="q2" x="15" y="15" width="70" height="70" rx="8"/><rect class="q1" x="6" y="6" width="88" height="88" rx="12" pathLength="100"/><path class="qa" d="M33 50h30M54 40l10 10-10 10"/>';
-card.appendChild(svg);
-var P=svg.querySelector('.q1'),Q2=svg.querySelector('.q2'),QA=svg.querySelector('.qa'),dots=[],reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
-var L=P.getTotalLength();P.style.strokeDasharray=L;
-for(var k=0;k<7;k++){var c=document.createElementNS(NS,'circle');c.setAttribute('class',k?'qt':'qd');c.setAttribute('opacity',k?(.5-k*.07).toFixed(2):1);svg.appendChild(c);dots.push(c)}
-var track=card.parentNode,my=null,cy=0,sz=170,t0=performance.now();
+(function(){var card=document.querySelector('.svs-card');if(!card||!customElements.get('olyric-shapes')&&!document.querySelector('script[src="olyric-shapes.js"]'))return;
+var wrap=card.closest('.svs'),sq=document.createElement('olyric-shapes');
+sq.className='svs-sq';sq.setAttribute('theme','clair');sq.setAttribute('shapes','carré');sq.setAttribute('count','24');sq.setAttribute('spacing','2.4');sq.setAttribute('beam','8');sq.setAttribute('spin','0');sq.setAttribute('parallax','1');sq.setAttribute('aria-hidden','true');
+card.appendChild(sq);
+var track=card.parentNode,my=null,cy=0,reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
 function clamp(x,a,b){return Math.max(a,Math.min(b,x))}function ease(x){return x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2}
 card.addEventListener('pointermove',function(e){my=e.clientY-card.getBoundingClientRect().top});
 card.addEventListener('pointerleave',function(){my=null});
-function frame(n){
+function frame(){
  if(!wrap.classList.contains('svsB')){requestAnimationFrame(frame);return}
  var h=card.offsetHeight,w=card.offsetWidth,T=parseFloat(getComputedStyle(card).top)||92,tr=track.getBoundingClientRect(),extra=Math.max(1,track.offsetHeight-h);
  var p=reduce?1:clamp((T-tr.top)/extra,0,1);
  var M=card.querySelector('.svs-mid').getBoundingClientRect(),cr=card.getBoundingClientRect();
  var hh=card.querySelector('.svs-h').getBoundingClientRect(),hy=(hh.top+hh.height/2)-cr.top;
  var lists=card.querySelector('.svs-bbs').getBoundingClientRect();
- var restY=(M.top+M.height/2)-cr.top, minY=(lists.top-cr.top)+30, maxY=(lists.bottom-cr.top)-30;
+ var restY=(M.top+M.height/2)-cr.top, minY=(lists.top-cr.top)+60, maxY=(lists.bottom-cr.top)-60;
  var q=ease(clamp((p-.06)/.34,0,1));
- var big=Math.min(128,w*.1),small=40;sz=big+(small-big)*q;
+ var big=Math.min(330,w*.23),small=190,sz=big+(small-big)*q;
  var targetY=hy+(restY-hy)*q;
  if(q>=1&&my!==null)targetY=clamp(my,minY,maxY);
  cy+=(targetY-cy)*(q<1?1:.12);
- svg.style.width=svg.style.height=sz+'px';svg.style.left=(w/2-sz/2)+'px';svg.style.top=(cy-sz/2)+'px';
- var dr=clamp(p/.07,0,1);P.style.strokeDashoffset=L*(1-dr);svg.style.opacity=clamp(p/.02,0,1)*.0+1;
- Q2.style.opacity=.9*dr;QA.style.opacity=clamp((q-.6)/.4,0,1);
- var u=reduce?0:((n-t0)/9000)%1,rd=Math.max(3.2,2.8*100/sz);
- dots.forEach(function(c,k){var d=(((u*L-k*L*.012)%L)+L)%L,pt=P.getPointAtLength(d);c.setAttribute('cx',pt.x);c.setAttribute('cy',pt.y);c.setAttribute('r',k?rd*(1-k*.1):rd);c.style.opacity=dr>.95?'':0});
+ sq.style.width=sq.style.height=sz+'px';sq.style.left=(w/2-sz/2)+'px';sq.style.top=(cy-sz/2)+'px';
+ sq.style.opacity=clamp(p/.05,0,1);
  requestAnimationFrame(frame)}
 requestAnimationFrame(frame);
 })();
