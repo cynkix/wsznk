@@ -28,13 +28,15 @@
   ];
   const VERT = `attribute float aT; varying float vT;
     void main(){ vT=aT; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0); }`;
-  const FRAG = `uniform float uHead,uPulse,uFade,uOp; uniform vec3 uColor,uBeam; varying float vT;
+  const FRAG = `uniform float uHead,uPulse,uFade,uOp; uniform vec3 uColor,uBeam; uniform vec4 uSide; varying float vT;
     void main(){
       if(vT>uHead) discard;
       float d=uPulse-vT; if(d<-0.5) d+=1.0; if(d>0.5) d-=1.0;
       float beam = d>=0.0 ? exp(-d*55.0) : exp(d*900.0);
-      float a = clamp(uOp + beam*0.95, 0.0, 1.0) * uFade;
+      float sd = (vT<0.125||vT>0.875) ? uSide.x : (vT<0.375 ? uSide.y : (vT<0.625 ? uSide.z : uSide.w));
+      float a = clamp(uOp + beam*0.95 + sd*0.8, 0.0, 1.0) * uFade;
       vec3 c = mix(uColor, uBeam, clamp(beam*1.2,0.0,1.0));
+      c = mix(c, vec3(0.886,0.0,0.102), sd);
       gl_FragColor=vec4(c,a);
     }`;
   const PVERT = `attribute float aA; varying float vA; uniform float uSize;
@@ -48,6 +50,9 @@
     static get observedAttributes() { return ['theme', 'spacing']; }
     set scene(v) { this._tg = Object.assign(this._tg || { x: 0, y: 0, ry: 0, sp: 1, sc: 1 }, v); }
     get scene() { return this._tg; }
+    // côté du carré qui s'allume en rouge : p = haut, m = droite, x = bas, a = gauche ('' = aucun)
+    set side(v) { this._sideT = v || ''; }
+    get side() { return this._sideT || ''; }
     get shapeName() { return this._S[this._a || 0].name; }
     connectedCallback() {
       this.style.display = 'block';
@@ -92,7 +97,7 @@
         geo.setAttribute('aT', new T.BufferAttribute(at, 1));
         const mat = new T.ShaderMaterial({ vertexShader: VERT, fragmentShader: FRAG, transparent: true, depthWrite: false,
           uniforms: { uHead: { value: 0 }, uPulse: { value: 0 }, uFade: { value: 1 }, uOp: { value: 0.3 },
-            uColor: { value: new T.Color() }, uBeam: { value: new T.Color() } } });
+            uColor: { value: new T.Color() }, uBeam: { value: new T.Color() }, uSide: { value: new T.Vector4() } } });
         const line = new T.Line(geo, mat);
         line.frustumCulled = false;
         this._group.add(line);
@@ -168,6 +173,10 @@
       this._group.rotation.y = -0.6 + st.ry + t * num(this, 'spin', 0.08) + this._sx * 0.4 * px;
       this._group.rotation.x = 0.3 + Math.sin(t * 0.07) * 0.08 + this._sy * 0.22 * px;
       this._pMat.uniforms.uSize.value = num(this, 'beam', 9);
+      const TG = { p: [1, 0, 0, 0], m: [0, 1, 0, 0], x: [0, 0, 1, 0], a: [0, 0, 0, 1] }[this._sideT] || [0, 0, 0, 0];
+      const sd = (this._sd = this._sd || [0, 0, 0, 0]);
+      for (let i = 0; i < 4; i++) sd[i] += (TG[i] - sd[i]) * 0.1;
+      this._lines.forEach((L) => L.mat.uniforms.uSide.value.set(sd[0], sd[1], sd[2], sd[3]));
       const pPos = this._pGeo.attributes.position.array, pA = this._pGeo.attributes.aA.array;
       this._lines.forEach((L, idx) => {
         const u = L.mat.uniforms, age = t - L.birth;
