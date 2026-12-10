@@ -3854,7 +3854,7 @@ function hi(s,i){svg.classList.add('has');[].forEach.call(tr.querySelectorAll('.
  paths.forEach(function(p){var on=s==='b'?+p.dataset.b===i:+p.dataset.o===i;p.classList.toggle('on',on);if(on){var o=T[s==='b'?'o':'b'][s==='b'?+p.dataset.o:+p.dataset.b];o.classList.add('rel')}})}
 function lo(){svg.classList.remove('has');paths.forEach(function(p){p.classList.remove('on')});[].forEach.call(tr.querySelectorAll('.fz-t'),function(t){t.classList.remove('cur','rel')})}
 [].forEach.call(tr.querySelectorAll('.fz-t'),function(b){var s=b.dataset.s,i=+b.dataset.i;b.addEventListener('mouseenter',function(){hi(s,i)});b.addEventListener('focus',function(){hi(s,i)});b.addEventListener('blur',lo);b.addEventListener('mouseleave',lo)});
-var KEY='znk-fz5-mode',mode='B',tk=false,reduce=matchMedia('(prefers-reduced-motion:reduce)').matches,extra=0,active=false;
+var KEY='znk-fz5-mode',mode='B',tk=false,reduce=matchMedia('(prefers-reduced-motion:reduce)').matches,extra=0,intro=0,active=false,CH=[].slice.call(tr.querySelectorAll('.fz-ch')),litN=-1;
 try{var sv=localStorage.getItem(KEY);if(sv==='A'||sv==='B')mode=sv}catch(e){}
 var sw=document.createElement('div');sw.className='fz-ab';sw.setAttribute('role','group');sw.setAttribute('aria-label','Comparer les deux versions de la section');
 sw.innerHTML='<button type="button" data-m="A" aria-pressed="false">Version A <small>actuelle</small></button><button type="button" data-m="B" aria-pressed="false">Version B <small>fusion</small></button>';
@@ -3866,14 +3866,15 @@ function apply(){
  var mh=mx.offsetHeight,th=tg.offsetHeight,bh=bt.offsetHeight;wrap.classList.add('fz-s2');tg.style.transition='none';var sm=tg.offsetHeight;tg.offsetHeight;tg.style.transition='';wrap.classList.remove('fz-s2');
   st.style.setProperty('--fz-ty',(mh+26)+'px');st.style.setProperty('--fz-sh',Math.max(th,mh+26+sm,mh+26+bh)+'px');
   var h=card.offsetHeight;ok=h+100<=innerHeight;
-  if(ok){extra=Math.round(innerHeight*1.6);tr.style.height=(h+extra)+'px';card.style.setProperty('--fz-top',Math.max(88,(innerHeight-h)/2)+'px');draw()}}
+  if(ok){intro=Math.round(innerHeight*.5);extra=Math.round(innerHeight*1.6)+intro;tr.style.height=(h+extra)+'px';card.style.setProperty('--fz-top',Math.max(88,(innerHeight-h)/2)+'px');draw()}}
  wrap.classList.toggle('fz-on',ok);active=ok;
  if(!ok){tr.style.height='';wrap.classList.remove('fz-s2','fz-s3','fz-sm')}
  [].forEach.call(sw.querySelectorAll('button'),function(b){b.setAttribute('aria-pressed',String(b.dataset.m===mode))});
  upd()}
 function upd(){tk=false;var r=wrap.getBoundingClientRect(),vh=innerHeight;sw.classList.toggle('show',r.top<vh*.7&&r.bottom>vh*.3&&innerWidth>900);
  if(!active)return;var T0=parseFloat(getComputedStyle(card).top)||92,t=tr.getBoundingClientRect(),p=(T0-t.top)/extra;
- if(!wrap.classList.contains('fz-lit')&&r.top<vh*.7)wrap.classList.add('fz-lit');var sm=p>=.03;wrap.classList.toggle('fz-sm',sm);if(sm)wrap.classList.add('fz-go');
+ var d=T0-t.top,q=Math.max(0,Math.min(1,d/(intro*.9))),n=Math.round(q*CH.length);if(n!==litN){litN=n;CH.forEach(function(c,i){c.classList.toggle('lit',i<n)})}
+ p=Math.max(0,d-intro)/(extra-intro);var sm=d>=intro;wrap.classList.toggle('fz-sm',sm);if(sm)wrap.classList.add('fz-go');
  wrap.classList.toggle('fz-s2',p>=.12);wrap.classList.toggle('fz-s3',p>=.5)}
 function rq(){if(!tk){tk=true;requestAnimationFrame(upd)}}
 sw.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;mode=b.dataset.m;try{localStorage.setItem(KEY,mode)}catch(x){}apply()});
@@ -3916,14 +3917,14 @@ html[data-theme="dark"] .fz-cue{color:#9AA4B8}
 .fz-bt li{min-height:30px !important;padding:4px 11px !important}
 </style>
 <style id="fz5e-css">
-/* V3.5 B : les lettres de la phrase s'allument une à une (gris très clair vers leurs couleurs) pour attirer l'oeil */
-.fz-on:not(.fz-lit) .fz-hd .fz-ch{color:#E6E8ED !important;-webkit-text-fill-color:#E6E8ED !important}
-.fz-on.fz-lit .fz-hd .fz-ch{animation:fzlit .7s ease backwards;animation-delay:calc(var(--c)*.04s + .15s)}
-@keyframes fzlit{from{color:#E6E8ED;-webkit-text-fill-color:#E6E8ED}}
-html[data-theme="dark"] .fz-on:not(.fz-lit) .fz-hd .fz-ch{color:#2B303B !important;-webkit-text-fill-color:#2B303B !important}
-html[data-theme="dark"] .fz-on.fz-lit .fz-hd .fz-ch{animation-name:fzlitd}
-@keyframes fzlitd{from{color:#2B303B;-webkit-text-fill-color:#2B303B}}
-@media(prefers-reduced-motion:reduce){.fz-on .fz-hd .fz-ch{animation:none !important;color:inherit !important}}
+/* V3.5 B : les lettres de la phrase s'allument avec le scroll (gris très clair vers leurs couleurs), avant l'arrivée des mots-clés */
+.fz-on .fz-hd .fz-ch{color:#E6E8ED !important;-webkit-text-fill-color:#E6E8ED !important;transition:color .25s ease,-webkit-text-fill-color .25s ease}
+.fz-on .fz-hd em .fz-ch.lit{color:#E2001A !important;-webkit-text-fill-color:#E2001A !important}
+.fz-on .fz-hd .fz-ch.lit{color:var(--ink,#0B0C10) !important;-webkit-text-fill-color:var(--ink,#0B0C10) !important}
+.fz-on .fz-hd em .fz-ch.lit{color:#E2001A !important;-webkit-text-fill-color:#E2001A !important}
+html[data-theme="dark"] .fz-on .fz-hd .fz-ch{color:#2B303B !important;-webkit-text-fill-color:#2B303B !important}
+html[data-theme="dark"] .fz-on .fz-hd .fz-ch.lit{color:#fff !important;-webkit-text-fill-color:#fff !important}
+html[data-theme="dark"] .fz-on .fz-hd em .fz-ch.lit{color:#E2001A !important;-webkit-text-fill-color:#E2001A !important}
 </style>
 <style id="fz-plus-css">
 /* méthodes & solutions : un « + » devant chaque bloc, car les blocs se combinent librement entre eux */
