@@ -3694,7 +3694,7 @@ function apply(){
  upd()}
 function upd(){tk=false;var r=wrap.getBoundingClientRect(),vh=innerHeight;sw.classList.toggle('show',r.top<vh*.7&&r.bottom>vh*.3&&innerWidth>900);
  if(!active)return;var T0=parseFloat(getComputedStyle(card).top)||92,t=tr.getBoundingClientRect(),p=(T0-t.top)/extra;
- if(!wrap.classList.contains('svb2-in')&&r.top<vh*.85)wrap.classList.add('svb2-in');var d=T0-t.top,vh2=innerHeight;wrap.classList.toggle('svb2-s2',d>=.19*vh2);wrap.classList.toggle('svb2-s3',d>=.8*vh2);
+ if(!wrap.classList.contains('svb2-ph')&&card.getBoundingClientRect().top<vh*.42){wrap.classList.add('svb2-ph');setTimeout(function(){wrap.classList.add('svb2-in')},950)}var d=T0-t.top,vh2=innerHeight;wrap.classList.toggle('svb2-s2',d>=.19*vh2);wrap.classList.toggle('svb2-s3',d>=.8*vh2);
  if(mode==='C'&&pyr){var k=d>=.9*vh2?Math.min(8,Math.floor((d-.9*vh2)/(.28*vh2))):-1;if(d>=.8*vh2)pick(Math.max(k,0))}}
 var lastPick=-1;
 function pick(n){if(n===lastPick)return;var b=[].slice.call(pyr.querySelectorAll('.pyr-tl')).filter(function(x){var i=x.querySelector('i');return i&&i.textContent.trim()===String(n+1)})[0];if(b){lastPick=n;b.click()}}
@@ -3732,5 +3732,12 @@ html[data-theme="dark"] body .svb2-s2 .svb2-tags>div:first-child li::before{back
 .svb2-s2 .svb2-all,.svb2-s3 .svb2-all{opacity:1;pointer-events:auto;transform:none}
 .svb2-all:hover{filter:brightness(1.07)}
 .svb2-all:focus-visible{outline:2px solid #E2001A;outline-offset:2px}
+</style>
+<style id="svb2-ph-css">
+/* la section démarre quand elle est plus au centre de l'écran : d'abord les phrases, ensuite les mots-clés */
+.svb2-on .svb2-hd h3{opacity:0;transform:translateY(16px);transition:opacity .8s ease,transform .8s cubic-bezier(.22,.8,.2,1)}
+.svb2-on .svb2-hd h3:nth-child(2){transition-delay:.25s}
+.svb2-on.svb2-ph .svb2-hd h3{opacity:1;transform:none}
+.svb2-on:not(.svb2-in) .svb2-tags li{animation:none}
 </style>
 </body></html>
