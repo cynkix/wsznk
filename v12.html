@@ -3540,7 +3540,7 @@ var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isInter
 .svb2-on .svb2-track{display:block}
 .svb2-on .svb2-a{display:none !important}
 .svb2-track+.svb-card{margin-top:clamp(20px,2.4vw,32px)}
-.svb2-card{position:sticky;top:var(--svb2-top,92px);padding:clamp(28px,3vw,44px) clamp(24px,4vw,56px) !important}
+.svb2-card{white-space:normal;font-weight:400;position:sticky;top:var(--svb2-top,92px);padding:clamp(28px,3vw,44px) clamp(24px,4vw,56px) !important}
 .svb2-hd{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,64px)}
 .svb2-hd h3{margin:0;font-family:var(--display,Montserrat),sans-serif;font-weight:700;font-size:clamp(22px,2.5vw,38px);line-height:1.15;letter-spacing:-.015em;color:var(--ink,#0B0C10);white-space:nowrap}
 .svb2-hd h3 em{font-style:normal;color:#E2001A}
@@ -3621,9 +3621,12 @@ html[data-theme="dark"] .svb2-tags li[data-s=m]::before,html[data-theme="dark"] 
 @keyframes svb2li{to{opacity:1;transform:none}}
 @keyframes svb2ul{0%{transform:scaleX(0);opacity:1}55%{transform:scaleX(1);opacity:1}100%{transform:scaleX(1);opacity:0}}
 @keyframes svb2ck{to{background:#E2001A;color:#fff}}
-.svb2-s2 .svb2-tags li{font-size:11.5px;padding-left:19px}
+.svb2-tags li{font-weight:600}
+.svb2-s2 .svb2-tags li{font-size:11.5px;padding-left:19px;font-weight:600;white-space:nowrap}
 .svb2-s2 .svb2-tags li::before{width:13px;height:13px;top:.1em;font-size:8px;line-height:10px}
 .svb2-s2 .svb2-tags li::after{left:19px}
+.svb2-s2 .svb2-tags li::before{animation:none !important;border-color:var(--ink,#0B0C10);background:var(--ink,#0B0C10);color:#fff}
+html[data-theme="dark"] .svb2-s2 .svb2-tags li::before{border-color:#fff;background:#fff;color:#000}
 .svb2-s2 .svb2-k{font-size:10.5px !important;margin-bottom:10px !important}
 .svb2-real{white-space:normal;font-weight:400;position:absolute;left:0;right:0;top:0;opacity:0;pointer-events:none;transition:opacity .6s ease .3s}
 .svb2-real .pyr{margin:0}
@@ -3659,7 +3662,7 @@ function tl(k){return '<div class="pyr-w" data-k="'+k+'"><button type="button" c
 var m4='',m5='';for(var k=0;k<4;k++)m4+=tl(k);for(k=4;k<9;k++)m5+=tl(k);
 var tr=document.createElement('div');tr.className='svb2-track';
 tr.innerHTML='<div class="svb-card svb2-card"><div class="svb2-hd"><h3><span class="ha"><em>Nous maîtrisons</em><br><em>la complexité</em> des SI<br>et des organisations…</span><span class="hb"><em>Nos offres</em> s’appuient sur<br>des briques fonctionnelles<br>et des méthodes éprouvées…</span></h3><h3><span class="ha">… pour traduire vos<br>investissements IT en<br><em>valeur métier mesurable.</em></span><span class="hb">… pour <em>concrétiser</em><br><em>votre ambition.</em></span></h3></div>'
-+'<div class="svb2-st"><div class="svb2-tags"><div><p class="svb2-k">Le constat</p><ul>'+CONST.map(li).join('')+'</ul></div><div><p class="svb2-k">6 impacts concrets</p><ul>'+IMP.map(li).join('')+'</ul></div></div>'
++'<div class="svb2-st"><div class="svb2-tags"><div><p class="svb2-k">Le constat</p><ul>'+CONST.map(li).join('')+'</ul></div><div><p class="svb2-k">6 impacts concrets</p><ul>'+IMP.map(function(x,i){return li(x,i+CONST.length)}).join('')+'</ul></div></div>'
 +'<div class="svb2-mx"><div class="pyr-so"><p class="pyr-gh">Building blocks</p><div class="pyr-g5">'+m5+'</div></div><div class="pyr-lt svb2-of"><p class="pyr-gh">Offres métier</p><div class="pyr-g4">'+m4+'</div></div></div>'
 +'<div class="svb2-real"></div><div class="svb2-dt"><div><p class="svb2-dn"></p><p class="svb2-dd"></p></div><div><p class="svb2-dk">S’appuie sur</p><p class="svb2-dr"></p></div></div></div></div>';
 a.parentNode.insertBefore(tr,a);
