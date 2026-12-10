@@ -1972,7 +1972,6 @@ html[data-theme="dark"] .tl20-top{background:rgba(14,16,21,.8)}
 <main id="top" class="of6">
 <section class="of6-oh" id="of6-intro" aria-labelledby="of6-ot"><effect-3d-duo id="oh-fx" count="18" speed="1.4" parallax="0.4" beam="7" aria-hidden="true"></effect-3d-duo><h1 id="of6-ot">Neuf offres, sept méthodes,<br>huit expertises :<br><em>un même système de delivery.</em></h1><p class="oh-p">L’offre dit ce que nous livrons. L’approche opérationnelle dit comment nous intégrons vos équipes et votre organisation, et y déployons nos expertises.</p><a class="oh-cta" href="#of6-mod">Découvrir</a></section>
 <section class="of6-top" id="of6-mod"><div class="wrap">
-<div class="of6-bcrow"><nav class="of6-bc" aria-label="Fil d’Ariane"><a href="v15.html">Accueil</a><span aria-hidden="true">›</span><a href="#p" data-k="p" id="bc-b">Offres</a><span aria-hidden="true">›</span><span aria-current="page" id="bc-k">Offres</span></nav><div class="of6-vs" role="group" aria-label="Piste de navigation"><button type="button" data-v="b" aria-pressed="true">Piste B · Mix V3</button><button type="button" data-v="a" aria-pressed="false">Piste A · Allégée</button></div></div>
 <div class="lb-tabs" id="tabs" role="tablist" aria-label="Niveaux"></div>
 <div class="of6-lay">
 <aside class="ln" id="ln" aria-label="Offres, building blocks, méthodes et expertises"></aside>
@@ -2159,6 +2158,10 @@ sel.addEventListener('change',function(){var id=sel.value;
 <script>(function(){var s=document.getElementById('contact');if(!s)return;s.addEventListener('pointermove',function(e){var r=s.getBoundingClientRect();s.style.setProperty('--mx',(e.clientX-r.left)+'px');s.style.setProperty('--my',(e.clientY-r.top)+'px')})})();</script>
 <script src="mmenu.js" defer></script>
 <script id="nocache-nav">document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[href]");if(!a)return;var h=a.getAttribute("href")||"";var m=h.match(/^(v[0-9a-z-]*\.html)(#.*)?$/);if(!m)return;a.setAttribute("href",m[1]+"?r="+Date.now()+(m[2]||""))},true);</script>
+<script src="3dduo.js"></script>
+<script>(function(){var z=document.getElementById('oh-fx');if(!z)return;function dk(){return document.documentElement.getAttribute('data-theme')==='dark'}
+function sy(){z.setAttribute('theme',dk()?'sombre':'rougenoir')}sy();customElements.whenDefined('effect-3d-duo').then(function(){z.setShape('duo')});
+new MutationObserver(sy).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']})})();</script>
 <script src="pyr-data.js"></script>
 <script id="of6-js">(function(){
 var P=window.PYR;if(!P)return;var V=P.V,G=P.G,A=P.A,M=P.M,MS=P.MS,X=P.X,KW=P.KW;
@@ -2181,7 +2184,7 @@ var mq=matchMedia('(max-width:1000px)');function mob(){return mq.matches}
 function initial(){var h=(window.__h0||'').replace('#','');if(valid(h))return h;var q=new URLSearchParams(window.__q0||'').get('k');if(valid(q))return q;return mob()?null:'p'}
 var cur=initial();
 var ln=document.getElementById('ln'),win=document.getElementById('win'),tabs=document.getElementById('tabs'),root=document.getElementById('top');
-var VAR='b';try{var vq=new URLSearchParams(window.__q0||'').get('v'),vs=sessionStorage.getItem('zk-offre-v');VAR=(vq==='b'||vq==='a')?vq:(vs==='a'?'a':'b')}catch(e){}
+var VAR='b';
 var lastBand=cur?cur[0]:'p';
 function li(a){return '<ul class="l">'+a.map(function(c){return '<li>'+esc(c)+'</li>'}).join('')+'</ul>'}
 function group(lbl,ks){return ks.length?'<div class="of6-rg"><p>'+lbl+'</p><div class="of6-rel">'+ks.map(function(k){return '<a href="#'+k+'" data-k="'+k+'">'+esc(name(k))+'</a>'}).join('')+'</div></div>':''}
@@ -2211,18 +2214,14 @@ function paintA(){var rel=cur&&cur.length>1?nb(cur):[];
  [].forEach.call(ln.querySelectorAll('.ln-i'),function(a){var k=a.getAttribute('data-k');a.classList.toggle('cur',k===cur);a.classList.toggle('rel',rel.indexOf(k)>-1);if(k===cur)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current')})}
 function paint(){var old=document.getElementById('mcard');if(old)old.parentNode.removeChild(old);
  if(!mob()&&cur&&cur.length===1)cur+='0';
- root.setAttribute('data-v',VAR);[].forEach.call(document.querySelectorAll('.of6-vs button'),function(x){x.setAttribute('aria-pressed',x.getAttribute('data-v')===VAR?'true':'false')});
+ root.setAttribute('data-v',VAR);
  if(VAR==='b'){if(cur&&cur.length===1){lastBand=cur[0];cur=mob()?null:cur+'0'}if(!cur&&!mob())cur=lastBand+'0';if(cur)lastBand=cur[0];buildB();tabs.hidden=false;var on=tabs.querySelector('.lb-tab.on');if(on&&mob())tabs.scrollLeft=Math.max(0,on.offsetLeft-24)}
  else{tabs.innerHTML='';tabs.hidden=true;if(!ln.querySelector('.ln-t'))buildA();if(!mob()&&!cur)cur='p0';if(cur)lastBand=cur[0]}
  if(mob()){win.innerHTML='';if(cur){var host=VAR==='b'?ln.querySelector('.lb-i.cur'):ln.querySelector('.ln-t[data-l="'+cur[0]+'"]'),d=document.createElement('div');d.className='ln-card';d.id='mcard';d.innerHTML='<button type="button" class="ln-x" data-close="1" aria-label="Fermer">×</button>'+content(cur);if(VAR==='b')host.parentNode.insertBefore(d,host.nextSibling);else host.appendChild(d)}}
  else if(!win.querySelector('.of6-feed'))win.innerHTML=feedHTML();
  if(VAR==='a')paintA();
  crumbs()}
-function crumbs(){var b=cur?band(cur[0]):null,item=!!cur&&cur.length>1;
- document.title=(item?name(cur):(b?b.kw:'Offres'))+' · Zenika';
- var bb=document.getElementById('bc-b'),bk=document.getElementById('bc-k'),sp=bk.previousElementSibling;
- bb.textContent=b?b.kw:'Offres';bb.setAttribute('data-k',b?b.k:'p');bb.setAttribute('href','#'+(b?b.k:'p'));bb.removeAttribute('aria-current');
- if(item){bk.textContent=name(cur);bk.hidden=false;sp.hidden=false}else{bk.hidden=true;sp.hidden=true;if(b&&!mob()){bb.removeAttribute('href');bb.setAttribute('aria-current','page')}}}
+function crumbs(){var b=cur?band(cur[0]):null,item=!!cur&&cur.length>1;document.title=(item?name(cur):(b?b.kw:'Offres'))+' · Zenika'}
 var lock=false,lt=0,tick=false;
 function rel(){lock=false;spy()}
 function off(){return VAR==='b'?150:100}
@@ -2242,7 +2241,6 @@ function go(k){if(!valid(k))return;
 }
 function setVar(v){if(v===VAR)return;VAR=v;try{sessionStorage.setItem('zk-offre-v',v)}catch(e){}ln.innerHTML='';ln.removeAttribute('data-b');paint();if(!mob()&&cur)scrollToK(cur,true)}
 document.addEventListener('click',function(e){
- var vb=e.target.closest('.of6-vs button');if(vb){e.preventDefault();setVar(vb.getAttribute('data-v'));return}
  var x=e.target.closest('[data-close]');if(x&&x.closest('.of6')){e.preventDefault();cur=null;try{history.replaceState(null,'',location.pathname+location.search)}catch(_){}paint();return}
  var a=e.target.closest('[data-k]');if(!a||!(a.closest('.of6')))return;e.preventDefault();go(a.getAttribute('data-k'))});
 (mq.addEventListener?mq.addEventListener('change',function(){paint()}):mq.addListener(function(){paint()}));
