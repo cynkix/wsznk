@@ -2680,7 +2680,7 @@ html[data-theme="dark"] .tabs button{color:#aab4c6}html[data-theme="dark"] .tabs
 @media(prefers-reduced-motion:reduce){.tabs{transition:none}}
 </style>
 <script>(function(){var n=document.getElementById('otabs'),A=document.getElementById('ost-track'),B=document.getElementById('reponses'),O=document.getElementById('offres')||document.getElementById('contact');if(!n||!A||!B)return;var bt=[].slice.call(n.querySelectorAll('button'));
-bt.forEach(function(b){b.addEventListener('click',function(){var t=document.getElementById(b.dataset.t);if(!t)return;var y=b.dataset.t==='offres-pile'?document.getElementById('offres-pile').getBoundingClientRect().top+scrollY:t.getBoundingClientRect().top+scrollY-70;scrollTo({top:y,behavior:'instant'})})});
+bt.forEach(function(b){b.addEventListener('click',function(){var t=document.getElementById(b.dataset.t);if(!t)return;var y=b.dataset.t==='offres-pile'?document.getElementById('offres-pile').getBoundingClientRect().top+scrollY:t.getBoundingClientRect().top+scrollY-70;(window.__jmp?__jmp(y):scrollTo({top:y,behavior:'instant'}))})});
 var tk=false;function upd(){tk=false;var vh=innerHeight,a=A.getBoundingClientRect(),b=B.getBoundingClientRect(),o=O?O.getBoundingClientRect():{top:1e9};var show=a.top<vh*.35&&o.top>vh*.4;n.classList.toggle('vis',show);var X=document.getElementById('expertises'),three=X&&X.getBoundingClientRect().top<vh*.5,two=b.top<vh*.5&&!three;bt[0].classList.toggle('on',!two&&!three);bt[1].classList.toggle('on',two);if(bt[2])bt[2].classList.toggle('on',!!three)}
 addEventListener('scroll',function(){if(!tk){tk=true;requestAnimationFrame(upd)}},{passive:true});addEventListener('resize',upd);upd()})();</script>
 <style id="ost-roue">
@@ -3426,5 +3426,10 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 })();</script>
 <style id="fofull-sw-css">.fosw{position:fixed;left:18px;bottom:18px;z-index:9000;display:flex;gap:2px;padding:4px;border-radius:999px;background:#fff;box-shadow:0 8px 28px rgba(11,15,25,.18),0 0 0 1px rgba(11,15,25,.08);font:700 12px var(--display,inherit)}.fosw a{padding:8px 14px;border-radius:999px;color:#4b5468;text-decoration:none}.fosw a small{font-weight:500;opacity:.7;margin-left:4px}.fosw a.on{background:linear-gradient(135deg,#EE2238,#BF1D67);color:#fff}html[data-theme="dark"] .fosw{background:#161A24}html[data-theme="dark"] .fosw a{color:#B6BECF}html[data-theme="dark"] .fosw a.on{color:#fff}@media(max-width:900px){.fosw{display:none}}</style>
 <div class="fosw" role="group" aria-label="Variante de la page offres"><a href="v12-offres.html" class="on" aria-current="page">Résumé<small>actuelle</small></a><a href="v12-offres-full.html">Offre complète<small>sans modale</small></a></div>
-<script id="jump-direct">document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a.ost-next');if(!a)return;var t=document.querySelector(a.getAttribute('href'));if(!t)return;e.preventDefault();var y=t.getBoundingClientRect().top+scrollY-(a.classList.contains('md-next')?70:0);scrollTo({top:y,behavior:'instant'})},true);</script>
+<script id="jump-direct">(function(){
+function fx(dir){var vh=innerHeight,els=[].slice.call(document.querySelectorAll('.ost-grid>*,.md-grid>*,#expertises>*,.oh>*')).filter(function(e){var r=e.getBoundingClientRect();return r.height>20&&r.bottom>0&&r.top<vh});
+ els.forEach(function(e,i){var d=dir*(36+i*26);try{e.animate([{translate:'0 '+d+'px',opacity:0},{translate:'0 0',opacity:1}],{duration:620+i*70,easing:'cubic-bezier(.2,.8,.2,1)'})}catch(x){}})}
+window.__jmp=function(y){var dir=y>scrollY?1:-1;scrollTo({top:y,behavior:'instant'});if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;requestAnimationFrame(function(){fx(dir)})};
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a.ost-next');if(!a)return;var t=document.querySelector(a.getAttribute('href'));if(!t)return;e.preventDefault();window.__jmp(t.getBoundingClientRect().top+scrollY-(a.classList.contains('md-next')?70:0))},true);
+})();</script>
 </body></html>
