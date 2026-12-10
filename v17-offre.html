@@ -173,8 +173,11 @@ html[data-theme="dark"] .ln-i{background:rgba(255,255,255,.08)}
 .of6-win{min-width:0}
 /* V3.8 : le carré du hero vient se ranger sous le menu latéral ; la barre du côté de la catégorie lue passe en rouge (offres : haut, building blocks : gauche, méthodes : droite, expertises : bas) */
 .ln-col{position:sticky;top:92px}
-.ln-col .ln{position:static;max-height:none;overflow:visible}
-.ln-sq{width:78%;aspect-ratio:1;margin:30px auto 0}
+.ln-col .ln{position:static;max-height:none;overflow:visible;margin-bottom:0;padding-bottom:0}
+.ln-sq{width:70%;aspect-ratio:1;margin:0 auto;position:relative;top:0}
+.of6[data-v="b"] .ln-col .ln,.ln-col .ln{position:static;top:auto;max-height:none;overflow:visible}
+.of6[data-v="b"] .ln-col{top:150px}
+.ln-col{display:flex;flex-direction:column;gap:36px}.ln-col>*{flex-shrink:0}
 .of6-oh>olyric-shapes.dk{position:fixed !important;inset:auto !important;left:0 !important;top:0 !important;z-index:0;transform-origin:50% 50%;will-change:transform}
 @media(max-width:1000px){.ln-col{position:static}.ln-sq{display:none}}
 
