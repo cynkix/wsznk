@@ -4112,8 +4112,8 @@ var wrap=card.closest('.svs')||card.parentNode;
 var track=document.createElement('div');track.className='svs-track';card.parentNode.insertBefore(track,card);track.appendChild(card);
 var q=function(s){return [].slice.call(card.querySelectorAll(s))};
 var L=card.querySelector('.svs-l'),R=card.querySelector('.svs-r');
-var G=[{els:[].slice.call(L.querySelectorAll('.svs-cap li')),t:-.55},
- {els:[].slice.call(R.querySelectorAll('.svs-cap li')),t:-.5},
+var G=[{els:[].slice.call(L.querySelectorAll('.svs-cap li')),t:-.3},
+ {els:[].slice.call(R.querySelectorAll('.svs-cap li')),t:-.22},
  {els:[].slice.call(L.querySelectorAll('.svs-lbl')).concat(q('.svs-bb')),t:.2},
  {els:[].slice.call(R.querySelectorAll('.svs-lbl')).concat(q('.svs-of')),t:.42}];
 G.forEach(function(g){g.els.forEach(function(e,k){e.style.setProperty('--bd',(k*0.07).toFixed(2)+'s')})});
