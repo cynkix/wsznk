@@ -2079,4 +2079,7 @@ addEventListener('scroll',kick,{passive:true});addEventListener('resize',kick);k
 <style id="contact-stack-css">@media(max-width:900px){.two{grid-template-columns:minmax(0,1fr) !important}.cband{grid-template-columns:minmax(0,1fr) !important}.cband .form{width:100%;max-width:none}}</style>
 <script src="mmenu.js" defer></script>
 <script id="nocache-nav">document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[href]");if(!a)return;var h=a.getAttribute("href")||"";var m=h.match(/^(v[0-9a-z-]*\.html)(#.*)?$/);if(!m)return;a.setAttribute("href",m[1]+"?r="+Date.now()+(m[2]||""))},true);</script>
+<script id="zk-offres-link">(function(){var id='';try{id=sessionStorage.getItem('zk-ver')||''}catch(e){}
+var m={v7:'v7-offres.html',v12:'v12-offres-full.html',v13:'v13-offres.html',v14:'v14-offres.html',v15:'v15-offres.html',v16:'v16-offres.html',v17:'v17-offre.html#p'};
+if(!m[id])return;[].forEach.call(document.querySelectorAll('a[href^="v1-solutions.html"]'),function(a){a.setAttribute('href',m[id])})})();</script>
 </body></html>
