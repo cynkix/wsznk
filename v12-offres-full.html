@@ -3432,7 +3432,7 @@ html .pyr9 .ost-it.on .ost-t,html .pyr9 .ost-it.on .ost-t small{color:#0B0C10 !i
 html .pyr9 .ost-it.on .ost-t small{color:#E2001A !important;display:block !important}
 html .pyr9 .ost-it.on .ost-n{background:linear-gradient(135deg,#EE2238,#BF1D67) !important;border-color:transparent !important;color:#fff !important}
 html .pyr9 .ost-it.on .ost-n span{color:#fff !important}
-html .pyr9 .ost-it.on .ost-bd>div{padding:4px 28px 26px;max-height:calc(100vh - 340px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}
+html .pyr9 .ost-it.on .ost-bd>div{padding:4px 28px 16px;max-height:calc(100vh - 300px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}
 html .pyr9 .ost-it.on .ost-bd>div>p,html .pyr9 .ost-it.on .ost-bd>div>.ost-ch,html .pyr9 .ost-it.on .ost-bd>div>.ost-go{display:none !important}
 .fo{display:grid;gap:18px;color:#0B0C10;font-family:var(--body,'Open Sans',sans-serif)}
 .fo-lead{margin:0;font-size:clamp(15px,1.2vw,17px);line-height:1.55;color:#3a4358}
@@ -3468,17 +3468,37 @@ html[data-theme="dark"] .pyr9 .ost-it.on .fo h3,html[data-theme="dark"] .pyr9 .o
 html[data-theme="dark"] .pyr9 .ost-it.on .fo .fo-lead,html[data-theme="dark"] .pyr9 .ost-it.on .fo .fo-x,html[data-theme="dark"] .pyr9 .ost-it.on .fo .fo-case p:not(.fo-k){color:#B6BECF !important}
 html[data-theme="dark"] .pyr9 .ost-it.on .fo .fo-k,html[data-theme="dark"] .pyr9 .ost-it.on .fo .fo-rel b{color:#FF5A70 !important}
 .fo .fo-x{margin-top:12px !important}
+.fo{gap:10px !important}
+.fo-g.n3{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 22px}
+.fo-g.n2{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 26px;align-items:start}
+.fo-g{padding-top:12px !important}
+.fo h3{font-size:16px !important;margin:0 0 8px !important}
+.fo li{font-size:13.5px !important;line-height:1.4 !important}
+.fo-lead{font-size:14.5px !important;line-height:1.5 !important}
+.fo-q{font-size:13.5px !important;line-height:1.5 !important}
+.fo-foot{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;padding-top:12px;border-top:1px solid rgba(11,15,25,.12)}
+.fo-foot .fo-rel{border:0;padding:0}
+.fo-foot .fo-cta{margin-left:auto;padding:0}
+html[data-theme="dark"] .fo-foot{border-color:rgba(255,255,255,.16)}
+.fo-g.n3 h3,.fo-g.sg h3{display:none !important}
+.fo-k{font-size:10.5px !important;letter-spacing:.1em !important;margin-bottom:8px !important}
+.fo-g.n3 .fo-k{min-height:0}
+.fo-lead{margin-bottom:2px !important}
+.fo-foot{gap:8px 18px !important}
+.fo-foot .fo-cta{margin-left:auto}
 </style>
 <script id="full-js">(function(){
 function esc(x){return String(x).replace(/&/g,'&amp;').replace(/</g,'&lt;')}
 function build(t){var o=window.__odD;if(!o)return '';var i=-1;o.D.forEach(function(d,k){if(d.t===t)i=k});if(i<0)return '';var d=o.D[i],x=o.DX[d.t],bb=d.c.length===1&&i<5;
- var cols=d.c.map(function(c){return '<div><p class="fo-k">'+esc(c.tag)+'</p><h3>'+esc(c.h)+'</h3><ul>'+c.p.map(function(p){return '<li>'+esc(p)+'</li>'}).join('')+'</ul><p class="fo-x">'+esc(c.x)+'</p></div>'}).join('');
- var h='<div class="fo"><p class="fo-lead">'+esc(d.lead)+'</p><div class="fo-g'+(d.c.length===1?' one':'')+'">'+cols+'</div>';
- if(x){h+='<div class="fo-case"><p class="fo-k">'+esc(x.cas)+'</p><h3>Ce que nous avons fait</h3>'+x.p.map(function(t){return '<p>'+esc(t)+'</p>'}).join('')+'</div>';
-  h+='<div class="fo-g one"><div><p class="fo-k">Signaux faibles à détecter</p><h3>Quand nous solliciter</h3><ul>'+x.sig.map(function(t){return '<li>'+esc(t)+'</li>'}).join('')+'</ul></div></div><blockquote class="fo-q">'+esc(x.q)+'</blockquote>';
-  if(x.par&&x.par.length)h+='<div class="fo-rel"><b>Partenaires</b>'+x.par.map(function(t){return '<span>'+esc(t)+'</span>'}).join('')+'</div>'}
- h+='<div class="fo-rel"><b>'+(bb?'Mobilisé dans':'Approches associées')+'</b>'+d.r.map(function(r){return '<span>'+esc(r)+'</span>'}).join('')+'</div>';
- h+='<div class="fo-cta"><a href="#contact">Parlons-en <svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div></div>';return h}
+ function col(c){return '<div><p class="fo-k">'+esc(c.tag)+'</p><h3>'+esc(c.h)+'</h3><ul>'+c.p.map(function(p){return '<li>'+esc(p)+'</li>'}).join('')+'</ul></div>'}
+ var cols=d.c.map(col).join('');
+ var sig=x?'<div><p class="fo-k">Signaux faibles à détecter</p><h3>Quand nous solliciter</h3><ul>'+x.sig.map(function(t){return '<li>'+esc(t)+'</li>'}).join('')+'</ul></div>':'';
+ var h='<div class="fo"><p class="fo-lead">'+esc(d.lead)+'</p>';
+ if(bb){h+='<div class="fo-g n2">'+cols+sig+'</div>'}
+ else{h+='<div class="fo-g n3">'+cols+'</div>';if(x)h+='<div class="fo-g n2 sg">'+sig+'<blockquote class="fo-q">'+esc(x.q)+'</blockquote></div>'}
+ if(bb&&x)h+='<blockquote class="fo-q">'+esc(x.q)+'</blockquote>';
+ var par=(x&&x.par&&x.par.length)?'<div class="fo-rel"><b>Partenaires</b>'+x.par.map(function(t){return '<span>'+esc(t)+'</span>'}).join('')+'</div>':'';
+ h+='<div class="fo-foot"><div class="fo-rel"><b>'+(bb?'Mobilisé dans':'Approches associées')+'</b>'+d.r.map(function(r){return '<span>'+esc(r)+'</span>'}).join('')+'</div>'+par+'<div class="fo-cta"><a href="#contact">Parlons-en <svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div></div></div>';return h}
 function fill(li){if(!li||li.getAttribute('data-fo'))return;var tt=li.querySelector('.ost-t');if(!tt)return;var t=(tt.lastChild&&tt.lastChild.textContent||'').trim();var box=li.querySelector('.ost-bd>div');var h=build(t);if(!h||!box)return;box.insertAdjacentHTML('beforeend',h);li.setAttribute('data-fo','1')}
 function scan(){[].forEach.call(document.querySelectorAll('#p9-list .ost-it.on'),fill)}
 function init(){scan();var l=document.getElementById('p9-list');if(l)new MutationObserver(scan).observe(l,{subtree:true,attributes:true,attributeFilter:['class']})}
