@@ -3785,8 +3785,8 @@ tr.innerHTML='<div class="svb-card fz-card"><div class="fz-hd"><h3><em>Nous maî
 +'<div class="fz-tags"><div><p class="fz-k">Le constat</p><ul>'+CONST.map(li).join('')+'</ul></div><div><p class="fz-k">6 impacts concrets</p><ul>'+IMP.map(li).join('')+'</ul></div></div>'
 +'<div class="fz-mx"><div class="fz-pn fz-so"><p class="fz-gh">Méthodes &amp; solutions<small>building blocks</small></p><ul class="fz-ul">'+BB.map(function(x,i){return '<li><a class="fz-t" href="v16-offres.html#offre-'+(i+1)+'" data-s="b" data-i="'+i+'" style="--bd:'+(i*.07).toFixed(2)+'s">'+esc(x)+'</a></li>'}).join('')+'</ul></div>'
 +'<div class="fz-pn fz-lt"><p class="fz-gh">Votre enjeu<small>offres métier</small></p><ul class="fz-ul">'+OF.map(function(x,i){return '<li><a class="fz-t" href="v16-offres.html#offre-'+(i+6)+'" data-s="o" data-i="'+i+'" style="--bd:'+(.12+i*.07).toFixed(2)+'s">'+esc(x)+'</a></li>'}).join('')+'</ul></div><svg class="fz-ed" aria-hidden="true"></svg></div>'
-+'<div class="fz-bt"><div><p class="fz-k">Approches opérationnelles</p><ul>'+AP.map(function(x,i){return '<li><a href="v16-offres.html#modele-'+(i+1)+'">'+esc(x)+'</a></li>'}).join('')+'</ul></div><div><p class="fz-k">Expertises</p><ul class="fz-ex">'+EX.map(function(x,i){return '<li><a href="v16-offres.html#expertise-'+(i+1)+'">'+esc(x)+'</a></li>'}).join('')+'</ul></div></div>'
-+'</div></div>';
++'<div class="fz-bt"><div><p class="fz-k">Approches opérationnelles</p><ul>'+AP.map(function(x,i){return '<li><a href="v16-offres.html#modele-'+(i+1)+'">'+esc(x)+'</a></li>'}).join('')+'</ul></div><div><p class="fz-k">Expertises</p><ul class="fz-ex">'+EX.map(function(x,i){return '<li><a href="v16-offres.html#expertise-'+(i+1)+'">'+esc(x)+'</a></li>'}).join('')+'</ul></div></div></div>'+'<a class="fz-all" href="v16-offres.html">Voir toutes les offres <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>'
++'</div>';
 a.parentNode.insertBefore(tr,a);
 var card=tr.firstChild,mx=tr.querySelector('.fz-mx'),svg=tr.querySelector('.fz-ed'),T={b:[],o:[]};
 [].forEach.call(tr.querySelectorAll('.fz-t'),function(b){T[b.dataset.s][+b.dataset.i]=b});
@@ -3821,7 +3821,7 @@ function upd(){tk=false;var r=wrap.getBoundingClientRect(),vh=innerHeight;sw.cla
  wrap.classList.toggle('fz-s2',p>=.12);wrap.classList.toggle('fz-s3',p>=.5)}
 function rq(){if(!tk){tk=true;requestAnimationFrame(upd)}}
 sw.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;mode=b.dataset.m;try{localStorage.setItem(KEY,mode)}catch(x){}apply()});
-addEventListener('scroll',rq,{passive:true});addEventListener('resize',apply);
+addEventListener('scroll',rq,{passive:true});addEventListener('resize',apply);addEventListener('load',function(){setTimeout(apply,60)});try{document.fonts&&document.fonts.ready.then(function(){apply()})}catch(e){}
 apply();
 })();
 </script>
@@ -3843,5 +3843,13 @@ apply();
 .fz-bt li a{display:flex;align-items:center;min-height:30px;padding:4px 13px;color:inherit;text-decoration:none;border-radius:inherit}
 .fz-bt li:hover,.fz-bt li:focus-within{background:#E2001A !important;border-color:#E2001A !important;color:#fff !important}
 .fz-t:focus-visible,.fz-bt li a:focus-visible{outline:2px solid #E2001A;outline-offset:2px}
+</style>
+<style id="fz-all-css">
+.fz-all{position:absolute;right:clamp(24px,4vw,56px);bottom:clamp(14px,1.6vw,24px);display:inline-flex;align-items:center;gap:8px;padding:9px 18px;border-radius:999px;background:linear-gradient(135deg,#EE2238,#BF1D67);color:#fff !important;font:700 13px var(--display,inherit);text-decoration:none !important;box-shadow:0 8px 20px -10px rgba(191,29,103,.7);opacity:0;pointer-events:none;transform:translateY(8px);transition:opacity .5s ease,transform .5s ease,filter .2s;z-index:5}
+.fz-s3 .fz-all{opacity:1;pointer-events:auto;transform:none}
+.fz-on .fz-st{margin-top:12px !important}
+.fz-on .fz-card{padding-bottom:calc(clamp(28px,3vw,44px) + 40px) !important}
+.fz-all:hover{filter:brightness(1.07)}
+.fz-all:focus-visible{outline:2px solid #E2001A;outline-offset:2px}
 </style>
 </body></html>
