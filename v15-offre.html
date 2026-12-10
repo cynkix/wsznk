@@ -161,7 +161,14 @@ html[data-theme="dark"] .of6-btn{color:#0B0F19}
 .of6-nav a:hover{color:var(--red)}.of6-nav .nx{text-align:right;margin-left:auto}
 .of6-ph{margin-top:clamp(22px,3vw,34px);padding:clamp(24px,3vw,44px);border:1.5px dashed var(--ln);border-radius:18px;text-align:center;color:var(--g2);font:500 14px/1.5 var(--display,inherit)}
 .of6-ph b{display:block;margin-bottom:6px;color:var(--ink);font-weight:600;font-size:15px}
-@media(max-width:1000px){.of6-lay{grid-template-columns:1fr}.ln{position:static;padding-right:0}.ln-t::before{box-shadow:none}.ln-t:not(.on) .ln-g{display:none}.ln-t:not(.on){padding-bottom:6px}.ln-t:not(.on) .ln-h{margin-bottom:3px}.of6-cards,.of6-cols{grid-template-columns:1fr}.of6-nav a{max-width:48%}}
+/* carte ouverte sous la bande (mobile) */
+.ln-card{position:relative;margin-top:12px;padding:18px 16px 16px;border:1.5px solid var(--red);border-radius:14px;background:var(--bg);animation:of6in .28s ease both}
+.ln-card>div{animation:none}
+.ln-card h1{font-size:clamp(24px,7vw,32px);padding-right:36px}
+.ln-card .of6-ey{padding-right:36px}
+.ln-x{all:unset;box-sizing:border-box;position:absolute;top:10px;right:10px;width:34px;height:34px;display:grid;place-items:center;border:1.5px solid var(--ln);border-radius:50%;font:400 22px/1 var(--display,inherit);color:var(--ink);cursor:pointer;background:var(--bg)}
+.ln-x:hover,.ln-x:focus-visible{border-color:var(--red);color:var(--red);outline:none}
+@media(max-width:1000px){.of6-lay{grid-template-columns:1fr}.ln{position:static;padding-right:0}.ln-t::before{box-shadow:none}.of6-win{display:none}.of6-cards,.of6-cols{grid-template-columns:1fr}.of6-nav a{max-width:48%}.ln-card .of6-ph{padding:20px}}
 </style>
 </head><body>
 <title>Offres · Zenika.com Prototype</title>
@@ -2080,13 +2087,14 @@ function nb(k){var t=k[0],i=+k.slice(1),o=[];
  else{V.forEach(function(v,p){if(v.e.indexOf(i)>-1)o.push('p'+p)})}
  return o}
 function valid(k){var b=k&&band(k[0]);if(!b)return false;if(k.length===1)return true;var i=+k.slice(1);return /^\d+$/.test(k.slice(1))&&i>=0&&i<b.names.length}
-function initial(){var h=(window.__h0||'').replace('#','');if(valid(h))return h;var q=new URLSearchParams(window.__q0||'').get('k');if(valid(q))return q;return 'p'}
+var mq=matchMedia('(max-width:1000px)');function mob(){return mq.matches}
+function initial(){var h=(window.__h0||'').replace('#','');if(valid(h))return h;var q=new URLSearchParams(window.__q0||'').get('k');if(valid(q))return q;return mob()?null:'p'}
 var cur=initial();
 var ln=document.getElementById('ln'),win=document.getElementById('win');
 // menu de gauche
 function buildNav(){var h='';BANDS.forEach(function(b){var n=b.names.length;h+='<section class="ln-t" data-l="'+b.k+'"><button type="button" class="ln-h" data-k="'+b.k+'"><i>'+b.n+'</i><b>'+esc(b.kw)+'</b></button><div class="ln-g '+b.k+'">'+b.names.map(function(nm,j){return '<a class="ln-i'+((n%2&&j===n-1)?' odd':'')+'" href="#'+b.k+j+'" data-k="'+b.k+j+'">'+esc(nm)+'</a>'}).join('')+'</div></section>'});ln.innerHTML=h}
-function paintNav(){var rel=cur.length>1?nb(cur):[];
- [].forEach.call(ln.querySelectorAll('.ln-t'),function(t){t.classList.toggle('on',t.getAttribute('data-l')===cur[0])});
+function paintNav(){var rel=cur&&cur.length>1?nb(cur):[];
+ [].forEach.call(ln.querySelectorAll('.ln-t'),function(t){t.classList.toggle('on',!!cur&&t.getAttribute('data-l')===cur[0])});
  [].forEach.call(ln.querySelectorAll('.ln-i'),function(a){var k=a.getAttribute('data-k');a.classList.toggle('cur',k===cur);a.classList.toggle('rel',rel.indexOf(k)>-1);if(k===cur)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current')})}
 // contenu
 function li(a){return '<ul class="l">'+a.map(function(c){return '<li>'+esc(c)+'</li>'}).join('')+'</ul>'}
@@ -2105,16 +2113,23 @@ function renderItem(k){var t=k[0],i=+k.slice(1),b=band(t),rel=nb(k),by=function(
   +'<div class="of6-cols"><div>'+main+'</div><div>'+side+'</div></div>'
   +'<div class="of6-nav"><a class="pv" href="#'+pv+'" data-k="'+pv+'"><small>← Précédent</small>'+esc(name(pv))+'</a><a class="nx" href="#'+nx+'" data-k="'+nx+'"><small>Suivant →</small>'+esc(name(nx))+'</a></div>'
   +'<div class="of6-ph"><b>Détail de l’offre</b>Contenu et mise en page à venir, d’après la maquette de la page offre.</div></div>'}
-function paint(){var b=band(cur[0]),item=cur.length>1;
- win.innerHTML=item?renderItem(cur):renderBand(b);
+function content(k){return k.length>1?renderItem(k):renderBand(band(k[0]))}
+function paint(){var old=document.getElementById('mcard');if(old)old.parentNode.removeChild(old);
+ if(mob()){win.innerHTML='';if(cur){var sec=ln.querySelector('.ln-t[data-l="'+cur[0]+'"]'),d=document.createElement('div');d.className='ln-card';d.id='mcard';d.innerHTML='<button type="button" class="ln-x" data-close="1" aria-label="Fermer">×</button>'+content(cur);sec.appendChild(d)}}
+ else{if(!cur)cur='p';win.innerHTML=content(cur)}
  paintNav();
- document.title=(item?name(cur):b.kw)+' · Zenika';
- var bb=document.getElementById('bc-b'),bk=document.getElementById('bc-k');bb.textContent=b.kw;bb.setAttribute('data-k',b.k);bb.setAttribute('href','#'+b.k);
- if(item){bk.textContent=name(cur);bk.hidden=false;bk.previousElementSibling.hidden=false}else{bk.hidden=true;bk.previousElementSibling.hidden=true;bb.removeAttribute('href');bb.setAttribute('aria-current','page')}
- if(item)bb.removeAttribute('aria-current')}
-function go(k){if(!valid(k))return;cur=k;try{history.replaceState(null,'','#'+k)}catch(e){}paint();
- var r=win.getBoundingClientRect();if(r.top<70||r.top>innerHeight*0.6){var h=document.documentElement,pv=h.style.scrollBehavior;h.style.scrollBehavior='auto';window.scrollTo(0,Math.max(0,scrollY+r.top-96));h.style.scrollBehavior=pv}}
-document.addEventListener('click',function(e){var a=e.target.closest('[data-k]');if(!a||!(a.closest('.of6')))return;e.preventDefault();go(a.getAttribute('data-k'))});
+ var b=cur?band(cur[0]):null,item=!!cur&&cur.length>1;
+ document.title=(item?name(cur):(b?b.kw:'Offres'))+' · Zenika';
+ var bb=document.getElementById('bc-b'),bk=document.getElementById('bc-k'),sp=bk.previousElementSibling;
+ bb.textContent=b?b.kw:'Offres';bb.setAttribute('data-k',b?b.k:'p');bb.setAttribute('href','#'+(b?b.k:'p'));bb.removeAttribute('aria-current');
+ if(item){bk.textContent=name(cur);bk.hidden=false;sp.hidden=false}else{bk.hidden=true;sp.hidden=true;if(b&&!mob()){bb.removeAttribute('href');bb.setAttribute('aria-current','page')}}}
+function go(k){if(!valid(k))return;if(mob()&&k===cur)cur=null;else cur=k;try{history.replaceState(null,'',cur?'#'+cur:location.pathname+location.search)}catch(e){}paint();
+ var h=document.documentElement,pv=h.style.scrollBehavior;
+ if(mob()){var c=document.getElementById('mcard');if(c){var r=c.getBoundingClientRect();h.style.scrollBehavior='auto';if(r.top>innerHeight*0.55)window.scrollBy(0,r.top-innerHeight*0.3);else if(r.top<80)window.scrollBy(0,r.top-92);h.style.scrollBehavior=pv}}
+ else{var r2=win.getBoundingClientRect();if(r2.top<70||r2.top>innerHeight*0.6){h.style.scrollBehavior='auto';window.scrollTo(0,Math.max(0,scrollY+r2.top-96));h.style.scrollBehavior=pv}}}
+document.addEventListener('click',function(e){var x=e.target.closest('[data-close]');if(x&&x.closest('.of6')){e.preventDefault();cur=null;try{history.replaceState(null,'',location.pathname+location.search)}catch(_){}paint();return}
+ var a=e.target.closest('[data-k]');if(!a||!(a.closest('.of6')))return;e.preventDefault();go(a.getAttribute('data-k'))});
+(mq.addEventListener?mq.addEventListener('change',function(){if(!mob()&&!cur)cur='p';paint()}):mq.addListener(function(){if(!mob()&&!cur)cur='p';paint()}));
 buildNav();paint();
 })();</script>
 </body>
