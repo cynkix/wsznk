@@ -3861,17 +3861,18 @@ document.body.appendChild(sw);
 function apply(){
  wrap.classList.add('fz-on');var st=tr.querySelector('.fz-st'),tg=tr.querySelector('.fz-tags'),bt=tr.querySelector('.fz-bt');
  var ok=mode==='B'&&innerWidth>900&&!reduce;
- if(ok){var mh=mx.offsetHeight,th=tg.offsetHeight,bh=bt.offsetHeight;wrap.classList.add('fz-s2');tg.style.transition='none';var sm=tg.offsetHeight;tg.offsetHeight;tg.style.transition='';wrap.classList.remove('fz-s2');
+ if(ok){var hd=tr.querySelector('.fz-hd'),wasSm=wrap.classList.contains('fz-sm');wrap.classList.remove('fz-sm');hd.style.minHeight='';var hh=hd.offsetHeight;hd.style.minHeight=hh+'px';if(wasSm)wrap.classList.add('fz-sm');
+ var mh=mx.offsetHeight,th=tg.offsetHeight,bh=bt.offsetHeight;wrap.classList.add('fz-s2');tg.style.transition='none';var sm=tg.offsetHeight;tg.offsetHeight;tg.style.transition='';wrap.classList.remove('fz-s2');
   st.style.setProperty('--fz-ty',(mh+26)+'px');st.style.setProperty('--fz-sh',Math.max(th,mh+26+sm,mh+26+bh)+'px');
   var h=card.offsetHeight;ok=h+100<=innerHeight;
   if(ok){extra=Math.round(innerHeight*1.6);tr.style.height=(h+extra)+'px';card.style.setProperty('--fz-top',Math.max(88,(innerHeight-h)/2)+'px');draw()}}
  wrap.classList.toggle('fz-on',ok);active=ok;
- if(!ok){tr.style.height='';wrap.classList.remove('fz-s2','fz-s3')}
+ if(!ok){tr.style.height='';wrap.classList.remove('fz-s2','fz-s3','fz-sm')}
  [].forEach.call(sw.querySelectorAll('button'),function(b){b.setAttribute('aria-pressed',String(b.dataset.m===mode))});
  upd()}
 function upd(){tk=false;var r=wrap.getBoundingClientRect(),vh=innerHeight;sw.classList.toggle('show',r.top<vh*.7&&r.bottom>vh*.3&&innerWidth>900);
  if(!active)return;var T0=parseFloat(getComputedStyle(card).top)||92,t=tr.getBoundingClientRect(),p=(T0-t.top)/extra;
- if(!wrap.classList.contains('fz-go')&&r.top<vh*.85)wrap.classList.add('fz-go');
+ var sm=p>=.04;wrap.classList.toggle('fz-sm',sm);if(sm)wrap.classList.add('fz-go');
  wrap.classList.toggle('fz-s2',p>=.12);wrap.classList.toggle('fz-s3',p>=.5)}
 function rq(){if(!tk){tk=true;requestAnimationFrame(upd)}}
 sw.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;mode=b.dataset.m;try{localStorage.setItem(KEY,mode)}catch(x){}apply()});
@@ -3885,5 +3886,12 @@ apply();
 </style><style id="fz5-css">
 /* V3.5 B : les mots-clés disparaissent au scroll pour laisser place aux blocs reliés */
 .fz-s2 .fz-tags{opacity:0;pointer-events:none}
+</style>
+<style id="fz5b-css">
+/* V3.5 B : la phrase d'accroche démarre à la taille des titres « Nous accompagnons les leaders… », puis se réduit quand les mots-clés arrivent */
+.fz-on .fz-hd h3{font-size:clamp(28px,2.9vw,41px);line-height:1.12;letter-spacing:-.02em;transition:font-size .6s cubic-bezier(.22,.8,.2,1)}
+.fz-on.fz-sm .fz-hd h3{font-size:clamp(22px,2.4vw,36px);line-height:1.15;letter-spacing:-.015em}
+.fz-on:not(.fz-sm) .fz-tags{opacity:0;pointer-events:none}
+.fz-on .fz-tags{transition:transform .7s cubic-bezier(.22,.8,.2,1),opacity .5s ease}
 </style>
 </body></html>
