@@ -3799,8 +3799,8 @@ function hi(s,i){svg.classList.add('has');[].forEach.call(tr.querySelectorAll('.
  paths.forEach(function(p){var on=s==='b'?+p.dataset.b===i:+p.dataset.o===i;p.classList.toggle('on',on);if(on){var o=T[s==='b'?'o':'b'][s==='b'?+p.dataset.o:+p.dataset.b];o.classList.add('rel')}})}
 function lo(){svg.classList.remove('has');paths.forEach(function(p){p.classList.remove('on')});[].forEach.call(tr.querySelectorAll('.fz-t'),function(t){t.classList.remove('cur','rel')})}
 [].forEach.call(tr.querySelectorAll('.fz-t'),function(b){var s=b.dataset.s,i=+b.dataset.i;b.addEventListener('mouseenter',function(){hi(s,i)});b.addEventListener('focus',function(){hi(s,i)});b.addEventListener('blur',lo);b.addEventListener('mouseleave',lo)});
-var KEY='znk-fz-mode',mode='A',tk=false,reduce=matchMedia('(prefers-reduced-motion:reduce)').matches,extra=0,active=false;
-try{if(localStorage.getItem(KEY)==='B')mode='B'}catch(e){}
+var KEY='znk-fz-mode',mode='B',tk=false,reduce=matchMedia('(prefers-reduced-motion:reduce)').matches,extra=0,active=false;
+try{var sv=localStorage.getItem(KEY);if(sv==='A'||sv==='B')mode=sv}catch(e){}
 var sw=document.createElement('div');sw.className='fz-ab';sw.setAttribute('role','group');sw.setAttribute('aria-label','Comparer les deux versions de la section');
 sw.innerHTML='<button type="button" data-m="A" aria-pressed="false">Version A <small>actuelle</small></button><button type="button" data-m="B" aria-pressed="false">Version B <small>fusion</small></button>';
 document.body.appendChild(sw);
