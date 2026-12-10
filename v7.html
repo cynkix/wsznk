@@ -93,8 +93,10 @@ html[data-theme="dark"] .sv .ai-k{fill:#D58BF7}
 /* V3 : la carte « Nous maîtrisons… » reste fixe, la carte offres métier / building blocks vient se superposer par-dessus */
 @media(min-width:901px){
 .svc .v3k-card{position:sticky;top:92px;z-index:1}
-.svc .svc-off{position:relative;z-index:2;margin-top:-6px;box-shadow:0 -30px 70px -24px rgba(11,15,25,.35),0 10px 30px rgba(11,15,25,.1)}
+.svc::after{content:"";display:block;height:clamp(280px,40vh,420px)}
+.svc .svc-off{position:sticky;top:284px;z-index:2;margin-top:-6px;box-shadow:0 -30px 70px -24px rgba(11,15,25,.35),0 10px 30px rgba(11,15,25,.1)}
 .svc .svc-off .svc-head{margin-bottom:clamp(14px,1.8vw,24px)}
+.svc .svc-off .svc-head{display:none !important}
 }
 </style>
 </head><body>
