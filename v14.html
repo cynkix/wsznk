@@ -3837,9 +3837,9 @@ var li=function(x,i){return '<li style="--i:'+i+'">'+esc(x)+'</li>'};
 var tr=document.createElement('div');tr.className='fz-track';
 tr.innerHTML='<div class="svb-card fz-card"><div class="fz-hd"><h3><em>Nous maîtrisons<br>la complexité</em> des SI<br>et des organisations…</h3><h3>… pour traduire vos<br>investissements IT en<br><em>valeur métier mesurable.</em></h3></div><div class="fz-st">'
 +'<div class="fz-tags"><div><p class="fz-k">Le constat</p><ul>'+CONST.map(li).join('')+'</ul></div><div><p class="fz-k">6 impacts concrets</p><ul>'+IMP.map(li).join('')+'</ul></div></div>'
-+'<div class="fz-mx"><div class="fz-pn fz-so"><p class="fz-gh">Méthodes &amp; solutions<small>building blocks</small></p><ul class="fz-ul">'+BB.map(function(x,i){return '<li><button type="button" class="fz-t" data-s="b" data-i="'+i+'" style="--bd:'+(i*.07).toFixed(2)+'s">'+esc(x)+'</button></li>'}).join('')+'</ul></div>'
-+'<div class="fz-pn fz-lt"><p class="fz-gh">Votre enjeu<small>offres métier</small></p><ul class="fz-ul">'+OF.map(function(x,i){return '<li><button type="button" class="fz-t" data-s="o" data-i="'+i+'" style="--bd:'+(.12+i*.07).toFixed(2)+'s">'+esc(x)+'</button></li>'}).join('')+'</ul></div><svg class="fz-ed" aria-hidden="true"></svg></div>'
-+'<div class="fz-bt"><div><p class="fz-k">Approches opérationnelles</p><ul>'+AP.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul></div><div><p class="fz-k">Expertises</p><ul class="fz-ex">'+EX.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul></div></div>'
++'<div class="fz-mx"><div class="fz-pn fz-so"><p class="fz-gh">Méthodes &amp; solutions<small>building blocks</small></p><ul class="fz-ul">'+BB.map(function(x,i){return '<li><a class="fz-t" href="v14-offres.html#offre-'+(i+1)+'" data-s="b" data-i="'+i+'" style="--bd:'+(i*.07).toFixed(2)+'s">'+esc(x)+'</a></li>'}).join('')+'</ul></div>'
++'<div class="fz-pn fz-lt"><p class="fz-gh">Votre enjeu<small>offres métier</small></p><ul class="fz-ul">'+OF.map(function(x,i){return '<li><a class="fz-t" href="v14-offres.html#offre-'+(i+6)+'" data-s="o" data-i="'+i+'" style="--bd:'+(.12+i*.07).toFixed(2)+'s">'+esc(x)+'</a></li>'}).join('')+'</ul></div><svg class="fz-ed" aria-hidden="true"></svg></div>'
++'<div class="fz-bt"><div><p class="fz-k">Approches opérationnelles</p><ul>'+AP.map(function(x,i){return '<li><a href="v14-offres.html#modele-'+(i+1)+'">'+esc(x)+'</a></li>'}).join('')+'</ul></div><div><p class="fz-k">Expertises</p><ul class="fz-ex">'+EX.map(function(x,i){return '<li><a href="v14-offres.html#expertise-'+(i+1)+'">'+esc(x)+'</a></li>'}).join('')+'</ul></div><div class="fz-all"><a href="v14-offres.html">Voir toutes les offres <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></div>'
 +'</div></div>';
 a.parentNode.insertBefore(tr,a);
 (function(){var n=0;function wr(node){[].slice.call(node.childNodes).forEach(function(c){if(c.nodeType===3){var f=document.createDocumentFragment();c.textContent.split('').forEach(function(ch){if(ch===' '||ch==='\u00a0'){f.appendChild(document.createTextNode(ch));return}var sp=document.createElement('span');sp.className='fz-ch';sp.style.setProperty('--c',n++);sp.textContent=ch;f.appendChild(sp)});c.parentNode.replaceChild(f,c)}else if(c.nodeType===1&&c.tagName!=='BR')wr(c)})}tr.querySelectorAll('.fz-hd h3').forEach(wr)})();
@@ -3854,7 +3854,7 @@ function hi(s,i){svg.classList.add('has');[].forEach.call(tr.querySelectorAll('.
  paths.forEach(function(p){var on=s==='b'?+p.dataset.b===i:+p.dataset.o===i;p.classList.toggle('on',on);if(on){var o=T[s==='b'?'o':'b'][s==='b'?+p.dataset.o:+p.dataset.b];o.classList.add('rel')}})}
 function lo(){svg.classList.remove('has');paths.forEach(function(p){p.classList.remove('on')});[].forEach.call(tr.querySelectorAll('.fz-t'),function(t){t.classList.remove('cur','rel')})}
 [].forEach.call(tr.querySelectorAll('.fz-t'),function(b){var s=b.dataset.s,i=+b.dataset.i;b.addEventListener('mouseenter',function(){hi(s,i)});b.addEventListener('focus',function(){hi(s,i)});b.addEventListener('blur',lo);b.addEventListener('mouseleave',lo)});
-var KEY='znk-fz5-mode',mode='B',tk=false,reduce=matchMedia('(prefers-reduced-motion:reduce)').matches,extra=0,intro=0,shown=0,lastCh=0,timer=0,active=false,CH=[].slice.call(tr.querySelectorAll('.fz-ch')),litN=-1;
+var KEY='znk-fz5-mode',mode='B',tk=false,reduce=matchMedia('(prefers-reduced-motion:reduce)').matches,extra=0,active=false,step=0,LAST=4,locked=false,done=false,pinY=0,prevY=scrollY,inited=false,cool=0,quiet=true,qt=0;
 try{var sv=localStorage.getItem(KEY);if(sv==='A'||sv==='B')mode=sv}catch(e){}
 var sw=document.createElement('div');sw.className='fz-ab';sw.setAttribute('role','group');sw.setAttribute('aria-label','Comparer les deux versions de la section');
 sw.innerHTML='<button type="button" data-m="A" aria-pressed="false">Version A <small>actuelle</small></button><button type="button" data-m="B" aria-pressed="false">Version B <small>fusion</small></button>';
@@ -3862,30 +3862,33 @@ document.body.appendChild(sw);
 function apply(){
  wrap.classList.add('fz-on');var st=tr.querySelector('.fz-st'),tg=tr.querySelector('.fz-tags'),bt=tr.querySelector('.fz-bt');
  var ok=mode==='B'&&innerWidth>900&&!reduce;
- if(ok){var hd=tr.querySelector('.fz-hd'),wasSm=wrap.classList.contains('fz-sm');wrap.classList.remove('fz-sm');hd.style.minHeight='';var h3s=[].slice.call(hd.querySelectorAll('h3'));h3s.forEach(function(x){x.style.transition='none'});var hh=hd.offsetHeight;h3s.forEach(function(x){x.offsetHeight;x.style.transition=''});hd.style.minHeight=hh+'px';if(wasSm)wrap.classList.add('fz-sm');var ch=card.offsetHeight;card.style.setProperty('--fz-c',Math.max(0,Math.round((ch-hh)/2-hd.offsetTop-6))+'px');if(!card.querySelector('.fz-cue')){var cu=document.createElement('div');cu.className='fz-cue';cu.setAttribute('aria-hidden','true');cu.innerHTML='<span>Faites défiler</span><i></i>';card.appendChild(cu)}
+ if(ok){var hd=tr.querySelector('.fz-hd'),wasSm=wrap.classList.contains('fz-sm');wrap.classList.remove('fz-sm');hd.style.minHeight='';var h3s=[].slice.call(hd.querySelectorAll('h3'));h3s.forEach(function(x){x.style.transition='none'});var hh=hd.offsetHeight;h3s.forEach(function(x){x.offsetHeight;x.style.transition=''});if(wasSm)wrap.classList.add('fz-sm');var ch=card.offsetHeight;card.style.setProperty('--fz-c',Math.max(0,Math.round((ch-hh)/2-hd.offsetTop-6))+'px');if(!card.querySelector('.fz-cue')){var cu=document.createElement('div');cu.className='fz-cue';cu.setAttribute('aria-hidden','true');cu.innerHTML='<span>Faites défiler</span><i></i>';card.appendChild(cu)}
  var mh=mx.offsetHeight,th=tg.offsetHeight,bh=bt.offsetHeight;wrap.classList.add('fz-s2');tg.style.transition='none';var sm=tg.offsetHeight;tg.offsetHeight;tg.style.transition='';wrap.classList.remove('fz-s2');
-  st.style.setProperty('--fz-ty',(mh+26)+'px');st.style.setProperty('--fz-sh',Math.max(th,mh+26+sm,mh+26+bh)+'px');
-  var h=card.offsetHeight;ok=h+100<=innerHeight;
-  if(ok){intro=Math.round(innerHeight*.5);extra=Math.round(innerHeight*1.6)+intro;tr.style.height=(h+extra)+'px';card.style.setProperty('--fz-top',Math.max(88,(innerHeight-h)/2)+'px');draw()}}
+  st.style.setProperty('--fz-ty',(mh+14)+'px');st.style.setProperty('--fz-sh',Math.max(th,mh+14+sm,mh+14+bh)+'px');
+  wrap.classList.add('fz-sm');var h=card.offsetHeight;if(!wasSm)wrap.classList.remove('fz-sm');ok=h+100<=innerHeight;
+  if(ok){extra=Math.round(innerHeight*.4);tr.style.height=(h+extra)+'px';card.style.setProperty('--fz-top',Math.max(88,(innerHeight-h)/2)+'px');draw()}}
+ if(ok){pinY=Math.round(tr.getBoundingClientRect().top+scrollY-(Math.max(88,(innerHeight-h)/2)));if(!inited){inited=true;done=scrollY>pinY+1;prevY=scrollY;if(done)setStep(LAST)}}
  wrap.classList.toggle('fz-on',ok);active=ok;
- if(!ok){tr.style.height='';wrap.classList.remove('fz-s2','fz-s3','fz-sm');shown=0}
+ if(!ok){tr.style.height='';wrap.classList.remove('fz-s2','fz-s3','fz-sm','fz-c1','fz-c2','fz-lit','fz-lock');locked=false;done=false;step=0}
  [].forEach.call(sw.querySelectorAll('button'),function(b){b.setAttribute('aria-pressed',String(b.dataset.m===mode))});
  upd()}
+function setStep(n){step=n;wrap.classList.toggle('fz-lit',locked||done||n>0);wrap.classList.toggle('fz-sm',n>=1);wrap.classList.toggle('fz-c1',n>=1);wrap.classList.toggle('fz-c2',n>=2);wrap.classList.toggle('fz-s2',n>=3);wrap.classList.toggle('fz-s3',n>=4)}
+function lock(n){locked=true;wrap.classList.add('fz-lock');setStep(n);scrollTo({top:pinY,behavior:'instant'})}
+function unlock(dir){locked=false;wrap.classList.remove('fz-lock');if(dir>0){done=true}else{done=false;setStep(0);wrap.classList.remove('fz-lit')}}
+function go(dir){var now=performance.now();if(now<cool||!quiet)return;quiet=false;cool=now+850;if(dir>0){if(step<LAST)setStep(step+1);else unlock(1)}else{if(step>0)setStep(step-1);else unlock(-1)}}
 function upd(){tk=false;var r=wrap.getBoundingClientRect(),vh=innerHeight;sw.classList.toggle('show',r.top<vh*.7&&r.bottom>vh*.3&&innerWidth>900);
- if(!active)return;var T0=parseFloat(getComputedStyle(card).top)||92,t=tr.getBoundingClientRect(),p=(T0-t.top)/extra;
- var d=T0-t.top,q=Math.max(0,Math.min(1,d/(intro*.9))),n=Math.round(q*CH.length);if(n!==litN){litN=n;CH.forEach(function(c,i){c.classList.toggle('lit',i<n)})}
- var E=extra-intro;p=Math.max(0,d-intro)/E;
- /* narration : on ne saute pas une phase ; chaque phase reste affichée un temps minimal et le scroll est retenu tant que la suivante n'est pas prête */
- var tgt=d<intro?0:(p<.12?1:(p<.5?2:3)),now=performance.now(),DW=[700,3500,1800];
- if(shown===0&&d<=0)lastCh=now;
- if(tgt<shown){shown=tgt;lastCh=now}
- else if(tgt>shown){var need=DW[shown]-(now-lastCh);if(need<=0){shown++;lastCh=now}if(shown<tgt){clearTimeout(timer);timer=setTimeout(rq,Math.max(60,DW[shown]-(now-lastCh))+30)}}
- if(shown<3&&tgt>shown){var lim=[intro,intro+.12*E,intro+.5*E][shown];if(d>lim+4){scrollTo(0,Math.round(t.top+scrollY-T0+lim+2))}}
- wrap.classList.toggle('fz-sm',shown>=1);if(shown>=1)wrap.classList.add('fz-go');
- wrap.classList.toggle('fz-s2',shown>=2);wrap.classList.toggle('fz-s3',shown>=3)}
+ if(!active)return;var y=scrollY;
+ if(locked){if(Math.abs(y-pinY)>1)scrollTo({top:pinY,behavior:'instant'});return}
+ if(y>prevY){if(!done&&prevY<pinY-1&&y>=pinY-1)lock(0)}
+ else if(y<prevY){if(done&&prevY>pinY+1&&y<=pinY+1)lock(LAST);if(y<pinY-vh*.5&&done){done=false;setStep(0);wrap.classList.remove('fz-lit')}}
+ prevY=y}
 function rq(){if(!tk){tk=true;requestAnimationFrame(upd)}}
 sw.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;mode=b.dataset.m;try{localStorage.setItem(KEY,mode)}catch(x){}apply()});
 addEventListener('scroll',rq,{passive:true});addEventListener('resize',apply);
+addEventListener('wheel',function(e){if(!active||!locked)return;e.preventDefault();clearTimeout(qt);qt=setTimeout(function(){quiet=true},140);if(Math.abs(e.deltaY)<4)return;go(e.deltaY>0?1:-1)},{passive:false});
+addEventListener('keydown',function(e){if(!active||!locked)return;var k=e.key,t=e.target&&e.target.tagName;if(t==='INPUT'||t==='TEXTAREA'||t==='SELECT')return;if(k==='ArrowDown'||k==='PageDown'||k===' '){e.preventDefault();quiet=true;go(1)}else if(k==='ArrowUp'||k==='PageUp'){e.preventDefault();quiet=true;go(-1)}else if(k==='Home'||k==='End'){e.preventDefault()}});
+var ty0=0,tdone=false;addEventListener('touchstart',function(e){ty0=e.touches[0].clientY;tdone=false},{passive:true});
+addEventListener('touchmove',function(e){if(!active||!locked)return;e.preventDefault();if(tdone)return;var dy=ty0-e.touches[0].clientY;if(Math.abs(dy)>44){tdone=true;quiet=true;go(dy>0?1:-1)}},{passive:false});
 apply();addEventListener("load",apply);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(apply);
 })();
 </script><style id="fz-bul-css">
@@ -3924,19 +3927,41 @@ html[data-theme="dark"] .fz-cue{color:#9AA4B8}
 .fz-bt li{min-height:30px !important;padding:4px 11px !important}
 </style>
 <style id="fz5e-css">
-/* V3.5 B : les lettres de la phrase s'allument avec le scroll (gris très clair vers leurs couleurs), avant l'arrivée des mots-clés */
-.fz-on .fz-hd .fz-ch{color:#E6E8ED !important;-webkit-text-fill-color:#E6E8ED !important;transition:color .25s ease,-webkit-text-fill-color .25s ease}
-.fz-on .fz-hd em .fz-ch.lit{color:#E2001A !important;-webkit-text-fill-color:#E2001A !important}
-.fz-on .fz-hd .fz-ch.lit{color:var(--ink,#0B0C10) !important;-webkit-text-fill-color:var(--ink,#0B0C10) !important}
-.fz-on .fz-hd em .fz-ch.lit{color:#E2001A !important;-webkit-text-fill-color:#E2001A !important}
+/* V3.5 B : les lettres de la phrase s'allument (gris très clair vers leurs couleurs) quand la page se fige */
+.fz-on .fz-hd .fz-ch{color:#E6E8ED !important;-webkit-text-fill-color:#E6E8ED !important;transition:color .3s ease,-webkit-text-fill-color .3s ease;transition-delay:calc(var(--c)*.014s)}
+.fz-on.fz-lit .fz-hd .fz-ch{color:var(--ink,#0B0C10) !important;-webkit-text-fill-color:var(--ink,#0B0C10) !important}
+.fz-on.fz-lit .fz-hd em .fz-ch{color:#E2001A !important;-webkit-text-fill-color:#E2001A !important}
 html[data-theme="dark"] .fz-on .fz-hd .fz-ch{color:#2B303B !important;-webkit-text-fill-color:#2B303B !important}
-html[data-theme="dark"] .fz-on .fz-hd .fz-ch.lit{color:#fff !important;-webkit-text-fill-color:#fff !important}
-html[data-theme="dark"] .fz-on .fz-hd em .fz-ch.lit{color:#E2001A !important;-webkit-text-fill-color:#E2001A !important}
+html[data-theme="dark"] .fz-on.fz-lit .fz-hd .fz-ch{color:#fff !important;-webkit-text-fill-color:#fff !important}
+html[data-theme="dark"] .fz-on.fz-lit .fz-hd em .fz-ch{color:#E2001A !important;-webkit-text-fill-color:#E2001A !important}
 </style>
 <style id="fz-plus-css">
 /* méthodes & solutions : un « + » devant chaque bloc, car les blocs se combinent librement entre eux */
 .fz-so .fz-t::before{content:"+";flex:none;width:22px;margin-right:8px;font:700 22px/1 var(--display,inherit);color:#FF6683;text-align:center;transition:transform .3s ease,color .25s}
 .fz-so .fz-t:hover::before,.fz-so .fz-t.cur::before,.fz-so .fz-t:focus-visible::before{transform:rotate(90deg)}
 .fz-so .fz-t.cur::before,.fz-so .fz-t.rel::before{color:#fff}
+</style>
+<style id="fz6-css">
+/* V3.5 B : défilement magnétique, une étape par geste. Constat puis impacts apparaissent chacun à leur tour */
+.fz-tags .fz-k{opacity:0;transition:opacity .5s ease}
+.fz-c1 .fz-tags>div:first-child .fz-k,.fz-c2 .fz-tags>div:last-child .fz-k{opacity:1}
+.fz-c1 .fz-tags>div:first-child li{animation:fzli .55s cubic-bezier(.22,.8,.2,1) forwards;animation-delay:calc(var(--i)*.14s + .15s)}
+.fz-c1 .fz-tags>div:first-child li::after{animation:fzul 1s ease forwards;animation-delay:calc(var(--i)*.14s + .45s)}
+.fz-c2 .fz-tags>div:last-child li{animation:fzli .55s cubic-bezier(.22,.8,.2,1) forwards;animation-delay:calc(var(--i)*.14s + .15s)}
+.fz-c2 .fz-tags>div:last-child li::after{animation:fzul 1s ease forwards;animation-delay:calc(var(--i)*.14s + .45s)}
+.fz-c2 .fz-tags>div:last-child li::before{animation:fzck .35s ease forwards;animation-delay:calc(var(--i)*.14s + .9s)}
+.fz-on .fz-st{margin-top:clamp(14px,1.6vw,24px)}
+.fz-on .fz-card{padding-top:34px !important;padding-bottom:28px !important}
+.fz-bt li a{min-height:28px !important}
+/* approches opérationnelles et expertises : tags cliquables, sans puce */
+.fz-bt li{padding:0 !important;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.fz-bt li::before{display:none !important}
+.fz-bt li a{display:flex;align-items:center;min-height:30px;padding:4px 13px;color:inherit;text-decoration:none;border-radius:inherit}
+.fz-bt li:hover,.fz-bt li:focus-within{background:#E2001A !important;border-color:#E2001A !important;color:#fff !important}
+.fz-bt>.fz-all{display:flex !important;justify-content:flex-end;margin-top:-4px}
+.fz-all a{display:inline-flex;align-items:center;gap:8px;padding:9px 18px;border-radius:999px;background:linear-gradient(135deg,#EE2238,#BF1D67);color:#fff;font:700 13px var(--display,inherit);text-decoration:none;box-shadow:0 8px 20px -10px rgba(191,29,103,.7)}
+.fz-all a:hover{filter:brightness(1.06)}
+.fz-all a:focus-visible,.fz-bt li a:focus-visible{outline:2px solid #E2001A;outline-offset:2px}
+.fz-t{text-decoration:none}
 </style>
 </body></html>
