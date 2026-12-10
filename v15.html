@@ -4008,4 +4008,9 @@ html[data-theme="dark"] body .svsB.svsP .svs-card .svs-l .svs-lbl{color:#fff}
 html[data-theme="dark"] body .svsB.svsP .svs-card .svs-l .svs-lbl i,html[data-theme="dark"] body .svsB.svsP .svs-card .svs-l .svs-lbl::after{color:rgba(255,255,255,.7)}
 }
 </style>
+<style id="svs-p4-css">
+/* C : au survol, le « + » devient le symbole des 4 bandes pyramidales (offres, building blocks, méthodes, expertises) au lieu d'un rectangle */
+html body .svsP .svs-bb::before{width:24px;height:24px;text-align:center;line-height:24px;transition:transform .3s ease,opacity .2s ease}
+html body .svsP .svs-bb:hover::before,html body .svsP .svs-bb.on::before,html body .svsP .svs-bb:focus-visible::before{content:"";background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cg fill='%23fff'%3E%3Crect x='9' y='2' width='6' height='4' rx='1' opacity='.55'/%3E%3Crect x='6.5' y='7.5' width='11' height='4' rx='1'/%3E%3Crect x='4' y='13' width='16' height='4' rx='1' opacity='.55'/%3E%3Crect x='1.5' y='18.5' width='21' height='4' rx='1' opacity='.55'/%3E%3C/g%3E%3C/svg%3E") center/contain no-repeat !important;-webkit-background-clip:border-box;background-clip:border-box;-webkit-text-fill-color:initial;transform:none !important}
+</style>
 </body></html>
