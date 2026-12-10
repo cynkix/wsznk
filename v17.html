@@ -3880,7 +3880,7 @@ draw();new MutationObserver(function(){setTimeout(draw,60)}).observe(document.do
 .sqr-k li{display:inline-flex;align-items:center;gap:7px}.sqr-k li::before{content:"";width:6px;height:6px;border-radius:50%;background:#E2001A}
 .sqr-go{display:inline-flex;align-items:center;gap:8px;margin-top:10px;font-family:var(--display);font-weight:600;font-size:14px;color:#E2001A;text-decoration:none}
 .sqr-go:hover{text-decoration:underline}
-.sqr-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:clamp(18px,2vw,26px);padding-top:clamp(16px,1.8vw,22px);border-top:1px solid var(--line,rgba(120,125,140,.25))}
+.sqr-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;position:relative;z-index:1;margin:0 0 clamp(20px,2.2vw,30px);padding-bottom:clamp(14px,1.6vw,20px);border-bottom:1px solid var(--line,rgba(120,125,140,.25))}
 .sqr-tab{display:flex;align-items:center;gap:14px;text-align:left;padding:10px 12px;border-radius:14px;border:0;background:transparent;cursor:pointer;color:var(--ink);transition:background .25s ease}
 .sqr-tab:hover{background:rgba(120,125,140,.08)}
 .sqr-tab[aria-pressed=true]{background:rgba(226,0,26,.08)}
@@ -3919,8 +3919,8 @@ var ring='<div class="sqr-ring">';
 FACES.forEach(function(f){ring+='<div class="sqr-f" data-f="'+f[0]+'"><p class="sqr-h sqr-rv"><i>'+f[1]+'</i>'+f[2]+'<span>'+f[3]+'</span></p><ul class="sqr-l">'+f[4].map(function(n,i){return '<li class="sqr-c sqr-rv"><a class="sqr-t" href="'+page+'-offre.html#'+f[0]+i+'" data-k="'+f[0]+i+'">'+esc(n)+'</a></li>'}).join('')+'</ul></div>'});
 ring+='<div class="sqr-mid sqr-rv"><canvas class="sqr-z" aria-hidden="true"></canvas><i class="sqr-cn a"></i><i class="sqr-cn b"></i><i class="sqr-cn c"></i><i class="sqr-cn d"></i><i class="sqr-tk" data-s="p"></i><i class="sqr-tk" data-s="a"></i><i class="sqr-tk" data-s="m"></i><i class="sqr-tk" data-s="x"></i><span class="sqr-wl l">Vue assemblée</span><span class="sqr-wl r">24 briques</span><div class="sqr-d idle" id="sqr-d"></div></div></div>';
 var glyph=function(side){var e={p:'M6 5H28',a:'M5 6V28',m:'M29 6V28',x:'M6 29H28'}[side];return '<svg viewBox="0 0 34 34" aria-hidden="true"><rect x="5.5" y="5.5" width="23" height="23" rx="3" fill="none" stroke="currentColor" stroke-opacity=".35"/><path d="'+e+'" stroke="#E2001A" stroke-width="3" stroke-linecap="round"/></svg>'};
-ring+='<div class="sqr-tabs sqr-rv">'+FACES.map(function(f){return '<button type="button" class="sqr-tab" data-face="'+f[0]+'" aria-pressed="false">'+glyph(f[0])+'<div><small>'+f[1]+'</small><b>'+f[2]+'</b><span>'+f[3]+'</span></div></button>'}).join('')+'</div>';
-root.innerHTML='<canvas class="sqr-mx" aria-hidden="true"></canvas>'+ring;
+var tabsH='<div class="sqr-tabs sqr-rv">'+FACES.map(function(f){return '<button type="button" class="sqr-tab" data-face="'+f[0]+'" aria-pressed="false">'+glyph(f[0])+'<div><small>'+f[1]+'</small><b>'+f[2]+'</b><span>'+f[3]+'</span></div></button>'}).join('')+'</div>';
+root.innerHTML='<canvas class="sqr-mx" aria-hidden="true"></canvas>'+tabsH+ring;
 var D=document.getElementById('sqr-d'),btn={},sel=null,hov=null,face='';
 [].forEach.call(root.querySelectorAll('.sqr-t'),function(b){btn[b.getAttribute('data-k')]=b});
 var names=function(keys,t){var r=keys.filter(function(k){return k[0]===t}).map(function(k){return esc(NAME[t](+k.slice(1)))});return r.length?r.join(' · '):''};
