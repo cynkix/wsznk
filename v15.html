@@ -3765,4 +3765,13 @@ html[data-theme="dark"] .pyr .cmp-lk path.lv{stroke:rgba(255,255,255,.5)}
 html[data-theme="dark"] .pyr .cmp-lk path.ld{stroke:#aab1c0}
 html[data-theme="dark"] .pyr .cmp-lk path.mv{stroke:#d5dae5}
 </style>
+<style id="pyr-ext-css">
+/* perspective par contours empilés (comme le Z 3D) : quatre copies du contour de chaque niveau, sans traits en trapèze */
+.pyr .cmp-t::after{display:none}
+.pyr .cmp-t::before{box-shadow:6px 5px 0 -1px var(--pbg,#fff),6px 5px 0 0 rgba(11,15,25,0.34),12px 10px 0 -1px var(--pbg,#fff),12px 10px 0 0 rgba(11,15,25,0.24),18px 15px 0 -1px var(--pbg,#fff),18px 15px 0 0 rgba(11,15,25,0.16),24px 20px 0 -1px var(--pbg,#fff),24px 20px 0 0 rgba(11,15,25,0.09)}
+.pyr .cmp-lk polygon,.pyr .cmp-lk path:not(.lv):not(.ld):not(.mv){display:none}
+html[data-theme="dark"] .pyr .cmp-t{--pbg:#141A26}
+html[data-theme="dark"] .pyr .cmp-t::before{box-shadow:6px 5px 0 -1px var(--pbg),6px 5px 0 0 rgba(255,255,255,0.34),12px 10px 0 -1px var(--pbg),12px 10px 0 0 rgba(255,255,255,0.24),18px 15px 0 -1px var(--pbg),18px 15px 0 0 rgba(255,255,255,0.16),24px 20px 0 -1px var(--pbg),24px 20px 0 0 rgba(255,255,255,0.09)}
+@media(max-width:900px){.pyr .cmp-t::before{box-shadow:none}}
+</style>
 </body></html>
