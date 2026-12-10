@@ -3731,6 +3731,23 @@ html[data-theme="dark"] body .svb2-s2 .svb2-tags>div:last-child li::before{backg
 html[data-theme="dark"] body .svb2-tags>div:first-child li::before{background-image:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22%3E%3Cpath d='M12 3.2 22 20.4H2z' fill='none' stroke='%23FF4A5E' stroke-width='2' stroke-linejoin='round'/%3E%3Cpath d='M12 9.5v5' stroke='%23FF4A5E' stroke-width='2.4' stroke-linecap='round'/%3E%3Ccircle cx='12' cy='17.4' r='1.3' fill='%23FF4A5E'/%3E%3C/svg%3E")}
 html[data-theme="dark"] body .svb2-s2 .svb2-tags>div:first-child li::before{background-image:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22%3E%3Cpath d='M12 2.6 22.6 20.9H1.4z' fill='%23fff' stroke='%23fff' stroke-width='1.6' stroke-linejoin='round'/%3E%3Cpath d='M12 9.3v5.2' stroke='%23000' stroke-width='2.6' stroke-linecap='round'/%3E%3Ccircle cx='12' cy='17.5' r='1.4' fill='%23000'/%3E%3C/svg%3E")}
 </style>
+<style id="pyr-cardlink-css">
+/* la carte de l'offre est elle-même le lien vers le détail : plus de bouton, pour ne pas le confondre avec « Voir toutes les offres » */
+html body .pyr-cd{position:relative;cursor:pointer;transition:border-color .25s ease,box-shadow .25s ease}
+html body .pyr-cd .pyr-go{position:absolute;inset:0;margin:0;padding:0;border-radius:inherit;font-size:0;line-height:0;background:none !important;box-shadow:none !important;color:transparent;gap:0;z-index:2}
+html body .pyr-cd .pyr-go svg{display:none}
+html body .pyr-cd::after{content:"";position:absolute;top:22px;right:22px;width:34px;height:34px;border-radius:50%;box-shadow:inset 0 0 0 1.5px rgba(11,15,25,.18);background:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%234b5468%22 stroke-width=%222.2%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M7 17 17 7M8 7h9v9%22/%3E%3C/svg%3E") center/16px no-repeat;pointer-events:none;transition:box-shadow .25s ease,background-color .25s ease}
+html body .pyr-cd:hover{border-color:#E2001A;box-shadow:0 14px 34px -18px rgba(226,0,26,.45)}
+html body .pyr-cd:hover::after{box-shadow:inset 0 0 0 1.5px #E2001A;background-color:rgba(226,0,26,.06)}
+html[data-theme="dark"] body .pyr-cd::after{box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.3)}
+.svb2-suite{position:fixed;left:50%;bottom:14px;transform:translate(-50%,10px);z-index:60;display:inline-flex;align-items:center;gap:8px;padding:10px 20px;border-radius:999px;font:700 14px var(--display,inherit);color:#fff !important;text-decoration:none !important;background:linear-gradient(135deg,#EE2238,#BF1D67);box-shadow:0 10px 24px -10px rgba(191,29,103,.7);opacity:0;pointer-events:none;transition:opacity .4s ease,transform .4s ease}
+.svb2-suite.on{opacity:1;pointer-events:auto;transform:translate(-50%,0)}
+</style>
+<script id="svb2-suite-js">(function(){var w=document.querySelector('.wrap.svb.svc'),end=document.querySelector('#solutions a');if(!w||!end||innerWidth<=900)return;
+var a=document.createElement('a');a.className='svb2-suite';a.href='#culture';a.innerHTML='Suite <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg>';document.body.appendChild(a);
+a.addEventListener('click',function(e){e.preventDefault();var t=document.getElementById('culture');if(t)scrollTo({top:t.getBoundingClientRect().top+scrollY-70,behavior:'smooth'})});
+function u(){var r=end.getBoundingClientRect(),endVis=r.top<innerHeight-20&&r.bottom>0;a.classList.toggle('on',w.classList.contains('svb2-s3')&&!endVis)}
+addEventListener('scroll',function(){requestAnimationFrame(u)},{passive:true});addEventListener('resize',u);u()})();</script>
 <style id="svb2-all-css">
 .svb2-all{position:absolute;right:clamp(24px,4vw,56px);bottom:clamp(16px,1.8vw,26px);display:inline-flex;align-items:center;gap:8px;padding:9px 18px;border-radius:999px;background:linear-gradient(135deg,#EE2238,#BF1D67);color:#fff !important;font:700 13px var(--display,inherit);text-decoration:none !important;box-shadow:0 8px 20px -10px rgba(191,29,103,.7);opacity:0;pointer-events:none;transform:translateY(8px);transition:opacity .5s ease,transform .5s ease,filter .2s;z-index:5}
 .svb2-s2 .svb2-all,.svb2-s3 .svb2-all{opacity:1;pointer-events:auto;transform:none}
