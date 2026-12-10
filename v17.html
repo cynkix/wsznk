@@ -3790,6 +3790,13 @@ html[data-theme="dark"] .svs-bb:not(:last-child)::after{background:#1F232C}
  .svs-mid i:first-child{transform-origin:right}.svs-mid i:last-child{transform-origin:left}
  }
 @media(max-width:560px){.svs-ofs{grid-template-columns:minmax(0,1fr);grid-template-rows:none}}
+/* V3.8 : les éléments apparaissent un à un (plus de fondu lié au scroll : le texte ne passe plus par le gris) */
+.svs-rvx [data-rv],.svs-rvx .svs-it{opacity:0}
+@keyframes svsIn{from{opacity:0;transform:translate3d(0,26px,0)}to{opacity:1;transform:none}}
+.svs-rvx .svs-in{animation:svsIn .65s cubic-bezier(.22,.8,.2,1) both;animation-delay:var(--d,0s)}
+/* filet pointillé central retiré : la flèche et les « + » portent déjà la relation */
+.svs-mid i{display:none !important}
+
 /* V3.8 : building blocks sur fond noir, offres sur le dégradé rouge ; le filet suit la catégorie (offres : en haut, building blocks : à gauche) */
 html body .svs-card .svs-bb{background:#0B0C10}
 html body .svs-card .svs-of{background:linear-gradient(135deg,#EE2238 0%,#BF1D67 100%);padding:14px 16px 14px 18px}
@@ -3815,11 +3822,11 @@ var seq=[];function add(list,k0,step,dy){list.forEach(function(e,k){seq.push({e:
 add(L.querySelectorAll('[data-rv]'),0,1,46);add(q('.svs-bb'),3,1.2,40);
 add(R.querySelectorAll('[data-rv]'),9,1,70);add(q('.svs-of'),12,1.2,60);
 var reduce=matchMedia('(prefers-reduced-motion:reduce)').matches,tk=false;
+if(!reduce)card.classList.add('svs-rvx');
 var cl=function(x){return x<0?0:x>1?1:x},ease=function(t){return 1-Math.pow(1-t,3)};
-function upd(){tk=false;var vh=innerHeight,wide=innerWidth>900,U=wide?4:0;
- seq.forEach(function(o){
-  var t=1;if(!reduce){var top=o.e.getBoundingClientRect().top-o.cur;t=ease(cl((vh*1.02-top-o.k*U)/(vh*.07)))}
-  o.cur=o.dy*(1-t);o.e.style.opacity=t.toFixed(3);o.e.style.transform='translate3d(0,'+o.cur.toFixed(1)+'px,0)'});
+function upd(){tk=false;var vh=innerHeight,wide=innerWidth>900,n=0;
+  seq.forEach(function(o){if(o.in)return;var top=o.e.getBoundingClientRect().top;
+   if(reduce||top<vh*.94){o.in=true;o.e.style.setProperty('--d',(Math.min(n,14)*0.07).toFixed(2)+'s');o.e.classList.add('svs-in');n++}});
  var r=M.getBoundingClientRect(),m=reduce?1:ease(cl((vh*.98-r.top-(wide?200:0))/(vh*.2)));
  var sc=(wide?'scaleY(':'scaleX(')+m.toFixed(3)+')';ln[0].style.transform=ln[1].style.transform=sc;
  sp.style.opacity=m.toFixed(3);sp.style.transform='scale('+(0.7+0.3*m).toFixed(3)+')';
