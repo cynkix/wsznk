@@ -3866,13 +3866,14 @@ draw();new MutationObserver(function(){setTimeout(draw,60)}).observe(document.do
 .sqr-ring{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1fr) clamp(340px,34vw,430px) minmax(0,1fr);grid-template-areas:"top top top" "left mid right" "bot bot bot";gap:clamp(12px,1.3vw,18px)}
 .sqr-f{display:flex;flex-direction:column;min-width:0;transition:opacity .3s ease}
 /* filet rouge fin qui fait le tour du CARRÉ CENTRAL : offres (haut, gauche→droite), building blocks (gauche, bas→haut), méthodes (droite, bas→haut), expertises (bas, gauche→droite) ; il s'allume quand la face est survolée */
-.sqr-ln{position:absolute;z-index:3;background:#E2001A;opacity:.5;pointer-events:none;transition:transform 1.7s cubic-bezier(.22,.8,.2,1),opacity .3s ease,box-shadow .3s ease}
+.sqr-ln{position:absolute;z-index:3;background:#E2001A;opacity:0;pointer-events:none;transition:transform 1.7s cubic-bezier(.22,.8,.2,1),opacity .3s ease,box-shadow .3s ease}
 .sqr-ln[data-s=p]{left:0;right:0;top:0;height:1.5px;transform:scaleX(0);transform-origin:left}
 .sqr-ln[data-s=x]{left:0;right:0;bottom:0;height:1.5px;transform:scaleX(0);transform-origin:left}
 .sqr-ln[data-s=a]{top:0;bottom:0;left:0;width:1.5px;transform:scaleY(0);transform-origin:bottom}
 .sqr-ln[data-s=m]{top:0;bottom:0;right:0;width:1.5px;transform:scaleY(0);transform-origin:bottom}
 .sqr.drawn .sqr-ln[data-s=p],.sqr.drawn .sqr-ln[data-s=x]{transform:scaleX(1)}
 .sqr.drawn .sqr-ln[data-s=a],.sqr.drawn .sqr-ln[data-s=m]{transform:scaleY(1)}
+.sqr[data-lit]:not([data-lit='']) .sqr-ln{opacity:.4}
 .sqr[data-lit~=p] .sqr-ln[data-s=p],.sqr[data-lit~=a] .sqr-ln[data-s=a],.sqr[data-lit~=m] .sqr-ln[data-s=m],.sqr[data-lit~=x] .sqr-ln[data-s=x]{opacity:1;box-shadow:0 0 10px rgba(226,0,26,.55)}
 @media(prefers-reduced-motion:reduce){.sqr-ln{transition:none}}
 /* survol d'un onglet (01 Offres…) : toute la face s'allume en noir (rollover seulement) */
