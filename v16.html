@@ -3830,4 +3830,10 @@ apply();
 .fz-tags>div:first-child li::before{content:"";width:7px;height:7px;left:3px;top:.5em;border:0;border-radius:50%;background:#E2001A;animation:none !important}
 .fz-s2 .fz-tags>div:first-child li::before{width:5px;height:5px;left:2px;top:.55em}
 </style>
+<style id="fz-plus-css">
+/* méthodes & solutions : un « + » devant chaque bloc, car les blocs se combinent librement */
+.fz-so .fz-t::before{content:"+";flex:none;width:22px;margin-right:8px;font:700 22px/1 var(--display,inherit);color:#FF6683;text-align:center;transition:transform .3s ease,color .25s}
+.fz-so .fz-t:hover::before,.fz-so .fz-t.cur::before,.fz-so .fz-t:focus-visible::before{transform:rotate(90deg)}
+.fz-so .fz-t.cur::before,.fz-so .fz-t.rel::before{color:#fff}
+</style>
 </body></html>
