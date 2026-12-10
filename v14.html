@@ -3861,7 +3861,7 @@ document.body.appendChild(sw);
 function apply(){
  wrap.classList.add('fz-on');var st=tr.querySelector('.fz-st'),tg=tr.querySelector('.fz-tags'),bt=tr.querySelector('.fz-bt');
  var ok=mode==='B'&&innerWidth>900&&!reduce;
- if(ok){var hd=tr.querySelector('.fz-hd'),wasSm=wrap.classList.contains('fz-sm');wrap.classList.remove('fz-sm');hd.style.minHeight='';var hh=hd.offsetHeight;hd.style.minHeight=hh+'px';if(wasSm)wrap.classList.add('fz-sm');
+ if(ok){var hd=tr.querySelector('.fz-hd'),wasSm=wrap.classList.contains('fz-sm');wrap.classList.remove('fz-sm');hd.style.minHeight='';var h3s=[].slice.call(hd.querySelectorAll('h3'));h3s.forEach(function(x){x.style.transition='none'});var hh=hd.offsetHeight;h3s.forEach(function(x){x.offsetHeight;x.style.transition=''});hd.style.minHeight=hh+'px';if(wasSm)wrap.classList.add('fz-sm');var ch=card.offsetHeight;card.style.setProperty('--fz-c',Math.max(0,Math.round((ch-hh)/2-hd.offsetTop-6))+'px');if(!card.querySelector('.fz-cue')){var cu=document.createElement('div');cu.className='fz-cue';cu.setAttribute('aria-hidden','true');cu.innerHTML='<span>Faites défiler</span><i></i>';card.appendChild(cu)}
  var mh=mx.offsetHeight,th=tg.offsetHeight,bh=bt.offsetHeight;wrap.classList.add('fz-s2');tg.style.transition='none';var sm=tg.offsetHeight;tg.offsetHeight;tg.style.transition='';wrap.classList.remove('fz-s2');
   st.style.setProperty('--fz-ty',(mh+26)+'px');st.style.setProperty('--fz-sh',Math.max(th,mh+26+sm,mh+26+bh)+'px');
   var h=card.offsetHeight;ok=h+100<=innerHeight;
@@ -3872,12 +3872,12 @@ function apply(){
  upd()}
 function upd(){tk=false;var r=wrap.getBoundingClientRect(),vh=innerHeight;sw.classList.toggle('show',r.top<vh*.7&&r.bottom>vh*.3&&innerWidth>900);
  if(!active)return;var T0=parseFloat(getComputedStyle(card).top)||92,t=tr.getBoundingClientRect(),p=(T0-t.top)/extra;
- var sm=p>=.04;wrap.classList.toggle('fz-sm',sm);if(sm)wrap.classList.add('fz-go');
+ var sm=p>=.03;wrap.classList.toggle('fz-sm',sm);if(sm)wrap.classList.add('fz-go');
  wrap.classList.toggle('fz-s2',p>=.12);wrap.classList.toggle('fz-s3',p>=.5)}
 function rq(){if(!tk){tk=true;requestAnimationFrame(upd)}}
 sw.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;mode=b.dataset.m;try{localStorage.setItem(KEY,mode)}catch(x){}apply()});
 addEventListener('scroll',rq,{passive:true});addEventListener('resize',apply);
-apply();
+apply();addEventListener("load",apply);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(apply);
 })();
 </script><style id="fz-bul-css">
 /* constat (colonne de gauche) : simple puce rouge ; la coche reste du côté des impacts */
@@ -3893,5 +3893,25 @@ apply();
 .fz-on.fz-sm .fz-hd h3{font-size:clamp(22px,2.4vw,36px);line-height:1.15;letter-spacing:-.015em}
 .fz-on:not(.fz-sm) .fz-tags{opacity:0;pointer-events:none}
 .fz-on .fz-tags{transition:transform .7s cubic-bezier(.22,.8,.2,1),opacity .5s ease}
+</style>
+<style id="fz5c-css">
+/* V3.5 B : au départ la phrase est centrée dans la carte puis monte à sa place ; un signal invite à défiler */
+.fz-on .fz-card{position:sticky}
+.fz-on .fz-hd{transform:translateY(var(--fz-c,0px));transition:transform .75s cubic-bezier(.22,.8,.2,1)}
+.fz-on.fz-sm .fz-hd{transform:none}
+.fz-cue{position:absolute;left:50%;bottom:clamp(22px,3vw,40px);transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:10px;font:700 11px var(--display,inherit);letter-spacing:.16em;text-transform:uppercase;color:#6B7183;transition:opacity .4s ease;pointer-events:none}
+.fz-cue i{width:34px;height:34px;border-radius:50%;border:1.5px solid #E2001A;display:block;position:relative;animation:fzcue 1.8s ease-in-out infinite}
+.fz-cue i::after{content:"";position:absolute;left:50%;top:50%;width:8px;height:8px;margin:-6px 0 0 -4px;border-right:2px solid #E2001A;border-bottom:2px solid #E2001A;transform:rotate(45deg)}
+@keyframes fzcue{0%,100%{transform:translateY(0)}50%{transform:translateY(7px)}}
+.fz-on.fz-sm .fz-cue{opacity:0}
+@media(prefers-reduced-motion:reduce){.fz-cue i{animation:none}}
+html[data-theme="dark"] .fz-cue{color:#9AA4B8}
+</style>
+<style id="fz5d-css">
+/* approches opérationnelles et expertises : sur toute la largeur, l'une sous l'autre (non liées aux colonnes du dessus) */
+.fz-bt{grid-template-columns:1fr !important;gap:clamp(14px,1.4vw,20px) !important}
+.fz-bt>div{display:grid;grid-template-columns:clamp(130px,13vw,190px) 1fr;align-items:start;column-gap:16px}
+.fz-bt .fz-k{margin:8px 0 0 !important}
+.fz-bt li{min-height:30px !important;padding:4px 11px !important}
 </style>
 </body></html>
