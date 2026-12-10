@@ -1893,7 +1893,7 @@ main h2{font-size:clamp(30px,3.4vw,44px) !important;font-weight:600 !important;l
 </div>
 </section>
 <section class="ost" id="offres-pile" aria-labelledby="ost-t">
-<div class="oh" id="oh"><effect-3d-duo id="oh-fx" count="18" speed="1.4" parallax="0.4" beam="7" aria-hidden="true"></effect-3d-duo><h1 id="ost-t">Quatre offres, sept méthodes,<br>huit expertises :<br><em>un même système de delivery.</em></h1><p class="oh-p">L’offre dit ce que nous livrons. L’approche opérationnelle dit comment nous intégrons vos équipes et votre organisation, et y déployons nos expertises.</p><a class="oh-cta" href="#ost-track" id="oh-cta">Découvrir</a></div>
+<div class="oh" id="oh"><effect-3d-duo id="oh-fx" count="18" speed="1.4" parallax="0.4" beam="7" aria-hidden="true"></effect-3d-duo><h1 id="ost-t">Quatre offres, sept méthodes,<br>huit expertises :<br><em>un même système de delivery.</em></h1><p class="oh-p">L’offre dit ce que nous livrons. L’approche opérationnelle dit comment nous intégrons vos équipes et votre organisation, et y déployons nos expertises.</p><a class="oh-cta" href="#ost-track" id="oh-cta">Découvrir</a><nav class="oh-sc" aria-label="Aller à une section"><a href="#ost-track"><i>1</i>Offres métier</a><a href="#blocks"><i>2</i>Building blocks</a><a href="#reponses"><i>3</i>Approches opérationnelles</a><a href="#expertises"><i>4</i>Expertises</a></nav></div>
 <div class="ost-track" id="ost-track"><div class="ost-stick"><a class="ost-next" href="#blocks" aria-label="Passer aux building blocks"><i>2</i>Building blocks <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M8 2v11M3 8.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a><div class="wrap ost-grid">
 <ol class="ost-list" id="ost-list"></ol>
 <div class="ost-dial" aria-hidden="true"><svg id="ost-svg" viewBox="0 0 600 650"></svg><div class="ost-car" id="ost-car"><div class="ost-cr" id="ost-cr"></div></div></div>
@@ -3388,5 +3388,14 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 @media (max-width:1000px){.hact .hct{width:36px !important;padding:0}.hct-t{display:none}}
 /* colonne de navigation plus étroite : plus de place pour la fenêtre de contenu (les titres passent sur 2 lignes) */
 @media(min-width:901px){.ost-grid,.md-grid,.bb-grid{grid-template-columns:minmax(240px,320px) minmax(0,1fr) !important;gap:clamp(18px,2.6vw,40px) !important}}
+</style>
+<style id="oh-sc-css">
+.ost .oh .oh-sc{position:static !important;transform:none !important;left:auto;bottom:auto;margin-top:auto;margin-bottom:clamp(40px,8vh,80px);padding-top:clamp(24px,5vh,48px);display:flex;gap:8px;flex-wrap:wrap;justify-content:center;width:auto;max-width:94vw}
+.oh-sc a{display:inline-flex;align-items:center;gap:9px;padding:9px 16px;border-radius:999px;background:rgba(255,255,255,.86);backdrop-filter:blur(6px);box-shadow:0 6px 18px rgba(11,15,25,.08);color:#0B0F19;font:600 13px/1 var(--display,inherit);text-decoration:none;transition:transform .25s,box-shadow .25s,color .25s}
+.oh-sc a i{font-style:normal;display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:#E2001A;color:#fff;font:700 11px/1 var(--display,inherit)}
+.oh-sc a:hover{transform:translateY(-2px);color:#E2001A;box-shadow:0 10px 24px rgba(226,0,26,.16)}
+.oh-sc a:focus-visible{outline:2px solid #E2001A;outline-offset:2px}
+html[data-theme="dark"] .oh-sc a{background:rgba(23,26,33,.86);color:#fff}
+@media(max-width:900px){.ost .oh .oh-sc{margin-top:0}}
 </style>
 </body></html>
