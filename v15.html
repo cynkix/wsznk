@@ -3929,15 +3929,15 @@ var G=[{els:[].slice.call(L.querySelectorAll('.svs-cap li')),t:-.3},
 G.forEach(function(g){g.els.forEach(function(e,k){e.style.setProperty('--bd',(k*0.07).toFixed(2)+'s')})});
 var ST2=.10,mode='A',tk=false,reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
 var KEY='znk-svs-mode';
-try{var sv=localStorage.getItem(KEY);if(sv==='B')mode='B'}catch(e){}
+try{var sv=localStorage.getItem(KEY);if(sv==='B'||sv==='C')mode=sv}catch(e){}
 var sw=document.createElement('div');sw.className='svs-ab';sw.setAttribute('role','group');sw.setAttribute('aria-label','Comparer les deux versions de la section');
-sw.innerHTML='<button type="button" data-m="A" aria-pressed="false">Version A <small>actuelle</small></button><button type="button" data-m="B" aria-pressed="false">Version B <small>pinned</small></button>';
+sw.innerHTML='<button type="button" data-m="A" aria-pressed="false">Version A <small>actuelle</small></button><button type="button" data-m="B" aria-pressed="false">Version B <small>pinned</small></button><button type="button" data-m="C" aria-pressed="false">Version C <small>perspective</small></button>';
 document.body.appendChild(sw);
 var extra=0,active=false;
 function fits(){return innerWidth>900&&card.offsetHeight+100<=innerHeight}
 function apply(){
  var on=mode==='B'&&fits();
- wrap.classList.toggle('svsB',on);active=on;
+ wrap.classList.toggle('svsB',on);wrap.classList.toggle('svsP',mode==='C'&&innerWidth>900);active=on;
  [].forEach.call(sw.querySelectorAll('button'),function(b){b.setAttribute('aria-pressed',String(b.getAttribute('data-m')===mode))});
  if(on){var h=card.offsetHeight;extra=Math.round(innerHeight*1.0);track.style.height=(h+extra)+'px';card.style.setProperty('--svsb-top',Math.max(88,(innerHeight-h)/2)+'px')}
  else{track.style.height='';card.style.removeProperty('--svsb-top');G.forEach(function(g){g.els.forEach(function(e){e.classList.remove('b-in')})});card.classList.remove('b-st2')}
@@ -3978,4 +3978,31 @@ var M={'Données fragmentées':'x','Systèmes legacy':'p','Architecture mille-fe
 'Alignement avec la stratégie d’entreprise':'p','Sécurité, conformité, durabilité':'x','Pertinence des logiciels pour les métiers':'a','Bénéfices tangibles de l’IA':'p','Réduction du time-to-market':'m','Innovation continue':'a'};
 document.querySelectorAll('.svs-kw li').forEach(function(li){var k=M[li.textContent.trim()];if(k){li.setAttribute('data-s',k);li.setAttribute('data-l',N[k])}})})();
 </script>
+<style id="svs-p-css">
+/* V3.6 C : rappel du design « De la stratégie à la livraison » : dalles empilées, perspective, dégradés */
+@media(min-width:901px){
+html body .svsP .svs-card{perspective:1700px;perspective-origin:50% 40%}
+html body .svsP .svs-bbs,html body .svsP .svs-ofs{background:#fff !important;border:1px solid rgba(11,15,25,.14);border-radius:28px;padding:22px !important;gap:10px !important;
+ box-shadow:7px 7px 0 -1px #fff,7px 7px 0 0 rgba(11,15,25,.13),14px 14px 0 -1px #fff,14px 14px 0 0 rgba(11,15,25,.1),21px 21px 0 -1px #fff,21px 21px 0 0 rgba(11,15,25,.07),30px 34px 44px -10px rgba(11,15,25,.2) !important;
+ transition:transform .5s cubic-bezier(.22,.8,.2,1)}
+html body .svsP .svs-bbs{transform:rotateX(4deg) rotateY(7deg);transform-origin:100% 50%}
+html body .svsP .svs-ofs{transform:rotateX(4deg) rotateY(-7deg);transform-origin:0 50%}
+html body .svsP .svs-bb,html body .svsP .svs-of{background:#fff !important;box-shadow:inset 0 0 0 1px rgba(11,15,25,.14) !important;border-radius:14px;color:#0B0F19;position:relative;transition:background .3s ease,box-shadow .3s ease,color .3s ease,transform .3s ease}
+html body .svsP .svs-bb b,html body .svsP .svs-of b{color:#0B0F19 !important}
+html body .svsP .svs-bb span,html body .svsP .svs-of span{color:#5B6475 !important}
+html body .svsP .svs-bb::before{background:linear-gradient(135deg,#EE2238,#BF1D67);-webkit-background-clip:text;background-clip:text;color:transparent}
+html body .svsP .svs-of::before{content:"";position:absolute;left:0;top:14px;bottom:14px;width:3px;border-radius:0 3px 3px 0;background:linear-gradient(180deg,#EE2238,#BF1D67)}
+html body .svsP .svs-it:hover,html body .svsP .svs-it:focus-visible,html body .svsP .svs-it.on{background:linear-gradient(135deg,#EE2238 6%,#BF1D67 94%) !important;box-shadow:0 14px 26px -14px rgba(191,29,103,.7) !important;transform:translateZ(0) translateY(-2px)}
+html body .svsP .svs-it:hover b,html body .svsP .svs-it.on b,html body .svsP .svs-it:focus-visible b{color:#fff !important}
+html body .svsP .svs-it:hover span,html body .svsP .svs-it.on span,html body .svsP .svs-it:focus-visible span{color:rgba(255,255,255,.88) !important}
+html body .svsP .svs-bb:hover::before,html body .svsP .svs-bb.on::before{color:#fff;-webkit-text-fill-color:#fff}
+html body .svsP .svs-it:hover::before,html body .svsP .svs-it.on::before{background:#fff}
+html[data-theme="dark"] body .svsP .svs-bbs,html[data-theme="dark"] body .svsP .svs-ofs{background:#12151C !important;border-color:rgba(255,255,255,.14);box-shadow:7px 7px 0 -1px #12151C,7px 7px 0 0 rgba(255,255,255,.12),14px 14px 0 -1px #12151C,14px 14px 0 0 rgba(255,255,255,.09),21px 21px 0 -1px #12151C,21px 21px 0 0 rgba(255,255,255,.06),30px 34px 44px -10px rgba(0,0,0,.6) !important}
+html[data-theme="dark"] body .svsP .svs-bb,html[data-theme="dark"] body .svsP .svs-of{background:#1A1F2B !important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.14) !important}
+html[data-theme="dark"] body .svsP .svs-bb b,html[data-theme="dark"] body .svsP .svs-of b{color:#fff !important}
+html[data-theme="dark"] body .svsP .svs-it:hover,html[data-theme="dark"] body .svsP .svs-it.on,html[data-theme="dark"] body .svsP .svs-it:focus-visible{background:linear-gradient(135deg,#EE2238 6%,#BF1D67 94%) !important;box-shadow:0 14px 26px -14px rgba(191,29,103,.7) !important}
+html[data-theme="dark"] body .svsP .svs-it:hover span,html[data-theme="dark"] body .svsP .svs-it.on span{color:rgba(255,255,255,.9) !important}
+html[data-theme="dark"] body .svsP .svs-bb span,html[data-theme="dark"] body .svsP .svs-of span{color:#AEB5C4 !important}
+}
+</style>
 </body></html>
