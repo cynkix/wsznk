@@ -3936,7 +3936,7 @@ document.body.appendChild(sw);
 var extra=0,active=false;
 function fits(){return innerWidth>900&&card.offsetHeight+100<=innerHeight}
 function apply(){
- var on=mode==='B'&&fits();
+ var on=(mode==='B'||mode==='C')&&fits();
  wrap.classList.toggle('svsB',on);wrap.classList.toggle('svsP',mode==='C'&&innerWidth>900);active=on;
  [].forEach.call(sw.querySelectorAll('button'),function(b){b.setAttribute('aria-pressed',String(b.getAttribute('data-m')===mode))});
  if(on){var h=card.offsetHeight;extra=Math.round(innerHeight*1.0);track.style.height=(h+extra)+'px';card.style.setProperty('--svsb-top',Math.max(88,(innerHeight-h)/2)+'px')}
@@ -3995,6 +3995,17 @@ html body .svsP .svs-of{border-radius:18px;padding:20px 20px 18px !important;box
 html body .svsP .svs-of::before{left:0;right:0;top:0;bottom:auto;width:auto;height:5px;border-radius:0}
 html body .svsP .svs-of b{font-size:clamp(15px,1.25vw,18px) !important}
 html[data-theme="dark"] body .svsP .svs-of{box-shadow:0 22px 38px -20px rgba(0,0,0,.8),inset 0 0 0 1px rgba(255,255,255,.14) !important}
+}
+</style>
+<style id="svs-p3-css">
+/* C pinned : le libellé des building blocks passe en foncé (panneau blanc) et la dalle laisse la place au titre */
+@media(min-width:901px){
+html body .svsB.svsP .svs-card .svs-l .svs-lbl{color:#0B0F19;margin-top:122px}
+html body .svsB.svsP .svs-card .svs-l .svs-lbl i{color:#5B6475}
+html body .svsB.svsP .svs-card .svs-l .svs-lbl::after{color:#5B6475}
+html body .svsB.svsP .svs-card .svs-bbs{padding-top:84px !important}
+html[data-theme="dark"] body .svsB.svsP .svs-card .svs-l .svs-lbl{color:#fff}
+html[data-theme="dark"] body .svsB.svsP .svs-card .svs-l .svs-lbl i,html[data-theme="dark"] body .svsB.svsP .svs-card .svs-l .svs-lbl::after{color:rgba(255,255,255,.7)}
 }
 </style>
 </body></html>
