@@ -3786,15 +3786,18 @@ html[data-theme="dark"] .svs-bb:not(:last-child)::after{background:#1F232C}
 .svs-it b,.svs-it span{transition:opacity .25s ease}.svs-card.rel .svs-it:not(.on) b,.svs-card.rel .svs-it:not(.on) span{opacity:.4}
 .svs-it.on.svs-bb{background:rgba(226,0,26,.11);box-shadow:inset 2px 0 0 #E2001A}
 .svs-it.on.svs-of{background:rgba(226,0,26,.12)}
-.svs-mid{display:flex;flex-direction:column;align-items:center;justify-content:center}
-.svs-mid i{flex:1;width:1.5px;background:linear-gradient(180deg,rgba(226,0,26,0),rgba(226,0,26,.55) 35%,rgba(191,29,103,.55) 65%,rgba(191,29,103,0))}
+.svs-mid{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center}
+/* filet en pointillé : il passe derrière le cercle, sans halo ; les deux blocs sont des vases communicants */
+.svs-mid i{position:absolute;left:50%;width:1.5px;margin-left:-.75px;background:repeating-linear-gradient(180deg,rgba(226,0,26,.75) 0 4px,transparent 4px 10px)}
+.svs-mid i:first-child{top:0;bottom:50%;-webkit-mask-image:linear-gradient(180deg,transparent,#000 35%);mask-image:linear-gradient(180deg,transparent,#000 35%)}
+.svs-mid i:last-child{top:50%;bottom:0;-webkit-mask-image:linear-gradient(0deg,transparent,#000 35%);mask-image:linear-gradient(0deg,transparent,#000 35%)}
 
-.svs-z{flex:none;display:block;width:64px;height:64px;margin:12px 0;position:relative;z-index:2;pointer-events:none;will-change:transform,opacity}
+.svs-z{flex:none;display:block;width:64px;height:64px;margin:0;position:relative;z-index:2;pointer-events:none;will-change:transform,opacity}
 .svs-mid i:first-child{transform-origin:bottom}.svs-mid i:last-child{transform-origin:top}
 @media(min-width:901px){html body .sv.v-c .svs .svs-card{grid-template-rows:auto auto auto 1fr;align-content:start;row-gap:0 !important}.svs-col{row-gap:0}.svs-col{display:grid !important;grid-row:1 / span 4;grid-template-rows:subgrid;justify-items:center}.svs-mid{grid-row:1 / span 4}.svs-cap{align-self:start}}
 @media(max-width:900px){
  html body .sv.v-c .svs .svs-card{grid-template-columns:minmax(0,1fr)}
- .svs-mid{flex-direction:row;padding:10px 0}.svs-z{width:56px;height:56px;margin:0 8px}.svs-mid i{flex:1;width:auto;height:1.5px;background:linear-gradient(90deg,rgba(226,0,26,0),rgba(226,0,26,.55),rgba(191,29,103,0))}
+ .svs-mid{flex-direction:row;padding:10px 0}.svs-z{width:56px;height:56px;margin:0} .svs-mid i{top:50%;bottom:auto;left:auto;width:auto;height:1.5px;margin:-.75px 0 0;background:repeating-linear-gradient(90deg,rgba(226,0,26,.75) 0 4px,transparent 4px 10px)} .svs-mid i:first-child{left:0;right:50%;top:50%;bottom:auto;-webkit-mask-image:linear-gradient(90deg,transparent,#000 35%);mask-image:linear-gradient(90deg,transparent,#000 35%)} .svs-mid i:last-child{left:50%;right:0;top:50%;bottom:auto;-webkit-mask-image:linear-gradient(270deg,transparent,#000 35%);mask-image:linear-gradient(270deg,transparent,#000 35%)}
  .svs-mid i:first-child{transform-origin:right}.svs-mid i:last-child{transform-origin:left}
  }
 @media(max-width:560px){.svs-ofs{grid-template-columns:minmax(0,1fr);grid-template-rows:none}}
