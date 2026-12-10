@@ -3669,10 +3669,10 @@ function lk(h,t,n,x){return '<li><a class="ov-n" data-t="'+t+'" data-k="'+t+n+'"
 function col(c,ti,items){return '<div class="sys-col" data-c="'+c+'"><p class="sys-ch"><b>'+ti+'</b></p><ul>'+items+'</ul></div>'}
 var hp='',ha='',hm='',hx='';
 var BL=["Conception, analyse de code, test, documentation…","Accélération du produit par les usages et la valeur","Petites équipes expertes, rapides et autonomes","Infra as a service, portail, self-service, automatisation","Mesure, DORA, amélioration continue"];
-V.forEach(function(v,j){hp+=lk('offre-'+(j+6),'p',j,'<i>'+(j+1)+'</i><span><b>'+esc(T[j+5].t)+'</b><em>'+esc(T[j+5].c.slice(0,2).join(' · '))+'</em></span>')});
-for(var i=0;i<5;i++)ha+=lk('offre-'+(i+1),'a',i,'<i>'+(i+5)+'</i><span><b>'+esc(T[i].t)+'</b><em>'+esc(BL[i])+'</em></span>');
-MS.forEach(function(m,i){hm+=lk('modele-'+(i+1),'m',i,'<span>'+esc(m)+'</span>')});
-X.forEach(function(x,i){hx+=lk('expertise-'+(i+1),'x',i,'<span>'+esc(x)+'</span>')});
+V.forEach(function(v,j){hp+=lk('of-'+j,'p',j,'<i>'+(j+1)+'</i><span><b>'+esc(T[j+5].t)+'</b><em>'+esc(T[j+5].c.slice(0,2).join(' · '))+'</em></span>')});
+for(var i=0;i<5;i++)ha+=lk('bb-'+i,'a',i,'<i>'+(i+5)+'</i><span><b>'+esc(T[i].t)+'</b><em>'+esc(BL[i])+'</em></span>');
+MS.forEach(function(m,i){hm+=lk('reponses','m',i,'<span>'+esc(m)+'</span>')});
+X.forEach(function(x,i){hx+=lk('expertises','x',i,'<span>'+esc(x)+'</span>')});
 cols.innerHTML=col('p','Offres métier',hp)+col('a','Building blocks',ha)+col('m','Approches opérationnelles',hm)+col('x','Expertises',hx);
 var nodes={};[].forEach.call(cols.querySelectorAll('.ov-n'),function(b){nodes[b.dataset.k]=b});
 var edges=[];V.forEach(function(v,j){v.r.forEach(function(a){edges.push({u:'p'+j,v:'a'+a})})});
@@ -3838,9 +3838,9 @@ var li=function(x,i){return '<li style="--i:'+i+'">'+esc(x)+'</li>'};
 var tr=document.createElement('div');tr.className='fz-track';
 tr.innerHTML='<div class="svb-card fz-card"><div class="fz-hd"><h3><em>Nous maîtrisons<br>la complexité</em> des SI<br>et des organisations…</h3><h3>… pour traduire vos<br>investissements IT en<br><em>valeur métier mesurable.</em></h3></div><div class="fz-st">'
 +'<div class="fz-tags"><div><p class="fz-k">Le constat</p><ul>'+CONST.map(li).join('')+'</ul></div><div><p class="fz-k">6 impacts concrets</p><ul>'+IMP.map(li).join('')+'</ul></div></div>'
-+'<div class="fz-mx"><div class="fz-pn fz-so"><p class="fz-gh">Méthodes &amp; solutions<small>building blocks</small></p><ul class="fz-ul">'+BB.map(function(x,i){return '<li><a class="fz-t" href="v14-offres.html#offre-'+(i+1)+'" data-s="b" data-i="'+i+'" style="--bd:'+(i*.07).toFixed(2)+'s">'+esc(x)+'</a></li>'}).join('')+'</ul></div>'
-+'<div class="fz-pn fz-lt"><p class="fz-gh">Votre enjeu<small>offres métier</small></p><ul class="fz-ul">'+OF.map(function(x,i){return '<li><a class="fz-t" href="v14-offres.html#offre-'+(i+6)+'" data-s="o" data-i="'+i+'" style="--bd:'+(.12+i*.07).toFixed(2)+'s">'+esc(x)+'</a></li>'}).join('')+'</ul></div><svg class="fz-ed" aria-hidden="true"></svg></div>'
-+'<div class="fz-bt"><div><p class="fz-k">Approches opérationnelles</p><ul>'+AP.map(function(x,i){return '<li><a href="v14-offres.html#modele-'+(i+1)+'">'+esc(x)+'</a></li>'}).join('')+'</ul></div><div><p class="fz-k">Expertises</p><ul class="fz-ex">'+EX.map(function(x,i){return '<li><a href="v14-offres.html#expertise-'+(i+1)+'">'+esc(x)+'</a></li>'}).join('')+'</ul></div><div class="fz-all"><a href="v14-offres.html">Voir toutes les offres <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></div>'
++'<div class="fz-mx"><div class="fz-pn fz-so"><p class="fz-gh">Méthodes &amp; solutions<small>building blocks</small></p><ul class="fz-ul">'+BB.map(function(x,i){return '<li><a class="fz-t" href="v14-offres.html#bb-'+i+'" data-s="b" data-i="'+i+'" style="--bd:'+(.2+i*.55).toFixed(2)+'s">'+esc(x)+'</a></li>'}).join('')+'</ul></div>'
++'<div class="fz-pn fz-lt"><p class="fz-gh">Votre enjeu<small>offres métier</small></p><ul class="fz-ul">'+OF.map(function(x,i){return '<li><a class="fz-t" href="v14-offres.html#of-'+i+'" data-s="o" data-i="'+i+'" style="--bd:'+(3.9+i*.16).toFixed(2)+'s">'+esc(x)+'</a></li>'}).join('')+'</ul></div><svg class="fz-ed" aria-hidden="true"></svg></div>'
++'<div class="fz-bt"><div><p class="fz-k">Approches opérationnelles</p><ul>'+AP.map(function(x,i){return '<li><a href="v14-offres.html#reponses">'+esc(x)+'</a></li>'}).join('')+'</ul></div><div><p class="fz-k">Expertises</p><ul class="fz-ex">'+EX.map(function(x,i){return '<li><a href="v14-offres.html#expertises">'+esc(x)+'</a></li>'}).join('')+'</ul></div><div class="fz-all"><a href="v14-offres.html">Voir toutes les offres <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></div>'
 +'</div></div>';
 a.parentNode.insertBefore(tr,a);
 (function(){var n=0;function wr(node){[].slice.call(node.childNodes).forEach(function(c){if(c.nodeType===3){var f=document.createDocumentFragment();c.textContent.split('').forEach(function(ch){if(ch===' '||ch==='\u00a0'){f.appendChild(document.createTextNode(ch));return}var sp=document.createElement('span');sp.className='fz-ch';sp.style.setProperty('--c',n++);sp.textContent=ch;f.appendChild(sp)});c.parentNode.replaceChild(f,c)}else if(c.nodeType===1&&c.tagName!=='BR')wr(c)})}tr.querySelectorAll('.fz-hd h3').forEach(wr)})();
@@ -3879,7 +3879,7 @@ function apply(){
  upd()}
 function setStep(n){step=n;wrap.classList.toggle('fz-lit',locked||done||n>0);wrap.classList.toggle('fz-sm',n>=1);wrap.classList.toggle('fz-c1',n>=1);wrap.classList.toggle('fz-c2',n>=2);wrap.classList.toggle('fz-s2',n>=3);wrap.classList.toggle('fz-s3',n>=4)}
 var snapUntil=0,noLock=0,apT=[];function stopAuto(){apT.forEach(clearTimeout);apT=[]}
-function auto(){stopAuto();var D=[2000,3100,3300,3500],t=0;D.forEach(function(d,i){t+=d;apT.push(setTimeout(function(){if(locked&&step===i)setStep(i+1)},t))})}
+function auto(){stopAuto();var D=[2000,3100,3300,6600],t=0;D.forEach(function(d,i){t+=d;apT.push(setTimeout(function(){if(locked&&step===i)setStep(i+1)},t))})}
 function lock(n){locked=true;wrap.classList.add('fz-lock');setStep(n);if(n===0)auto();snapUntil=performance.now()+700;scrollTo({top:pinY,behavior:'smooth'})}
 function unlock(dir){stopAuto();locked=false;if(dir<0)noLock=performance.now()+1200;wrap.classList.remove('fz-lock');if(dir>0){done=true}else{done=false;setStep(0);wrap.classList.remove('fz-lit')}}
 function go(dir){var now=performance.now();if(now<cool||!quiet)return;quiet=false;cool=now+850;stopAuto();if(dir>0){if(step<LAST)setStep(step+1);else unlock(1)}else{if(step>0)setStep(step-1);else unlock(-1)}}
@@ -4002,5 +4002,25 @@ html[data-theme="dark"] .fz-s2 .fz-tags li{color:#C8CEDB}
 .fz-ed.has .fz-dt.on{opacity:1}
 .fz-ed.has .fz-db.on{fill:#EDB5BE;r:6.5}
 .fz-ed.has .fz-do.on{r:9}
+</style>
+<style id="fz5h-css">
+/* V3.5 : les building blocks arrivent un par un (on les ajoute les uns aux autres), puis fusionnent un instant en un seul bloc avant de se dissocier ; les offres métier et les liens suivent */
+.fz-so .fz-t{transform:translateX(-46px) scale(.9);transition-duration:.25s,.25s,.25s,.45s,.7s;transition-timing-function:ease,ease,ease,ease,cubic-bezier(.2,1.35,.4,1)}
+.fz-lt .fz-t{transition-duration:.25s,.25s,.25s,.5s,.6s}
+.fz-s2 .fz-so .fz-t::before{animation:fzplus .7s cubic-bezier(.2,1.5,.4,1) both;animation-delay:calc(var(--bd,0s) + .15s)}
+@keyframes fzplus{0%{transform:scale(0) rotate(-90deg);opacity:0}60%{transform:scale(1.5) rotate(0deg);opacity:1}100%{transform:scale(1) rotate(0deg);opacity:1}}
+.fz-s2 .fz-so .fz-ul{animation:fzfuse 1.5s cubic-bezier(.6,0,.3,1) 3.15s both}
+@keyframes fzfuse{0%{gap:7px}35%,60%{gap:0}100%{gap:7px}}
+.fz-s2 .fz-so{animation:fzglow 1.5s ease 3.15s both}
+@keyframes fzglow{0%,100%{box-shadow:0 0 0 0 rgba(226,0,26,0)}45%{box-shadow:0 0 0 5px rgba(226,0,26,.28),0 0 28px rgba(226,0,26,.35)}}
+.fz-s2 .fz-so .fz-ul li:not(:first-child):not(:last-child) .fz-t{animation:fzmerge 1.5s cubic-bezier(.6,0,.3,1) 3.15s both}
+.fz-s2 .fz-so .fz-ul li:first-child .fz-t{animation:fzmergeT 1.5s cubic-bezier(.6,0,.3,1) 3.15s both}
+.fz-s2 .fz-so .fz-ul li:last-child .fz-t{animation:fzmergeB 1.5s cubic-bezier(.6,0,.3,1) 3.15s both}
+@keyframes fzmerge{35%,60%{border-radius:0}}
+@keyframes fzmergeT{35%,60%{border-radius:12px 12px 0 0}}
+@keyframes fzmergeB{35%,60%{border-radius:0 0 12px 12px}}
+.fz-ed path,.fz-ed .fz-dt{transition-delay:0s}
+.fz-s2 .fz-ed path{transition-delay:calc(4.5s + var(--k)*.07s),0s,0s}
+.fz-ed .fz-dt{transition:opacity .4s ease 4.5s,fill .25s,r .25s}
 </style>
 </body></html>
