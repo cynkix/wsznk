@@ -3544,18 +3544,22 @@ var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isInter
 .svb2-hd{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,64px)}
 .svb2-hd h3{margin:0;font-family:var(--display,Montserrat),sans-serif;font-weight:700;font-size:clamp(22px,2.5vw,38px);line-height:1.15;letter-spacing:-.015em;color:var(--ink,#0B0C10);white-space:nowrap}
 .svb2-hd h3 em{font-style:normal;color:#E2001A}
-.svb2-st{display:grid;margin-top:clamp(26px,3vw,44px);min-height:var(--svb2-sh,300px)}
-.svb2-tags,.svb2-mx{grid-area:1/1;transition:opacity .55s ease,transform .6s cubic-bezier(.22,.8,.2,1)}
-.svb2-tags{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,64px);align-content:start}
+.svb2-st{position:relative;margin-top:clamp(26px,3vw,44px);height:var(--svb2-sh,300px)}
+.svb2-tags,.svb2-mx{position:absolute;left:0;right:0;top:0;transition:opacity .55s ease,transform .7s cubic-bezier(.22,.8,.2,1)}
+.svb2-tags{z-index:1;display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,64px);align-content:start}
 .svb2-k{margin:0 0 12px;padding-bottom:10px;border-bottom:2px solid #E2001A;font:700 12px var(--display,inherit);letter-spacing:.14em;text-transform:uppercase;color:var(--muted,#5B6475)}
 .svb2-tags ul{list-style:none;margin:0;padding:0;display:grid;gap:9px}
 .svb2-tags li{position:relative;padding-left:18px;font-size:clamp(14px,1.15vw,16px);line-height:1.35;color:var(--ink,#0B0C10)}
 .svb2-tags li::before{content:"";position:absolute;left:0;top:.5em;width:7px;height:7px;border-radius:50%;background:#E2001A}
-.svb2-mx{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,64px);align-content:start;align-items:start;opacity:0;transform:translateY(22px);pointer-events:none}
+.svb2-mx{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,64px);align-content:start;align-items:start;opacity:0;transform:translateY(-26px);pointer-events:none;z-index:2}
 .svb2-mx .pyr-so{margin:0}
 .svb2-mx .pyr-gh{margin-bottom:8px}
 .svb2-mx .pyr-g4{padding:0}
-.svb2-s2 .svb2-tags{opacity:0;transform:translateY(-18px);pointer-events:none}
+.svb2-s2 .svb2-tags{transform:translateY(var(--svb2-ty,300px));gap:clamp(24px,4vw,64px)}
+.svb2-s2 .svb2-k{font-size:10.5px;margin-bottom:8px;padding-bottom:6px;border-bottom-width:1px}
+.svb2-s2 .svb2-tags ul{grid-template-columns:1fr 1fr;gap:4px 18px}
+.svb2-s2 .svb2-tags li{font-size:11.5px;line-height:1.3;padding-left:12px;white-space:nowrap}
+.svb2-s2 .svb2-tags li::before{width:5px;height:5px;top:.45em}
 .svb2-s2 .svb2-mx{opacity:1;transform:none;pointer-events:auto}
 .svb2-mx .pyr-w{opacity:0;transform:translateY(14px);transition:opacity .5s ease,transform .55s cubic-bezier(.22,.8,.2,1);transition-delay:var(--bd,0s)}
 .svb2-s2 .svb2-mx .pyr-w{opacity:1;transform:none}
@@ -3605,7 +3609,7 @@ function apply(){
  wrap.classList.add('svb2-on');var ok=mode==='B'&&fits();wrap.classList.toggle('svb2-on',ok);active=ok;
  [].forEach.call(sw.querySelectorAll('button'),function(b){b.setAttribute('aria-pressed',String(b.getAttribute('data-m')===mode))});
  if(ok){var h=card.offsetHeight;extra=Math.round(innerHeight*.9);tr.style.height=(h+extra)+'px';card.style.setProperty('--svb2-top',Math.max(88,(innerHeight-h)/2)+'px');
-  var st=tr.querySelector('.svb2-st'),mh=tr.querySelector('.svb2-mx').offsetHeight,th=tr.querySelector('.svb2-tags').offsetHeight;st.style.setProperty('--svb2-sh',Math.max(mh,th)+'px')}
+  var st=tr.querySelector('.svb2-st'),tg=tr.querySelector('.svb2-tags'),mh=tr.querySelector('.svb2-mx').offsetHeight,th=tg.offsetHeight;wrap.classList.add('svb2-s2');tg.style.transition='none';var sm=tg.offsetHeight;tg.offsetHeight;tg.style.transition='';wrap.classList.remove('svb2-s2');st.style.setProperty('--svb2-ty',(mh+26)+'px');st.style.setProperty('--svb2-sh',Math.max(th,mh+26+sm)+'px');h=card.offsetHeight;tr.style.height=(h+extra)+'px';card.style.setProperty('--svb2-top',Math.max(88,(innerHeight-h)/2)+'px')}
  else{tr.style.height='';tr.style.removeProperty('display');card.parentNode.style.display='';wrap.classList.remove('svb2-s2')}
  upd()}
 function upd(){tk=false;var r=wrap.getBoundingClientRect(),vh=innerHeight;sw.classList.toggle('show',r.top<vh*.7&&r.bottom>vh*.3&&innerWidth>900);
