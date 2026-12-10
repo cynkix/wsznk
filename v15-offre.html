@@ -273,6 +273,10 @@ html[data-theme="dark"] .lb-i.cur{background:var(--grad)}
 @media(max-width:1000px){.of6-x2{grid-template-columns:1fr}.of6 .of6-x2>.of6-blk+.of6-blk{margin-top:24px}.of6-lay{grid-template-columns:1fr}.ln,.of6[data-v="b"] .ln{position:static;max-height:none;overflow:visible;padding:0;margin:0}.of6-win{display:none}.of6-cards,.of6-cols{grid-template-columns:1fr}.of6-nav a{max-width:48%}.ln-card .of6-ph{padding:20px}
  .of6[data-v="b"] .lb-tabs{top:70px;justify-content:flex-start;overflow-x:auto;margin-left:-6px;margin-right:-6px;padding:4px 6px;scrollbar-width:none}.lb-tabs::-webkit-scrollbar{display:none}.lb-tab{font-size:13.5px;padding-right:13px}}
 </style>
+<style id="of6-narrow-nav">
+/* V3.6 offre : menu de gauche resserre (titres sur 2 lignes), plus de place pour la colonne contenu */
+@media(min-width:901px){.of6-lay{grid-template-columns:minmax(240px,310px) minmax(0,1fr) !important;gap:clamp(24px,3vw,44px) !important}}
+</style>
 </head><body>
 <title>Offres · Zenika.com Prototype</title>
 <meta name="claude:viewport-fit-sides" content="cover">
