@@ -1791,7 +1791,7 @@ html[data-theme="dark"] .tl20-top{background:rgba(14,16,21,.8)}
 <div class="hact"><label class="vpick" title="Version du prototype"><span class="vcur" aria-hidden="true">V3.2 · Matrice offres</span><select id="vpick" aria-label="Version du prototype">
 <option value="home">Accueil · toutes les versions</option>
 <optgroup label="Déclinaisons de la V3">
-<option value="v17">V3.8 · Pyramide concept (suite)</option>
+<option value="v17">V3.8 · Square Concept</option>
 <option value="v15">V3.6 · Pyramide concept</option>
 <option value="v16">V3.7 · Flow compo</option>
 <option value="v14">V3.5 · Système coordonné</option>
@@ -3563,6 +3563,28 @@ var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isInter
 .svb2-s2 .svb2-mx{opacity:1;transform:none;pointer-events:auto}
 .svb2-mx .pyr-w{opacity:0;transform:translateY(14px);transition:opacity .5s ease,transform .55s cubic-bezier(.22,.8,.2,1);transition-delay:var(--bd,0s)}
 .svb2-s2 .svb2-mx .pyr-w{opacity:1;transform:none}
+.svb2-hd h3{display:grid}
+.svb2-hd h3 span{grid-area:1/1;transition:opacity .5s ease,transform .6s cubic-bezier(.22,.8,.2,1)}
+.svb2-hd .hb{opacity:0;transform:translateY(12px);font-size:.9em}
+.svb2-s3 .svb2-hd .ha{opacity:0;transform:translateY(-12px)}
+.svb2-s3 .svb2-hd .hb{opacity:1;transform:none}
+.svb2-mx{position:absolute;transition:opacity .55s ease,transform .7s cubic-bezier(.22,.8,.2,1),gap .8s cubic-bezier(.22,.8,.2,1)}
+.svb2-mx::after{content:"+";position:absolute;left:50%;top:50%;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;background:#E2001A;color:#fff;font:700 22px/34px var(--display,inherit);text-align:center;opacity:0;transform:scale(.4);transition:opacity .4s ease .5s,transform .5s cubic-bezier(.22,.8,.2,1) .5s;z-index:3;box-shadow:0 0 0 5px #fff}
+.svb2-s3 .svb2-mx{gap:0}
+.svb2-s3 .svb2-mx::after{opacity:1;transform:none}
+.svb2-s3 .svb2-mx .pyr-so{border-radius:20px 0 0 20px}
+.svb2-s3 .svb2-mx .pyr-lt{border-radius:0 20px 20px 0}
+.svb2-mx .pyr-so,.svb2-mx .pyr-lt{transition:border-radius .6s ease}
+.svb2-s3 .svb2-tags{opacity:0 !important;pointer-events:none}
+.svb2-dt{position:absolute;left:0;right:0;top:var(--svb2-ty,300px);display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,64px);padding-top:18px;border-top:1px solid rgba(11,15,25,.1);opacity:0;transform:translateY(14px);transition:opacity .5s ease .35s,transform .6s cubic-bezier(.22,.8,.2,1) .35s;pointer-events:none;min-height:96px}
+.svb2-s3 .svb2-dt{opacity:1;transform:none;pointer-events:auto}
+.svb2-dn{margin:0 0 6px;font:700 clamp(16px,1.3vw,19px)/1.25 var(--display,inherit);color:var(--ink,#0B0C10)}
+.svb2-dd{margin:0;font-size:clamp(13px,1vw,15px);line-height:1.5;color:var(--muted,#5B6475);max-width:34em}
+.svb2-dk{margin:0 0 6px;font:700 10.5px var(--display,inherit);letter-spacing:.12em;text-transform:uppercase;color:#E2001A}
+.svb2-dr{margin:0;font:600 13px/1.5 var(--display,inherit);color:var(--ink,#0B0C10)}
+html[data-theme="dark"] .svb2-dt{border-top-color:rgba(255,255,255,.14)}
+html[data-theme="dark"] .svb2-dn,html[data-theme="dark"] .svb2-dr{color:#fff}
+html[data-theme="dark"] .svb2-mx::after{box-shadow:0 0 0 5px #000}
 .svb2-tags li[data-s]{padding-left:20px}
 .svb2-tags li[data-s]::before,.svb2-ly i{width:11px;height:11px;border-radius:2px;background:transparent;border:1px solid #C5CAD5;box-sizing:border-box;top:.32em}
 .svb2-tags li[data-s=p]::before,.svb2-ly i[data-s=p]{border-top:3px solid #E2001A}
@@ -3609,22 +3631,26 @@ var esc=function(t){return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;')}
 var CONST=['Données fragmentées','Architecture mille-feuilles','Silos organisationnels','Transformation permanente','Complexité croissante','Pression sur les coûts','Systèmes legacy'];
 var IMP=['Alignement avec la stratégie d’entreprise','Sécurité, conformité, durabilité','Pertinence des logiciels pour les métiers','Bénéfices tangibles de l’IA','Réduction du time-to-market','Innovation continue'];
 var LY={p:'Offres',a:'Building blocks',m:'Méthodes',x:'Expertises'},LM={'Données fragmentées':'x','Systèmes legacy':'p','Architecture mille-feuilles':'x','Silos organisationnels':'m','Transformation permanente':'m','Complexité croissante':'a','Pression sur les coûts':'p','Alignement avec la stratégie d’entreprise':'p','Sécurité, conformité, durabilité':'x','Pertinence des logiciels pour les métiers':'a','Bénéfices tangibles de l’IA':'p','Réduction du time-to-market':'m','Innovation continue':'a'};
-function li(x){var k=LM[x];return '<li'+(k?' data-s="'+k+'" data-l="'+LY[k]+'"':'')+'>'+esc(x)+'</li>'}
+function li(x){return '<li>'+esc(x)+'</li>'}
 var T=['AI for Business Performance','Data to Business Value','Cloud Forge','Revalorisation du Legacy','AI-augmented SDLC','Product Strategy & Discovery','Lean Strike Teams','Platform Engineering','Performance-driven Delivery'];
 var R0=[[5,8],[6],[5,8],[6,7],[7],[0,2],[1,3],[3,4],[0,2]],ORD=[5,6,7,8,0,1,2,3,4],INV=[];ORD.forEach(function(d,k){INV[d]=k});
 var REL=ORD.map(function(d){return R0[d].map(function(j){return INV[j]})});
 function tl(k){return '<div class="pyr-w" data-k="'+k+'"><button type="button" class="pyr-tl"><i>'+(k+1)+'</i><span>'+esc(T[k])+'</span></button></div>'}
 var m4='',m5='';for(var k=0;k<4;k++)m4+=tl(k);for(k=4;k<9;k++)m5+=tl(k);
 var tr=document.createElement('div');tr.className='svb2-track';
-tr.innerHTML='<div class="svb-card svb2-card"><div class="svb2-hd"><h3><em>Nous maîtrisons</em><br><em>la complexité</em> des SI<br>et des organisations…</h3><h3>… pour traduire vos<br>investissements IT en<br><em>valeur métier mesurable.</em></h3></div>'
+tr.innerHTML='<div class="svb-card svb2-card"><div class="svb2-hd"><h3><span class="ha"><em>Nous maîtrisons</em><br><em>la complexité</em> des SI<br>et des organisations…</span><span class="hb"><em>Nos offres</em> s’appuient sur<br>des briques fonctionnelles<br>et des méthodes éprouvées…</span></h3><h3><span class="ha">… pour traduire vos<br>investissements IT en<br><em>valeur métier mesurable.</em></span><span class="hb">… pour <em>concrétiser</em><br><em>votre ambition.</em></span></h3></div>'
 +'<div class="svb2-st"><div class="svb2-tags"><div><p class="svb2-k">Le constat</p><ul>'+CONST.map(li).join('')+'</ul></div><div><p class="svb2-k">6 impacts concrets</p><ul>'+IMP.map(li).join('')+'</ul></div></div>'
-+'<div class="svb2-mx"><div class="pyr-so"><p class="pyr-gh">Building blocks</p><div class="pyr-g5">'+m5+'</div></div><div class="pyr-lt svb2-of"><p class="pyr-gh">Offres métier</p><div class="pyr-g4">'+m4+'</div></div></div></div>'
-+'<div class="svb2-nx"><p class="svb2-ly"><b>Toute l’offre en 4 couches</b><span><i data-s="p"></i>Offres</span><span><i data-s="a"></i>Building blocks</span><span><i data-s="m"></i>Méthodes</span><span><i data-s="x"></i>Expertises</span></p><a class="svb2-go" href="#svb2-next">Voir le résumé <span aria-hidden="true">↓</span></a></div></div>';
++'<div class="svb2-mx"><div class="pyr-so"><p class="pyr-gh">Building blocks</p><div class="pyr-g5">'+m5+'</div></div><div class="pyr-lt svb2-of"><p class="pyr-gh">Offres métier</p><div class="pyr-g4">'+m4+'</div></div></div>'
++'<div class="svb2-dt"><div><p class="svb2-dn"></p><p class="svb2-dd"></p></div><div><p class="svb2-dk">S’appuie sur</p><p class="svb2-dr"></p></div></div></div></div>';
 a.parentNode.insertBefore(tr,a);
 var nx=wrap.querySelector('.svc-off');if(nx&&!nx.id)nx.id='svb2-next';
 var card=tr.firstChild,ws=[].slice.call(tr.querySelectorAll('.pyr-w'));
 ws.forEach(function(w,i){var k=+w.getAttribute('data-k');w.style.setProperty('--bd',((k<4?k:k-4)*0.06+(k<4?0.15:0)).toFixed(2)+'s')});
-function show(i){ws.forEach(function(w,k){w.classList.toggle('cur',k===i);w.classList.toggle('rel',REL[i].indexOf(k)>-1)})}
+var L0=[].slice.call(wrap.querySelectorAll('.sv-offs')),DB=L0[0]?[].slice.call(L0[0].querySelectorAll('li')):[],DO=L0[1]?[].slice.call(L0[1].querySelectorAll('li')):[];
+function dsc(k){var li=k<4?DO[k]:DB[k-4];return li&&li.querySelector('span')?li.querySelector('span').textContent:''}
+var dn=tr.querySelector('.svb2-dn'),dd=tr.querySelector('.svb2-dd'),dr=tr.querySelector('.svb2-dr');
+function show(i){ws.forEach(function(w){var k=+w.getAttribute('data-k');w.classList.toggle('cur',k===i);w.classList.toggle('rel',REL[i].indexOf(k)>-1)});
+ dn.textContent=(i+1)+' · '+T[i];dd.textContent=dsc(i);dr.textContent=REL[i].map(function(j){return (j+1)+' · '+T[j]}).join('  ·  ')}
 show(0);
 ws.forEach(function(w){var k=+w.getAttribute('data-k');w.addEventListener('mouseenter',function(){show(k)});w.addEventListener('focusin',function(){show(k)})});
 tr.addEventListener('mouseleave',function(){show(0)});
@@ -3637,13 +3663,13 @@ function fits(){card.parentNode.style.display='block';var h=card.offsetHeight;re
 function apply(){
  wrap.classList.add('svb2-on');var ok=mode==='B'&&fits();wrap.classList.toggle('svb2-on',ok);active=ok;
  [].forEach.call(sw.querySelectorAll('button'),function(b){b.setAttribute('aria-pressed',String(b.getAttribute('data-m')===mode))});
- if(ok){var h=card.offsetHeight;extra=Math.round(innerHeight*.9);tr.style.height=(h+extra)+'px';card.style.setProperty('--svb2-top',Math.max(88,(innerHeight-h)/2)+'px');
-  var st=tr.querySelector('.svb2-st'),tg=tr.querySelector('.svb2-tags'),mh=tr.querySelector('.svb2-mx').offsetHeight,th=tg.offsetHeight;wrap.classList.add('svb2-s2');tg.style.transition='none';var sm=tg.offsetHeight;tg.offsetHeight;tg.style.transition='';wrap.classList.remove('svb2-s2');st.style.setProperty('--svb2-ty',(mh+26)+'px');st.style.setProperty('--svb2-sh',Math.max(th,mh+26+sm)+'px');h=card.offsetHeight;tr.style.height=(h+extra)+'px';card.style.setProperty('--svb2-top',Math.max(88,(innerHeight-h)/2)+'px')}
- else{tr.style.height='';tr.style.removeProperty('display');card.parentNode.style.display='';wrap.classList.remove('svb2-s2')}
+ if(ok){var h=card.offsetHeight;extra=Math.round(innerHeight*1.6);tr.style.height=(h+extra)+'px';card.style.setProperty('--svb2-top',Math.max(88,(innerHeight-h)/2)+'px');
+  var st=tr.querySelector('.svb2-st'),tg=tr.querySelector('.svb2-tags'),mh=tr.querySelector('.svb2-mx').offsetHeight,th=tg.offsetHeight;wrap.classList.add('svb2-s2');tg.style.transition='none';var sm=tg.offsetHeight;tg.offsetHeight;tg.style.transition='';wrap.classList.remove('svb2-s2');st.style.setProperty('--svb2-ty',(mh+26)+'px');var dh=tr.querySelector('.svb2-dt').offsetHeight;st.style.setProperty('--svb2-sh',Math.max(th,mh+26+sm,mh+26+dh)+'px');h=card.offsetHeight;tr.style.height=(h+extra)+'px';card.style.setProperty('--svb2-top',Math.max(88,(innerHeight-h)/2)+'px')}
+ else{tr.style.height='';tr.style.removeProperty('display');card.parentNode.style.display='';wrap.classList.remove('svb2-s2','svb2-s3')}
  upd()}
 function upd(){tk=false;var r=wrap.getBoundingClientRect(),vh=innerHeight;sw.classList.toggle('show',r.top<vh*.7&&r.bottom>vh*.3&&innerWidth>900);
  if(!active)return;var T0=parseFloat(getComputedStyle(card).top)||92,t=tr.getBoundingClientRect(),p=(T0-t.top)/extra;
- wrap.classList.toggle('svb2-s2',p>=.2)}
+ wrap.classList.toggle('svb2-s2',p>=.12);wrap.classList.toggle('svb2-s3',p>=.5)}
 function rq(){if(!tk){tk=true;requestAnimationFrame(upd)}}
 sw.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;mode=b.getAttribute('data-m');try{localStorage.setItem(KEY,mode)}catch(x){}apply()});
 addEventListener('scroll',rq,{passive:true});addEventListener('resize',apply);
