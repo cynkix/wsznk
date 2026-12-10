@@ -3956,28 +3956,6 @@ apply();
 })();
 </script>
 
-<style id="svs-ly-css">
-/* lien tags / 4 couches : repère d'arête (haut = offres, gauche = building blocks, droite = méthodes, bas = expertises) + nom de la couche */
-.svs-kw li[data-s]::before{width:10px;height:10px;border-radius:2px;background:transparent;border:1px solid #C5CAD5;box-sizing:border-box}
-.svs-kw li[data-s=p]::before{border-top:3px solid #E2001A}
-.svs-kw li[data-s=x]::before{border-bottom:3px solid #E2001A}
-.svs-kw li[data-s=a]::before{border-left:3px solid #E2001A}
-.svs-kw li[data-s=m]::before{border-right:3px solid #E2001A}
-.svs-kw li[data-s]::after{content:attr(data-l);order:3;font-family:var(--display);font-size:.62em;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:#8A91A1;white-space:nowrap}
-html body .svsB .svs-card.b-st2 .svs-kw li[data-s]::after{display:none}
-html[data-theme="dark"] .svs-kw li[data-s]::before{border-color:#4A5163}
-html[data-theme="dark"] .svs-kw li[data-s=p]::before{border-top-color:#FF4A5E}
-html[data-theme="dark"] .svs-kw li[data-s=x]::before{border-bottom-color:#FF4A5E}
-html[data-theme="dark"] .svs-kw li[data-s=a]::before{border-left-color:#FF4A5E}
-html[data-theme="dark"] .svs-kw li[data-s=m]::before{border-right-color:#FF4A5E}
-html[data-theme="dark"] .svs-kw li[data-s]::after{color:#8F97A8}
-</style>
-<script id="svs-ly-js">
-(function(){var N={p:'Offres',a:'Building blocks',m:'Méthodes',x:'Expertises'};
-var M={'Données fragmentées':'x','Systèmes legacy':'p','Architecture mille-feuilles':'x','Silos organisationnels':'m','Transformation permanente':'m','Complexité croissante':'a','Pression sur les coûts':'p',
-'Alignement avec la stratégie d’entreprise':'p','Sécurité, conformité, durabilité':'x','Pertinence des logiciels pour les métiers':'a','Bénéfices tangibles de l’IA':'p','Réduction du time-to-market':'m','Innovation continue':'a'};
-document.querySelectorAll('.svs-kw li').forEach(function(li){var k=M[li.textContent.trim()];if(k){li.setAttribute('data-s',k);li.setAttribute('data-l',N[k])}})})();
-</script>
 <style id="svs-p-css">
 /* V3.6 C : rappel du design « De la stratégie à la livraison » : dalles empilées, perspective, dégradés */
 @media(min-width:901px){
@@ -4003,6 +3981,20 @@ html[data-theme="dark"] body .svsP .svs-bb b,html[data-theme="dark"] body .svsP 
 html[data-theme="dark"] body .svsP .svs-it:hover,html[data-theme="dark"] body .svsP .svs-it.on,html[data-theme="dark"] body .svsP .svs-it:focus-visible{background:linear-gradient(135deg,#EE2238 6%,#BF1D67 94%) !important;box-shadow:0 14px 26px -14px rgba(191,29,103,.7) !important}
 html[data-theme="dark"] body .svsP .svs-it:hover span,html[data-theme="dark"] body .svsP .svs-it.on span{color:rgba(255,255,255,.9) !important}
 html[data-theme="dark"] body .svsP .svs-bb span,html[data-theme="dark"] body .svsP .svs-of span{color:#AEB5C4 !important}
+}
+</style>
+<style id="svs-p2-css">
+/* plus des building blocks : rond cerclé de rouge, bien visible, pour dire « modulable » */
+.svs-bb:not(:last-child)::after{width:30px;height:30px;margin-left:-15px;bottom:-24px;border:2px solid #E2001A;box-sizing:border-box;font:700 22px/1 var(--display);padding-bottom:2px;color:#E2001A;background:#fff;box-shadow:0 6px 14px rgba(226,0,26,.22);z-index:3}
+html[data-theme="dark"] .svs-bb:not(:last-child)::after{background:#1F232C;color:#FF4A5E;border-color:#FF4A5E}
+@media(min-width:901px){
+html body .svsP .svs-bb:not(:last-child)::after{bottom:-21px}
+/* C : building blocks = dalle en perspective ; offres = cartes séparées, au premier plan */
+html body .svsP .svs-ofs,html[data-theme="dark"] body .svsP .svs-ofs{background:transparent !important;border:0 !important;border-radius:0;padding:0 !important;box-shadow:none !important;transform:none;gap:18px !important}
+html body .svsP .svs-of{border-radius:18px;padding:20px 20px 18px !important;box-shadow:0 22px 38px -20px rgba(191,29,103,.5),0 2px 6px rgba(11,15,25,.06),inset 0 0 0 1px rgba(11,15,25,.08) !important;overflow:hidden}
+html body .svsP .svs-of::before{left:0;right:0;top:0;bottom:auto;width:auto;height:5px;border-radius:0}
+html body .svsP .svs-of b{font-size:clamp(15px,1.25vw,18px) !important}
+html[data-theme="dark"] body .svsP .svs-of{box-shadow:0 22px 38px -20px rgba(0,0,0,.8),inset 0 0 0 1px rgba(255,255,255,.14) !important}
 }
 </style>
 </body></html>
