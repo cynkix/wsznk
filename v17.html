@@ -4109,6 +4109,14 @@ html body .svsB .svs-card.b-st2 .svs-bbs{opacity:1;transform:none;pointer-events
 .svsB .svs-card .svs-mid{opacity:0;transition:opacity .6s ease .1s}.svsB .svs-card.b-st2 .svs-mid{opacity:1}
 @media(prefers-reduced-motion:reduce){.svsB .svs-card .svs-cap li,.svsB .svs-card .svs-lbl,.svsB .svs-card .svs-it{transition:none}}
 </style>
+<style id="svs-stack-css">
+@media(min-width:901px){
+.svsB .svs-track .svs-card{z-index:1}
+.svsB .svs-track .svc-off{position:sticky;top:var(--svs2-top,300px);margin-top:var(--svs2-mt,200px) !important;z-index:2;box-shadow:0 -30px 70px -24px rgba(11,15,25,.38),0 10px 30px rgba(11,15,25,.1)}
+.svsB .svs-track .svc-off>.svb-t2,.svsB .svs-track .svc-off>.cpz-lead{display:none !important}
+.svsB .svs-track .svc-off.svb-card{padding-top:14px !important}
+}
+</style>
 <script id="svsb-js">
 (function(){
 var card=document.querySelector('.svs-card');if(!card)return;
@@ -4133,8 +4141,16 @@ function apply(){
  var on=mode==='B'&&fits();
  wrap.classList.toggle('svsB',on);active=on;
  [].forEach.call(sw.querySelectorAll('button'),function(b){b.setAttribute('aria-pressed',String(b.getAttribute('data-m')===mode))});
- if(on){var h=card.offsetHeight;extra=Math.round(innerHeight*1.0);track.style.height=(h+extra)+'px';card.style.setProperty('--svsb-top',Math.max(88,(innerHeight-h)/2)+'px')}
- else{track.style.height='';card.style.removeProperty('--svsb-top');G.forEach(function(g){g.els.forEach(function(e){e.classList.remove('b-in')})});card.classList.remove('b-st2')}
+ if(on){var h=card.offsetHeight;extra=Math.round(innerHeight*1.0);var top1=Math.max(88,(innerHeight-h)/2);card.style.setProperty('--svsb-top',top1+'px');
+  var c2=wrap.querySelector('.svc-off');
+  if(c2){if(c2.parentNode!==track)track.appendChild(c2);
+   var hs=card.querySelectorAll('.svs-h'),hb=0;[].forEach.call(hs,function(e){hb=Math.max(hb,e.offsetTop+e.offsetHeight)});
+   var Hh=hb+40,gap=parseFloat(getComputedStyle(c2).marginTop)||0,h2=c2.offsetHeight,mt=Math.max(0,Math.round(Hh+extra*.85-h-26));
+   c2.style.setProperty('--svs2-top',(top1+Hh)+'px');c2.style.setProperty('--svs2-mt',mt+'px');
+   track.style.height=(h+26+mt+h2+Math.round(innerHeight*.5))+'px'}
+  else track.style.height=(h+extra)+'px'}
+ else{var c3=wrap.querySelector('.svc-off');if(c3&&c3.parentNode===track)track.parentNode.insertBefore(c3,track.nextSibling);if(c3){c3.style.removeProperty('--svs2-top');c3.style.removeProperty('--svs2-mt')}
+  track.style.height='';card.style.removeProperty('--svsb-top');G.forEach(function(g){g.els.forEach(function(e){e.classList.remove('b-in')})});card.classList.remove('b-st2')}
  upd()}
 function upd(){tk=false;
  var r=wrap.getBoundingClientRect(),vh=innerHeight;sw.classList.toggle('show',r.top<vh*.7&&r.bottom>vh*.3&&innerWidth>900);
