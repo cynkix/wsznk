@@ -3534,4 +3534,87 @@ if(!rm&&'IntersectionObserver' in window){new IntersectionObserver(function(es){
 function go(k){k.classList.add('go')}
 if(!('IntersectionObserver' in window)){[].forEach.call(L,go);return}
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){go(e.target);io.unobserve(e.target)}})},{threshold:.35});[].forEach.call(L,function(k){io.observe(k)})})();</script>
+<style id="svb2-css">
+/* V3.2 B : phrases toujours visibles, tags (constat, impacts) puis building blocks et offres métier (design de la matrice) au scroll */
+.svb2-track{display:none;position:relative}
+.svb2-on .svb2-track{display:block}
+.svb2-on .svb2-a{display:none !important}
+.svb2-track+.svb-card{margin-top:clamp(20px,2.4vw,32px)}
+.svb2-card{position:sticky;top:var(--svb2-top,92px);padding:clamp(28px,3vw,44px) clamp(24px,4vw,56px) !important}
+.svb2-hd{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,64px)}
+.svb2-hd h3{margin:0;font-family:var(--display,Montserrat),sans-serif;font-weight:700;font-size:clamp(22px,2.5vw,38px);line-height:1.15;letter-spacing:-.015em;color:var(--ink,#0B0C10);white-space:nowrap}
+.svb2-hd h3 em{font-style:normal;color:#E2001A}
+.svb2-st{display:grid;margin-top:clamp(26px,3vw,44px);min-height:var(--svb2-sh,300px)}
+.svb2-tags,.svb2-mx{grid-area:1/1;transition:opacity .55s ease,transform .6s cubic-bezier(.22,.8,.2,1)}
+.svb2-tags{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,64px);align-content:start}
+.svb2-k{margin:0 0 12px;padding-bottom:10px;border-bottom:2px solid #E2001A;font:700 12px var(--display,inherit);letter-spacing:.14em;text-transform:uppercase;color:var(--muted,#5B6475)}
+.svb2-tags ul{list-style:none;margin:0;padding:0;display:grid;gap:9px}
+.svb2-tags li{position:relative;padding-left:18px;font-size:clamp(14px,1.15vw,16px);line-height:1.35;color:var(--ink,#0B0C10)}
+.svb2-tags li::before{content:"";position:absolute;left:0;top:.5em;width:7px;height:7px;border-radius:50%;background:#E2001A}
+.svb2-mx{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,64px);align-content:start;align-items:start;opacity:0;transform:translateY(22px);pointer-events:none}
+.svb2-mx .pyr-so{margin:0}
+.svb2-mx .pyr-gh{margin-bottom:8px}
+.svb2-mx .pyr-g4{padding:0}
+.svb2-s2 .svb2-tags{opacity:0;transform:translateY(-18px);pointer-events:none}
+.svb2-s2 .svb2-mx{opacity:1;transform:none;pointer-events:auto}
+.svb2-mx .pyr-w{opacity:0;transform:translateY(14px);transition:opacity .5s ease,transform .55s cubic-bezier(.22,.8,.2,1);transition-delay:var(--bd,0s)}
+.svb2-s2 .svb2-mx .pyr-w{opacity:1;transform:none}
+.svb2-ab{position:fixed;right:18px;bottom:18px;z-index:60;display:flex;gap:2px;padding:4px;border-radius:999px;background:#fff;box-shadow:0 8px 28px rgba(11,15,25,.16),0 0 0 1px rgba(11,15,25,.08);font-family:var(--display,Montserrat),sans-serif;opacity:0;transform:translateY(10px);pointer-events:none;transition:opacity .25s ease,transform .25s ease}
+.svb2-ab.show{opacity:1;transform:none;pointer-events:auto}
+.svb2-ab button{all:unset;cursor:pointer;padding:8px 14px;border-radius:999px;font-size:12px;font-weight:700;color:#5B6070;display:flex;gap:6px;align-items:center}
+.svb2-ab button small{font-size:11px;font-weight:600;opacity:.8}
+.svb2-ab button[aria-pressed=true]{background:linear-gradient(135deg,#EE2238,#BF1D67);color:#fff}
+.svb2-ab button:focus-visible{outline:2px solid #E2001A;outline-offset:2px}
+html[data-theme="dark"] .svb2-ab{background:#14161C;box-shadow:0 8px 28px rgba(0,0,0,.5),0 0 0 1px rgba(255,255,255,.12)}
+html[data-theme="dark"] .svb2-ab button{color:#B6BBC8}
+html[data-theme="dark"] .svb2-hd h3{color:#fff}
+html[data-theme="dark"] .svb2-tags li{color:#E8ECF4}
+@media(max-width:900px){.svb2-ab{display:none}}
+</style>
+<script id="svb2-js">
+(function(){
+var wrap=document.querySelector('.svb.svc');if(!wrap||innerWidth<0)return;
+var a=[].slice.call(wrap.querySelectorAll('.svb-card')).filter(function(c){return !c.classList.contains('svc-off')&&c.textContent.indexOf('Nous maîtrisons')>-1})[0];if(!a)return;
+a.classList.add('svb2-a');
+var esc=function(t){return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;')};
+var CONST=['Données fragmentées','Architecture mille-feuilles','Silos organisationnels','Transformation permanente','Complexité croissante','Pression sur les coûts','Systèmes legacy'];
+var IMP=['Alignement avec la stratégie d’entreprise','Sécurité, conformité, durabilité','Pertinence des logiciels pour les métiers','Bénéfices tangibles de l’IA','Réduction du time-to-market','Innovation continue'];
+var T=['AI for Business Performance','Data to Business Value','Cloud Forge','Revalorisation du Legacy','AI-augmented SDLC','Product Strategy & Discovery','Lean Strike Teams','Platform Engineering','Performance-driven Delivery'];
+var R0=[[5,8],[6],[5,8],[6,7],[7],[0,2],[1,3],[3,4],[0,2]],ORD=[5,6,7,8,0,1,2,3,4],INV=[];ORD.forEach(function(d,k){INV[d]=k});
+var REL=ORD.map(function(d){return R0[d].map(function(j){return INV[j]})});
+function tl(k){return '<div class="pyr-w" data-k="'+k+'"><button type="button" class="pyr-tl"><i>'+(k+1)+'</i><span>'+esc(T[k])+'</span></button></div>'}
+var m4='',m5='';for(var k=0;k<4;k++)m4+=tl(k);for(k=4;k<9;k++)m5+=tl(k);
+var tr=document.createElement('div');tr.className='svb2-track';
+tr.innerHTML='<div class="svb-card svb2-card"><div class="svb2-hd"><h3><em>Nous maîtrisons</em><br><em>la complexité</em> des SI<br>et des organisations…</h3><h3>… pour traduire vos<br>investissements IT en<br><em>valeur métier mesurable.</em></h3></div>'
++'<div class="svb2-st"><div class="svb2-tags"><div><p class="svb2-k">Le constat</p><ul>'+CONST.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul></div><div><p class="svb2-k">6 impacts concrets</p><ul>'+IMP.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul></div></div>'
++'<div class="svb2-mx"><div class="pyr-so"><p class="pyr-gh">Building blocks</p><div class="pyr-g5">'+m5+'</div></div><div class="pyr-lt svb2-of"><p class="pyr-gh">Offres métier</p><div class="pyr-g4">'+m4+'</div></div></div></div></div>';
+a.parentNode.insertBefore(tr,a);
+var card=tr.firstChild,ws=[].slice.call(tr.querySelectorAll('.pyr-w'));
+ws.forEach(function(w,i){var k=+w.getAttribute('data-k');w.style.setProperty('--bd',((k<4?k:k-4)*0.06+(k<4?0.15:0)).toFixed(2)+'s')});
+function show(i){ws.forEach(function(w,k){w.classList.toggle('cur',k===i);w.classList.toggle('rel',REL[i].indexOf(k)>-1)})}
+show(0);
+ws.forEach(function(w){var k=+w.getAttribute('data-k');w.addEventListener('mouseenter',function(){show(k)});w.addEventListener('focusin',function(){show(k)})});
+tr.addEventListener('mouseleave',function(){show(0)});
+var KEY='znk-svb2-mode',mode='A',tk=false,reduce=matchMedia('(prefers-reduced-motion:reduce)').matches,extra=0,active=false;
+try{if(localStorage.getItem(KEY)==='B')mode='B'}catch(e){}
+var sw=document.createElement('div');sw.className='svb2-ab';sw.setAttribute('role','group');sw.setAttribute('aria-label','Comparer les deux versions de la section');
+sw.innerHTML='<button type="button" data-m="A" aria-pressed="false">Version A <small>actuelle</small></button><button type="button" data-m="B" aria-pressed="false">Version B <small>pinned</small></button>';
+document.body.appendChild(sw);
+function fits(){card.parentNode.style.display='block';var h=card.offsetHeight;return innerWidth>900&&h+100<=innerHeight&&!reduce}
+function apply(){
+ wrap.classList.add('svb2-on');var ok=mode==='B'&&fits();wrap.classList.toggle('svb2-on',ok);active=ok;
+ [].forEach.call(sw.querySelectorAll('button'),function(b){b.setAttribute('aria-pressed',String(b.getAttribute('data-m')===mode))});
+ if(ok){var h=card.offsetHeight;extra=Math.round(innerHeight*.9);tr.style.height=(h+extra)+'px';card.style.setProperty('--svb2-top',Math.max(88,(innerHeight-h)/2)+'px');
+  var st=tr.querySelector('.svb2-st'),mh=tr.querySelector('.svb2-mx').offsetHeight,th=tr.querySelector('.svb2-tags').offsetHeight;st.style.setProperty('--svb2-sh',Math.max(mh,th)+'px')}
+ else{tr.style.height='';tr.style.removeProperty('display');card.parentNode.style.display='';wrap.classList.remove('svb2-s2')}
+ upd()}
+function upd(){tk=false;var r=wrap.getBoundingClientRect(),vh=innerHeight;sw.classList.toggle('show',r.top<vh*.7&&r.bottom>vh*.3&&innerWidth>900);
+ if(!active)return;var T0=parseFloat(getComputedStyle(card).top)||92,t=tr.getBoundingClientRect(),p=(T0-t.top)/extra;
+ wrap.classList.toggle('svb2-s2',p>=.2)}
+function rq(){if(!tk){tk=true;requestAnimationFrame(upd)}}
+sw.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;mode=b.getAttribute('data-m');try{localStorage.setItem(KEY,mode)}catch(x){}apply()});
+addEventListener('scroll',rq,{passive:true});addEventListener('resize',apply);
+apply();
+})();
+</script>
 </body></html>
