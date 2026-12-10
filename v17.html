@@ -4121,9 +4121,9 @@ var G=[{els:[].slice.call(L.querySelectorAll('.svs-cap li')),t:-.3},
  {els:[].slice.call(L.querySelectorAll('.svs-lbl')).concat(q('.svs-bb')),t:.2},
  {els:[].slice.call(R.querySelectorAll('.svs-lbl')).concat(q('.svs-of')),t:.42}];
 G.forEach(function(g){g.els.forEach(function(e,k){e.style.setProperty('--bd',(k*0.07).toFixed(2)+'s')})});
-var ST2=.10,mode='A',tk=false,reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+var ST2=.10,mode='B',tk=false,reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
 var KEY='znk-svs-mode';
-try{var sv=localStorage.getItem(KEY);if(sv==='B')mode='B'}catch(e){}
+try{var sv=localStorage.getItem(KEY);if(sv==='A'||sv==='B')mode=sv}catch(e){}
 var sw=document.createElement('div');sw.className='svs-ab';sw.setAttribute('role','group');sw.setAttribute('aria-label','Comparer les deux versions de la section');
 sw.innerHTML='<button type="button" data-m="A" aria-pressed="false">Version A <small>actuelle</small></button><button type="button" data-m="B" aria-pressed="false">Version B <small>pinned</small></button>';
 document.body.appendChild(sw);
@@ -4148,5 +4148,20 @@ sw.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)r
 addEventListener('scroll',rq,{passive:true});addEventListener('resize',apply);
 apply();
 })();
+</script>
+<style id="svs-kw2-css">
+/* gauche : surlignage au marqueur qui apparaît puis s'efface ; droite : coche « problème résolu, valeur apportée » */
+.svs-l .svs-kw li{position:relative;isolation:isolate}
+.svs-l .svs-kw li::after{content:"";position:absolute;z-index:-1;left:-6px;right:-6px;top:.28em;bottom:.02em;border-radius:3px;background:rgba(226,0,26,.2);transform:scaleX(0);transform-origin:left;opacity:0;pointer-events:none}
+.svs-card.in .svs-l .svs-kw li::after,.svsB .svs-card .svs-l .svs-kw li.b-in::after{animation:svsHl 2.6s ease both;animation-delay:calc(var(--ki,0)*.28s + .3s)}
+@keyframes svsHl{0%{transform:scaleX(0);opacity:1}28%{transform:scaleX(1);opacity:1}65%{transform:scaleX(1);opacity:1}100%{transform:scaleX(1);opacity:0}}
+html body .svs-r .svs-kw li::before{content:"✓";width:17px;height:17px;border-radius:50%;background:#E2001A;color:#fff;font:700 10px/17px var(--display,inherit);text-align:center;transform:scale(0)}
+.svs-card.in .svs-r .svs-kw li::before,.svsB .svs-card .svs-r .svs-kw li.b-in::before{animation:svsCk .5s cubic-bezier(.2,1.4,.4,1) both;animation-delay:calc(var(--ki,0)*.28s + .6s)}
+@keyframes svsCk{0%{transform:scale(0)}100%{transform:scale(1)}}
+html body .svsB .svs-card.b-st2 .svs-r .svs-kw li::before{width:12px;height:12px;font-size:7px;line-height:12px}
+@media(prefers-reduced-motion:reduce){.svs-l .svs-kw li::after{display:none}.svs-r .svs-kw li::before{transform:none !important;animation:none !important}}
+</style>
+<script id="svs-kw2-js">
+(function(){document.querySelectorAll('.svs-kw').forEach(function(u){[].forEach.call(u.children,function(li,i){li.style.setProperty('--ki',i)})})})();
 </script>
 </body></html>
