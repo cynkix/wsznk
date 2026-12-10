@@ -57,7 +57,7 @@
       this._started = true;
       const want = (this.getAttribute('shapes') || 'cercle,carré,triangle').split(',').map((s) => s.trim());
       this._S = want.map((n) => SHAPES.find((s) => s.name === n)).filter(Boolean);
-      if (this._S.length < 2) this._S = SHAPES.slice(0, 3);
+      if (this._S.length < 1) this._S = SHAPES.slice(0, 3);
       import(new URL('three.module.js', BASE).href).then((T) => this._init(T)).catch(() => {});
     }
     disconnectedCallback() { cancelAnimationFrame(this._raf); this._ro && this._ro.disconnect(); this._onMove && window.removeEventListener('pointermove', this._onMove); }
@@ -98,13 +98,13 @@
         this._group.add(line);
         this._lines.push({ geo, mat, i, k: n > 1 ? i / (n - 1) : 0.5, birth: 0.3 + i * (1.6 / n), poff: (i * 0.618) % 1 });
       }
-      this._a = 0; this._b = 1; this._phase = 0; this._dirty = true;
+      this._a = 0; this._b = this._S.length > 1 ? 1 : 0; this._phase = 0; this._dirty = true;
       this._applyTheme();
       this._mx = this._my = this._sx = this._sy = 0;
       this._onMove = (e) => {
         const b = this.getBoundingClientRect();
-        this._mx = Math.max(-1, Math.min(1, ((e.clientX - b.left) / (b.width || 1)) * 2 - 1));
-        this._my = Math.max(-1, Math.min(1, ((e.clientY - b.top) / (b.height || 1)) * 2 - 1));
+        this._mx = Math.max(-1, Math.min(1, (e.clientX - (b.left + b.width / 2)) / (window.innerWidth * 0.35)));
+        this._my = Math.max(-1, Math.min(1, (e.clientY - (b.top + b.height / 2)) / (window.innerHeight * 0.45)));
       };
       window.addEventListener('pointermove', this._onMove, { passive: true });
       this._ro = new ResizeObserver(() => this._resize());
@@ -154,18 +154,18 @@
       const hold = num(this, 'hold', 3.2), morph = num(this, 'morph', 1.8);
       this._phase += dt;
       let e = 0;
-      if (this._phase > hold) {
+      if (this._S.length > 1 && this._phase > hold) {
         const m = (this._phase - hold) / morph;
         if (m >= 1) { this._a = this._b; this._b = (this._b + 1) % this._S.length; this._phase = 0; e = 0; this._dirty = true; }
         else { e = ease(m); this._dirty = true; }
       }
       if (this._dirty) { this._build(e); this._dirty = false; }
-      this._sx += (this._mx - this._sx) * 0.025; this._sy += (this._my - this._sy) * 0.025;
+      this._sx += (this._mx - this._sx) * 0.06; this._sy += (this._my - this._sy) * 0.06;
       const st = this._st, tg = this._tg, px = num(this, 'parallax', 0.6);
       for (const k in tg) st[k] += (tg[k] - st[k]) * 0.035;
       this._group.position.set(st.x, st.y, 0);
       this._group.scale.set(st.sc, st.sc, st.sc * st.sp);
-      this._group.rotation.y = -0.6 + st.ry + t * 0.08 + this._sx * 0.4 * px;
+      this._group.rotation.y = -0.6 + st.ry + t * num(this, 'spin', 0.08) + this._sx * 0.4 * px;
       this._group.rotation.x = 0.3 + Math.sin(t * 0.07) * 0.08 + this._sy * 0.22 * px;
       this._pMat.uniforms.uSize.value = num(this, 'beam', 9);
       const pPos = this._pGeo.attributes.position.array, pA = this._pGeo.attributes.aA.array;
