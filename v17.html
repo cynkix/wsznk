@@ -3833,6 +3833,9 @@ function upd(){tk=false;var vh=innerHeight,wide=innerWidth>900,n=0;
 }
 function rq(){if(!tk){tk=true;requestAnimationFrame(upd)}}
 addEventListener('scroll',rq,{passive:true});addEventListener('resize',rq);upd();
+/* un clic n'importe où dans la carte fait défiler jusqu'à la section suivante (« De la stratégie à la livraison ») */
+card.addEventListener('click',function(e){if(e.target.closest('a,button,input,select,textarea'))return;var nx=document.querySelector('.svc-off');if(!nx)return;
+ var y=nx.getBoundingClientRect().top+scrollY-92;window.scrollTo({top:Math.max(0,y),behavior:reduce?'auto':'smooth'})});
 var its=q('.svs-it');
 function on(e){var i=+e.getAttribute('data-i'),rl=P[i]||[];card.classList.add('rel');its.forEach(function(x){var j=+x.getAttribute('data-i');x.classList.toggle('on',j===i||rl.indexOf(j)>-1)})}
 function off(){card.classList.remove('rel');its.forEach(function(x){x.classList.remove('on')})}
