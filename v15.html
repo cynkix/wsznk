@@ -3448,27 +3448,7 @@ html[data-theme="dark"] #ct20 .ct-zp{filter:drop-shadow(0 10px 22px rgba(0,0,0,.
 <script src="mmenu.js" defer></script>
 <script id="nocache-nav">document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[href]");if(!a)return;var h=a.getAttribute("href")||"";var m=h.match(/^(v[0-9a-z-]*\.html)(#.*)?$/);if(!m)return;a.setAttribute("href",m[1]+"?r="+Date.now()+(m[2]||""))},true);</script>
 
-<script id="cmp-data">(function(){
-var T=[
-{t:"AI-augmented SDLC",s:"AI-augmented|SDLC",p:"Garantir un usage performant et sous contrôle de l’IA agentique dans le cycle de développement logiciel avec notre méthodologie outillée Zenflow et un focus particulier sur la transformation organisationnelle progressive des équipes de production logicielle."},
-{t:"Product Strategy & Discovery",s:"Product Strategy|& Discovery",p:"Résoudre des problèmes et prendre des décisions en s’appuyant à la fois sur les données d’analyse de comportement des clients de l’entreprise et la puissance de l’IA."},
-{t:"Lean Strike Teams",s:"Lean Strike|Teams",p:"Moderniser les SI complexes et garantir une livraison de logiciels stable, avec vélocité et précision, via des escouades taillées sur mesure, expertes et axées sur les résultats."},
-{t:"Platform Engineering",s:"Platform|Engineering",p:"Transformer vos infrastructures en produits internes : flexibles, cohérents et en self-service, accessibles au travers d’Internal Developer Platforms proposant des golden paths permettant de réduire la charge cognitive des équipes."},
-{t:"Performance-driven Delivery",s:"Performance-|driven Delivery",p:"Assurer une livraison logicielle sécurisée, à haute vélocité et axée sur les résultats métier, en exploitant les bonnes pratiques DORA et notre expertise en optimisation organisationnelle du delivery (ex : Team Topologies)."},
-{t:"AI for Business Performance",s:"AI for Business|Performance",c:["Dans les apps métier","Dans le process de gestion","Dans le SDLC"]},
-{t:"Data to Business Value",s:"Data to|Business Value",c:["Master Data (gouvernance)","Fresh Data (temps réel)","Trusted Data (sécurisation)"]},
-{t:"Cloud Forge – from Strategy to Value",s:"Cloud Forge",c:["Valoriser les services cloud","Approche “BizDevOps” (Strat. métier / Tech / Exécution)"]},
-{t:"Revalorisation du Legacy",s:"Revalorisation|du Legacy",c:["Maîtriser l’existant (sécurisation, refactoring)","Moderniser (refacto, refontes)"]}];
-var X=["Agentic systems","Architectures modernes","Software Excellence","Data & IA","Infrastructures & Cloud","Product design & mgmt","Delivery Management","Conduite du changement"];
-var V=[
-{l:"Adoption progressive et maîtrisée de l’IA agentique sur l’ensemble de la chaîne de valeur : des process d’entreprise au SDLC et jusqu’aux solutions sectorielles, s’appuyant sur notre AI Multiplier Framework.",m:["Diagnostic flash","Cadrage","Solution clés en mains","Régie & renfort","Programmes de transfo pilotés"],e:[0,3,2,5],r:[0,2],k:5},
-{l:"Faire de vos fondations Data un véritable avantage compétitif, par le déploiement itératif de processus décisionnels fiables, rapides et traçables portés par 3 axes : Master x Fresh x Trusted Data.",m:["Diagnostic, audit 360°","Cadrage","Centre de compétences","Expertise ponctuelle et coaching","Programmes de transfo pilotés"],e:[3,1,7],r:[1,3],k:6},
-{l:"Agir concrètement sur vos coûts et votre ROI en activant les leviers Cloud au bon endroit, au bon moment, sans sacrifier la maîtrise budgétaire face à l’agilité - avec une gestion des risques structurée, notamment au travers d’un écosystème de partenaires de confiance.",m:["Diagnostic flash","Cadrage","Solution clés en mains","Centre de services","Régie & renfort"],e:[4,1,6],r:[3,4],k:7},
-{l:"Remettre votre Legacy au service de votre valeur métier en décomposant la complexité en modules sous contrôle, mobilisant nos expertises techniques pointues au bon moment et au bon endroit.",m:["Diagnostic, audit 360°","Cadrage","Solution clés en mains","Régie & renfort","Programmes de transfo pilotés"],e:[1,2,6,7],r:[0,2],k:8}];
-function esc(x){return x.replace(/&/g,'&amp;')}
-var REL=T.map(function(_,i){if(i>=5)return V[i-5].r.slice();var a=[];V.forEach(function(v,j){if(v.r.indexOf(i)>-1)a.push(j+5)});return a});
-window.PYR={T:T,V:V,REL:REL,esc:esc};
-})();</script>
+<script src="pyr-data.js"></script>
 <style id="cmp-css">
 .cpz{padding:clamp(18px,3vw,36px) 0 clamp(56px,8vw,110px);position:relative}
 .cpz .wrap{max-width:1240px}
@@ -3574,14 +3554,10 @@ html[data-theme="dark"] .cmp-cp li{color:#fff}
 </style>
 <script id="cmp-js">(function(){
 var P=window.PYR;if(!P)return;var T=P.T,V=P.V;
-var A=T.slice(0,5),G=T.slice(5);
-var MS=['Diagnostic flash & audit 360°','Cadrage','Solution clés en mains','Régie & renfort','Centre de services','Expertise ponctuelle & coaching','Programmes de transformation'];
-var M=[{"w": "1 à 3 semaines", "g": "Analyse rapide et sans concession de votre état de l’art", "d": "Une immersion courte de nos meilleurs directeurs techniques pour identifier les goulets d’étranglement, les risques de sécurité et les opportunités d’accélération IA.", "l": ["Rapport d’audit 360°", "Matrice d’évaluation de maturité", "Plan d’action priorisé chiffré", "Restitution Comex"], "q": "Prise de poste DSI, lancement de grand programme, cadrage de budget tech, audit avant refonte.", "o": [0, 1, 2, 3]}, {"w": "3 à 6 semaines", "g": "De l’opportunité business à la trajectoire d’ingénierie concrète", "d": "Aligner les parties prenantes métier et techniques autour d’une vision claire, d’une architecture cible modulaire et d’un backlog prêt pour l’exécution.", "l": ["Event Storming & Bounded Contexts", "Architecture cible validée", "Roadmap de livraison itérative", "Estimation budgétaire affinée"], "q": "Lancement d’une nouvelle offre digitale, projet d’IA agentique, refonte d’application cœur de métier.", "o": [0, 1, 2, 3]}, {"w": "2 à 6 mois+", "g": "Conception, réalisation et mise en production de bout en bout", "d": "Une équipe Zenika complète prend en charge l’ensemble du cycle de vie du produit, garantissant le respect des délais, des coûts et une qualité logicielle irréprochable.", "l": ["Code source documenté et testé", "Pipeline CI/CD et infras automatisées", "Tests automatisés (>85% coverage)", "Garantie et transfert de compétences"], "q": "Nouveau portail client, application mobile critique, plateforme d’IA agentique sur mesure.", "o": [0, 2, 3]}, {"w": "Au fil de l’eau (trimestriel / semestriel)", "g": "Intégration d’experts chevronnés au cœur de vos squads", "d": "Injecter des développeurs, tech leads, architectes et coachs Zenika directement dans vos équipes pour booster immédiatement la qualité et le rythme de delivery.", "l": ["Contribution de code en production", "Pair-programming et mentorat", "Diffusion des bonnes pratiques Craft", "Revue de code continue"], "q": "Accélération d’un projet en retard, montée en compétences sur une techno clé (IA, Cloud, Kafka), renfort ponctuel.", "o": [0, 2, 3]}, {"w": "Engagement pluriannuel", "g": "Capacité d’ingénierie dédiée avec engagement de niveau de service (SLA/KPIs)", "d": "Mise en place d’un dispositif d’ingénierie externalisé mais étroitement connecté à votre organisation, garantissant vélocité, réactivité et flexibilité de dimensionnement.", "l": ["Engagements de service (SLA, DORA)", "Gouvernance et comités de pilotage réguliers", "Productivité mesurable et optimisée", "Pôles d’expertise mutualisés"], "q": "Maintenance évolutive d’un portefeuille d’applications, delivery continu de multiples produits digitaux.", "o": [1, 2]}, {"w": "1 jour à quelques semaines", "g": "Interventions chirurgicales et montée en compétences par la pratique", "d": "Bénéficiez de nos meilleurs spécialistes pour résoudre un problème critique d’architecture, de performance ou de sécurité, et formez vos équipes via notre catalogue de formations de pointe.", "l": ["Recommandations techniques chirurgicales", "Formations certifiantes (Zenika Training)", "Supports pédagogiques et labs pratiques", "Coaching individuel ou d’équipe"], "q": "Résolution d’incidents de performance, sécurisation pré-audit, formation certifiante des collaborateurs.", "o": [1]}, {"w": "6 à 24 mois", "g": "Accompagnement holistique des grandes métamorphoses du SI", "d": "Pilotage de bout en bout des transformations stratégiques : passage au Cloud, adoption de l’IA à l’échelle de l’entreprise, réorganisation en Team Topologies.", "l": ["Gouvernance de transformation globale", "Tableaux de bord d’impact et ROI", "Plan de conduite du changement", "Transformation culturelle pérenne"], "q": "Transformation digitale globale, transition vers un modèle produit, adoption massive de l’IA générative.", "o": [0, 1, 3]}];
-var X=[["Agentic systems",[0]],["Architectures modernes",[1,2,3]],["Software Excellence",[0,3]],["Data & IA",[0,1]],["Infrastructures & Cloud",[2]],["Product design & management",[0]],["Delivery Management",[2,3]],["Organisations, conduite du changement",[1,3]]];
-var KW=[['Agents IA','Orchestration','MCP'],['Microservices','Event-driven','Cloud native'],['Craft','Tests','CI/CD'],['Data platform','MLOps','GenAI'],['Kubernetes','FinOps','Plateformes'],['Discovery','UX','Product ops'],['Agilité','Pilotage','Run'],['Coaching','Gouvernance','Culture']];
+var A=T.slice(0,5),G=T.slice(5),MS=P.MS,M=P.M,X=P.X,KW=P.KW;
 function esc(x){return String(x).replace(/&/g,'&amp;').replace(/</g,'&lt;')}
 var st=document.getElementById('cmp-stack'),det=document.getElementById('cmp-det'),act=document.getElementById('cmp-act');if(!st||!det)return;
-function put(id,cls,arr,pre){document.getElementById(id).innerHTML=arr.map(function(t,i){return '<button type="button" class="cmp-i" data-k="'+pre+i+'" aria-pressed="false">'+esc(t)+'</button>'}).join('')}
+function put(id,cls,arr,pre){document.getElementById(id).innerHTML=arr.map(function(t,i){return '<a class="cmp-i" href="v15-offre.html?k='+pre+i+'" data-k="'+pre+i+'">'+esc(t)+'</a>'}).join('')}
 put('cmp-p','p',G.map(function(g){return g.t}),'p');
 put('cmp-a','a',A.map(function(a){return a.t}),'a');
 put('cmp-m','m',MS,'m');
@@ -3618,7 +3594,7 @@ function apply(quick){var on={},rel={};
  if(quick||cur===last){det.innerHTML=h;last=cur;return}
  last=cur;det.classList.add('sw');setTimeout(function(){det.innerHTML=h;det.classList.remove('sw')},150)}
 function toggle(k){if(auto)sel=[];auto=false;clearInterval(tm);var i=sel.indexOf(k);if(i>-1){sel.splice(i,1);cur=sel.length?sel[sel.length-1]:null}else{sel.push(k);cur=k}apply();sync()}
-st.addEventListener('click',function(e){var b=e.target.closest('.cmp-i');if(b)toggle(b.getAttribute('data-k'))});
+
 if(act)act.querySelector('button').addEventListener('click',function(){auto=false;clearInterval(tm);sel=[];cur=null;apply();sync()});
 function sync(){var ta=document.querySelector('#contact textarea');if(!ta||auto)return;
  var LB={p:'Offre métier',a:'Building block',m:'Approche opérationnelle',x:'Expertise'},H='Composition choisie sur le site :';
@@ -3775,5 +3751,11 @@ html[data-theme="dark"] .pyr .cmp-t{--pbg:#141A26}
 html[data-theme="dark"] .pyr .cmp-t::before{box-shadow:6px 5px 0 -1px var(--pbg),6px 5px 0 0 rgba(255,255,255,0.26),12px 10px 0 -1px var(--pbg),12px 10px 0 0 rgba(255,255,255,0.19),18px 15px 0 -1px var(--pbg),18px 15px 0 0 rgba(255,255,255,0.12),24px 20px 0 -1px var(--pbg),24px 20px 0 0 rgba(255,255,255,0.07)}
 html[data-theme="dark"] .pyr .cmp-t::before{border-color:rgba(255,255,255,.34)}
 @media(max-width:900px){.pyr .cmp-t::before{box-shadow:none}}
+</style>
+<style id="pyr-link-css">
+.pyr .cmp-i{pointer-events:auto !important;cursor:pointer !important;text-decoration:none;position:relative}
+.pyr .cmp-i:hover,.pyr .cmp-i:focus-visible{border-color:#E2001A;color:#0B0F19;transform:translateY(-2px);box-shadow:0 8px 18px -12px rgba(11,15,25,.45)}
+.pyr .cmp-i:focus-visible{outline:2px solid #E2001A;outline-offset:2px}
+html[data-theme="dark"] .pyr .cmp-i:hover,html[data-theme="dark"] .pyr .cmp-i:focus-visible{border-color:#FF5A70;color:#fff}
 </style>
 </body></html>
