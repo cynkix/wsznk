@@ -3783,9 +3783,9 @@ var li=function(x,i){return '<li style="--i:'+i+'">'+esc(x)+'</li>'};
 var tr=document.createElement('div');tr.className='fz-track';
 tr.innerHTML='<div class="svb-card fz-card"><div class="fz-hd"><h3><em>Nous maîtrisons<br>la complexité</em> des SI<br>et des organisations…</h3><h3>… pour traduire vos<br>investissements IT en<br><em>valeur métier mesurable.</em></h3></div><div class="fz-st">'
 +'<div class="fz-tags"><div><p class="fz-k">Le constat</p><ul>'+CONST.map(li).join('')+'</ul></div><div><p class="fz-k">6 impacts concrets</p><ul>'+IMP.map(li).join('')+'</ul></div></div>'
-+'<div class="fz-mx"><div class="fz-pn fz-so"><p class="fz-gh">Méthodes &amp; solutions<small>building blocks</small></p><ul class="fz-ul">'+BB.map(function(x,i){return '<li><button type="button" class="fz-t" data-s="b" data-i="'+i+'" style="--bd:'+(i*.07).toFixed(2)+'s">'+esc(x)+'</button></li>'}).join('')+'</ul></div>'
-+'<div class="fz-pn fz-lt"><p class="fz-gh">Votre enjeu<small>offres métier</small></p><ul class="fz-ul">'+OF.map(function(x,i){return '<li><button type="button" class="fz-t" data-s="o" data-i="'+i+'" style="--bd:'+(.12+i*.07).toFixed(2)+'s">'+esc(x)+'</button></li>'}).join('')+'</ul></div><svg class="fz-ed" aria-hidden="true"></svg></div>'
-+'<div class="fz-bt"><div><p class="fz-k">Approches opérationnelles</p><ul>'+AP.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul></div><div><p class="fz-k">Expertises</p><ul class="fz-ex">'+EX.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul></div></div>'
++'<div class="fz-mx"><div class="fz-pn fz-so"><p class="fz-gh">Méthodes &amp; solutions<small>building blocks</small></p><ul class="fz-ul">'+BB.map(function(x,i){return '<li><a class="fz-t" href="v16-offres.html#offre-'+(i+1)+'" data-s="b" data-i="'+i+'" style="--bd:'+(i*.07).toFixed(2)+'s">'+esc(x)+'</a></li>'}).join('')+'</ul></div>'
++'<div class="fz-pn fz-lt"><p class="fz-gh">Votre enjeu<small>offres métier</small></p><ul class="fz-ul">'+OF.map(function(x,i){return '<li><a class="fz-t" href="v16-offres.html#offre-'+(i+6)+'" data-s="o" data-i="'+i+'" style="--bd:'+(.12+i*.07).toFixed(2)+'s">'+esc(x)+'</a></li>'}).join('')+'</ul></div><svg class="fz-ed" aria-hidden="true"></svg></div>'
++'<div class="fz-bt"><div><p class="fz-k">Approches opérationnelles</p><ul>'+AP.map(function(x,i){return '<li><a href="v16-offres.html#modele-'+(i+1)+'">'+esc(x)+'</a></li>'}).join('')+'</ul></div><div><p class="fz-k">Expertises</p><ul class="fz-ex">'+EX.map(function(x,i){return '<li><a href="v16-offres.html#expertise-'+(i+1)+'">'+esc(x)+'</a></li>'}).join('')+'</ul></div></div>'
 +'</div></div>';
 a.parentNode.insertBefore(tr,a);
 var card=tr.firstChild,mx=tr.querySelector('.fz-mx'),svg=tr.querySelector('.fz-ed'),T={b:[],o:[]};
@@ -3835,5 +3835,13 @@ apply();
 .fz-so .fz-t::before{content:"+";flex:none;width:22px;margin-right:8px;font:700 22px/1 var(--display,inherit);color:#FF6683;text-align:center;transition:transform .3s ease,color .25s}
 .fz-so .fz-t:hover::before,.fz-so .fz-t.cur::before,.fz-so .fz-t:focus-visible::before{transform:rotate(90deg)}
 .fz-so .fz-t.cur::before,.fz-so .fz-t.rel::before{color:#fff}
+</style>
+<style id="fz-link-css">
+.fz-t{text-decoration:none}
+.fz-bt li{padding:0 !important;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.fz-bt li::before{display:none !important}
+.fz-bt li a{display:flex;align-items:center;min-height:30px;padding:4px 13px;color:inherit;text-decoration:none;border-radius:inherit}
+.fz-bt li:hover,.fz-bt li:focus-within{background:#E2001A !important;border-color:#E2001A !important;color:#fff !important}
+.fz-t:focus-visible,.fz-bt li a:focus-visible{outline:2px solid #E2001A;outline-offset:2px}
 </style>
 </body></html>
