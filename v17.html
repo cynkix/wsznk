@@ -4109,6 +4109,49 @@ html body .svsB .svs-card.b-st2 .svs-bbs{opacity:1;transform:none;pointer-events
 .svsB .svs-card .svs-mid{opacity:0;transition:opacity .6s ease .1s}.svsB .svs-card.b-st2 .svs-mid{opacity:1}
 @media(prefers-reduced-motion:reduce){.svsB .svs-card .svs-cap li,.svsB .svs-card .svs-lbl,.svsB .svs-card .svs-it{transition:none}}
 </style>
+<style id="svs-fine-css">
+/* V3.8 : langage du carre 3D (traits fins, gris + rouge) applique aux deux colonnes */
+html body .svs-card .svs-bbs{background:transparent !important;box-shadow:none !important;padding-left:0 !important;padding-right:0 !important;padding-bottom:0 !important}
+html body .svs-card .svs-l .svs-lbl{color:#0B0F19 !important;padding:0 2px !important}
+html body .svs-card .svs-l .svs-lbl i{color:#8A92A3 !important}
+html body .svs-card .svs-l .svs-lbl::after{color:#5B6475 !important}
+html body .svs-card .svs-bb,html body .svs-card .svs-of{background:#fff !important;box-shadow:none !important;border:1px solid rgba(11,15,25,.13);border-radius:12px;transition:border-color .25s ease,background .25s ease}
+html body .svs-card .svs-it b{color:#0B0F19 !important}
+html body .svs-card .svs-it span{color:#5B6475 !important}
+html body .svs-card .svs-bb::before{color:#E2001A !important}
+html body .svs-card .svs-of::before{background:#E2001A !important;height:1px !important;left:0 !important;right:0 !important}
+html body .svs-card .svs-it.on.svs-bb,html body .svs-card .svs-it.on.svs-of{background:rgba(226,0,26,.035) !important;border-color:rgba(226,0,26,.7);box-shadow:none !important}
+html body .svs-card .svs-it.on b{color:#E2001A !important}
+html body .svs-card .svs-mid canvas{display:none !important}
+html body .svs-card .svs-mid::after{content:"";width:36px;height:36px;border-radius:50%;border:1px solid rgba(226,0,26,.55);background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23E2001A' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 12h15M13 6l6 6-6 6'/%3E%3C/svg%3E") center/15px no-repeat;position:relative;z-index:2}
+.svs-orb{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0;overflow:visible}
+.svs-orb path.o1{fill:none;stroke:rgba(11,15,25,.17);stroke-width:1}
+.svs-orb path.o2{fill:none;stroke:rgba(11,15,25,.08);stroke-width:1}
+.svs-orb .od{fill:#E2001A}.svs-orb .ot{fill:#E2001A}
+.svs-card>.svs-col,.svs-card>.svs-mid{position:relative;z-index:1}
+html[data-theme="dark"] body .svs-card .svs-bb,html[data-theme="dark"] body .svs-card .svs-of{background:#0f1117 !important;border-color:rgba(255,255,255,.16)}
+html[data-theme="dark"] body .svs-card .svs-it b,html[data-theme="dark"] body .svs-card .svs-l .svs-lbl{color:#fff !important}
+html[data-theme="dark"] body .svs-card .svs-it span,html[data-theme="dark"] body .svs-card .svs-l .svs-lbl::after{color:#aab1c0 !important}
+html[data-theme="dark"] .svs-orb path.o1{stroke:rgba(255,255,255,.2)}html[data-theme="dark"] .svs-orb path.o2{stroke:rgba(255,255,255,.09)}
+html[data-theme="dark"] body .svs-card .svs-mid::after{background-color:#0f1117}
+</style>
+<script id="svs-orb-js">
+(function(){var card=document.querySelector('.svs-card');if(!card)return;
+var NS='http://www.w3.org/2000/svg',svg=document.createElementNS(NS,'svg');svg.setAttribute('class','svs-orb');svg.setAttribute('aria-hidden','true');card.insertBefore(svg,card.firstChild);
+var reduce=matchMedia('(prefers-reduced-motion:reduce)').matches,P,len=0,t0=performance.now(),dots=[];
+function rr(w,h,i,r){r=Math.min(r,(w-2*i)/2,(h-2*i)/2);var x=i,y=i,W=w-2*i,H=h-2*i;return'M'+(x+r)+' '+y+'H'+(x+W-r)+'A'+r+' '+r+' 0 0 1 '+(x+W)+' '+(y+r)+'V'+(y+H-r)+'A'+r+' '+r+' 0 0 1 '+(x+W-r)+' '+(y+H)+'H'+(x+r)+'A'+r+' '+r+' 0 0 1 '+x+' '+(y+H-r)+'V'+(y+r)+'A'+r+' '+r+' 0 0 1 '+(x+r)+' '+y+'Z'}
+function build(){var w=card.offsetWidth,h=card.offsetHeight;svg.setAttribute('viewBox','0 0 '+w+' '+h);
+ svg.innerHTML='<path class="o2" d="'+rr(w,h,24,22)+'"/><path class="o1" d="'+rr(w,h,16,26)+'"/>';
+ P=svg.querySelector('.o1');len=P.getTotalLength();dots=[];
+ for(var k=0;k<7;k++){var c=document.createElementNS(NS,'circle');c.setAttribute('r',k?2.6-k*.3:3.4);c.setAttribute('class',k?'ot':'od');c.setAttribute('opacity',k?(.5-k*.07).toFixed(2):1);svg.appendChild(c);dots.push(c)}
+ draw(performance.now())}
+function draw(n){if(!len)return;var u=reduce?0:((n-t0)/22000)%1;
+ dots.forEach(function(c,k){var d=((u*len-k*9)%len+len)%len,p=P.getPointAtLength(d);c.setAttribute('cx',p.x);c.setAttribute('cy',p.y)})}
+function loop(n){draw(n);requestAnimationFrame(loop)}
+build();if(window.ResizeObserver)new ResizeObserver(build).observe(card);else addEventListener('resize',build);
+if(!reduce)requestAnimationFrame(loop);
+})();
+</script>
 <script id="svsb-js">
 (function(){
 var card=document.querySelector('.svs-card');if(!card)return;
