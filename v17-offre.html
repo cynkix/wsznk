@@ -300,6 +300,14 @@ html[data-theme="dark"] .lb-i.cur{background:var(--grad)}
 .ln-card:has(.of6-it[data-f=m])::after{top:18px;bottom:18px;right:0;width:3px}
 .ln-card:has(.of6-it[data-f=x])::after{left:18px;right:18px;bottom:0;height:3px}
 </style>
+<style id="of8-edge-css">
+/* V3.8 offre : le trait rouge court sur tout le bord et suit l'arrondi de la carte */
+.of6-fi[data-f]::after{inset:0 !important;width:auto !important;height:auto !important;background:none !important;border:0 solid var(--red,#E2001A);border-radius:24px !important}
+.of6-fi[data-f=p]::after{border-top-width:3px}
+.of6-fi[data-f=a]::after{border-left-width:3px}
+.of6-fi[data-f=m]::after{border-right-width:3px}
+.of6-fi[data-f=x]::after{border-bottom-width:3px}
+</style>
 </head><body>
 <title>Offres · Zenika.com Prototype</title>
 <meta name="claude:viewport-fit-sides" content="cover">
