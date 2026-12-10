@@ -3450,6 +3450,22 @@ html[data-theme="dark"] .svc .svc-col.v3x-bb .sv-off:not(:last-child)::after{bac
 html[data-theme="dark"] .v3x-ed path{stroke:#FF4A5E}
 @media(max-width:900px){.v3x-ed{display:none}.svc-off .svb-cols{row-gap:28px}}
 </style>
+<style id="v3y-css">
+/* V3 : même design que la page offres : un contour par bloc / offre, sans flèche, titres de colonne discrets */
+.svc-off .svb-cols .svc-col .svc-k{border-bottom:0 !important;padding-bottom:0 !important;margin-bottom:14px !important}
+.svc-off .svb-cols .svc-col .svc-k::after,.svc-off .svb-cols .svc-col .svc-k::before{display:none !important}
+.svc-off .svc-k .svc-n{color:inherit !important;font:inherit !important;font-weight:700;letter-spacing:.16em}
+.svc-off .svc-k{color:var(--ink,#0B0C10);opacity:.7}
+.svc-off .svb-cols .sv-go{display:none !important}
+.svc-off .svb-cols ul.sv-offs{display:flex !important;flex-direction:column;gap:16px !important}
+.svc-off .svb-cols ul.sv-offs>li.sv-off{margin:0 !important}
+.svc-off .svb-cols .sv-off{border:1px solid rgba(11,15,25,.14);border-radius:14px;background:#fff;box-shadow:0 1px 2px rgba(11,15,25,.04);transition:border-color .2s,box-shadow .2s,background .2s}
+.svc-off .svb-cols .sv-off .sv-lk{display:block;padding:14px 18px;border:0 !important;background:none !important}
+.svc-off .svb-cols .sv-off:hover,.svc-off .svb-cols .sv-off.v3x-rel,.svc-off .svb-cols .sv-off.v3x-cur{border-color:#E2001A;box-shadow:0 8px 22px -14px rgba(226,0,26,.5)}
+.svc .svc-col.v3x-bb .sv-off:not(:last-child)::after{left:50%;margin-left:-11px;bottom:-19px}
+html[data-theme="dark"] .svc-off .svb-cols .sv-off{background:#161A24;border-color:rgba(255,255,255,.16);box-shadow:none}
+html[data-theme="dark"] .svc-off .svb-cols .sv-off:hover,html[data-theme="dark"] .svc-off .svb-cols .sv-off.v3x-rel,html[data-theme="dark"] .svc-off .svb-cols .sv-off.v3x-cur{border-color:#FF4A5E}
+</style>
 <script id="v3x-js">
 (function(){
 var cols=document.querySelector('.svc-off .svb-cols');if(!cols)return;
