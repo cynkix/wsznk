@@ -3661,7 +3661,7 @@ var REL=ORD.map(function(d){return R0[d].map(function(j){return INV[j]})});
 function tl(k){return '<div class="pyr-w" data-k="'+k+'"><button type="button" class="pyr-tl"><i>'+(k+1)+'</i><span>'+esc(T[k])+'</span></button></div>'}
 var m4='',m5='';for(var k=0;k<4;k++)m4+=tl(k);for(k=4;k<9;k++)m5+=tl(k);
 var tr=document.createElement('div');tr.className='svb2-track';
-tr.innerHTML='<div class="svb-card svb2-card"><div class="svb2-hd"><h3><span class="ha"><em>Nous maîtrisons</em><br><em>la complexité</em> des SI<br>et des organisations…</span><span class="hb"><em>Nos offres</em> s’appuient sur<br>des briques fonctionnelles<br>et des méthodes éprouvées…</span></h3><h3><span class="ha">… pour traduire vos<br>investissements IT en<br><em>valeur métier mesurable.</em></span><span class="hb">… pour <em>concrétiser</em><br><em>votre ambition.</em></span></h3></div>'
+tr.innerHTML='<div class="svb-card svb2-card"><div class="svb2-hd"><h3><span class="ha"><em>Nous maîtrisons</em><br><em>la complexité</em> des SI<br>et des organisations…</span><span class="hb"><em>Nos offres</em> s’appuient sur des briques fonctionnelles et des méthodes éprouvées <em>pour concrétiser votre ambition.</em></span></h3><h3><span class="ha">… pour traduire vos<br>investissements IT en<br><em>valeur métier mesurable.</em></span><span class="hb" aria-hidden="true"></span></h3></div>'
 +'<div class="svb2-st"><div class="svb2-tags"><div><p class="svb2-k">Le constat</p><ul>'+CONST.map(li).join('')+'</ul></div><div><p class="svb2-k">6 impacts concrets</p><ul>'+IMP.map(function(x,i){return li(x,i+CONST.length)}).join('')+'</ul></div></div>'
 +'<div class="svb2-mx"><div class="pyr-so"><p class="pyr-gh">Building blocks</p><div class="pyr-g5">'+m5+'</div></div><div class="pyr-lt svb2-of"><p class="pyr-gh">Offres métier</p><div class="pyr-g4">'+m4+'</div></div></div>'
 +'<div class="svb2-real"></div><div class="svb2-dt"><div><p class="svb2-dn"></p><p class="svb2-dd"></p></div><div><p class="svb2-dk">S’appuie sur</p><p class="svb2-dr"></p></div></div></div><a class="svb2-all" href="v12-offres-full.html">Voir toutes les offres <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>';
@@ -3748,6 +3748,12 @@ var a=document.createElement('a');a.className='svb2-suite';a.href='#culture';a.i
 a.addEventListener('click',function(e){e.preventDefault();var t=document.getElementById('culture');if(t)scrollTo({top:t.getBoundingClientRect().top+scrollY-70,behavior:'smooth'})});
 function u(){var r=end.getBoundingClientRect(),endVis=r.top<innerHeight-20&&r.bottom>0;a.classList.toggle('on',w.classList.contains('svb2-s3')&&!endVis)}
 addEventListener('scroll',function(){requestAnimationFrame(u)},{passive:true});addEventListener('resize',u);u()})();</script>
+<style id="svb2-hb-one">
+/* dans la matrice offres métier + building blocks, la phrase est une seule et même phrase, sur toute la largeur */
+.svb2-hd h3:first-child .hb{white-space:normal;max-width:min(100%,1040px)}
+.svb2-s3 .svb2-hd h3:first-child{grid-column:1 / -1}
+.svb2-s3 .svb2-hd h3:nth-child(2){position:absolute;visibility:hidden;pointer-events:none}
+</style>
 <style id="svb2-all-css">
 .svb2-all{position:absolute;right:clamp(24px,4vw,56px);bottom:clamp(16px,1.8vw,26px);display:inline-flex;align-items:center;gap:8px;padding:9px 18px;border-radius:999px;background:linear-gradient(135deg,#EE2238,#BF1D67);color:#fff !important;font:700 13px var(--display,inherit);text-decoration:none !important;box-shadow:0 8px 20px -10px rgba(191,29,103,.7);opacity:0;pointer-events:none;transform:translateY(8px);transition:opacity .5s ease,transform .5s ease,filter .2s;z-index:5}
 .svb2-s2 .svb2-all,.svb2-s3 .svb2-all{opacity:1;pointer-events:auto;transform:none}
