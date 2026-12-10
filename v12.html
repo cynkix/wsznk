@@ -3610,6 +3610,26 @@ html[data-theme="dark"] .svb2-tags li[data-s=p]::before,html[data-theme="dark"] 
 html[data-theme="dark"] .svb2-tags li[data-s=x]::before,html[data-theme="dark"] .svb2-ly i[data-s=x]{border-bottom-color:#FF4A5E}
 html[data-theme="dark"] .svb2-tags li[data-s=a]::before,html[data-theme="dark"] .svb2-ly i[data-s=a]{border-left-color:#FF4A5E}
 html[data-theme="dark"] .svb2-tags li[data-s=m]::before,html[data-theme="dark"] .svb2-ly i[data-s=m]{border-right-color:#FF4A5E}
+.svb2-k{border-bottom:0 !important;padding-bottom:0 !important;margin:0 0 clamp(16px,1.6vw,24px) !important;font-size:13px !important;letter-spacing:.16em;color:var(--ink,#0B0C10)}
+.svb2-tags ul{gap:clamp(12px,1.2vw,18px) !important}
+.svb2-tags li{font-size:clamp(16px,1.35vw,19px);padding-left:28px;opacity:0;transform:translateY(12px)}
+.svb2-tags li::before{content:"✓";left:0;top:.12em;width:19px;height:19px;border-radius:50%;background:transparent;border:1.5px solid #E2001A;color:transparent;font:700 11px/16px var(--display,inherit);text-align:center;box-sizing:border-box}
+.svb2-tags li::after{content:"";position:absolute;left:28px;right:0;bottom:-5px;height:2px;background:#E2001A;transform:scaleX(0);transform-origin:left;opacity:0;pointer-events:none}
+.svb2-go .svb2-tags li{animation:svb2li .55s cubic-bezier(.22,.8,.2,1) forwards;animation-delay:calc(var(--i)*.24s)}
+.svb2-go .svb2-tags li::after{animation:svb2ul 1s ease forwards;animation-delay:calc(var(--i)*.24s + .35s)}
+.svb2-go .svb2-tags li::before{animation:svb2ck .35s ease forwards;animation-delay:calc(var(--i)*.24s + 1s)}
+@keyframes svb2li{to{opacity:1;transform:none}}
+@keyframes svb2ul{0%{transform:scaleX(0);opacity:1}55%{transform:scaleX(1);opacity:1}100%{transform:scaleX(1);opacity:0}}
+@keyframes svb2ck{to{background:#E2001A;color:#fff}}
+.svb2-s2 .svb2-tags li{font-size:11.5px;padding-left:19px}
+.svb2-s2 .svb2-tags li::before{width:13px;height:13px;top:.1em;font-size:8px;line-height:10px}
+.svb2-s2 .svb2-tags li::after{left:19px}
+.svb2-s2 .svb2-k{font-size:10.5px !important;margin-bottom:10px !important}
+.svb2-real{white-space:normal;font-weight:400;position:absolute;left:0;right:0;top:0;opacity:0;pointer-events:none;transition:opacity .6s ease .3s}
+.svb2-real .pyr{margin:0}
+.svb2-c.svb2-s3 .svb2-real{opacity:1;pointer-events:auto}
+.svb2-c.svb2-s3 .svb2-mx,.svb2-c.svb2-s3 .svb2-dt{opacity:0;pointer-events:none}
+.svb2-c .svc-off{display:none !important}
 .svb2-ab{position:fixed;right:18px;bottom:18px;z-index:60;display:flex;gap:2px;padding:4px;border-radius:999px;background:#fff;box-shadow:0 8px 28px rgba(11,15,25,.16),0 0 0 1px rgba(11,15,25,.08);font-family:var(--display,Montserrat),sans-serif;opacity:0;transform:translateY(10px);pointer-events:none;transition:opacity .25s ease,transform .25s ease}
 .svb2-ab.show{opacity:1;transform:none;pointer-events:auto}
 .svb2-ab button{all:unset;cursor:pointer;padding:8px 14px;border-radius:999px;font-size:12px;font-weight:700;color:#5B6070;display:flex;gap:6px;align-items:center}
@@ -3631,7 +3651,7 @@ var esc=function(t){return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;')}
 var CONST=['Données fragmentées','Architecture mille-feuilles','Silos organisationnels','Transformation permanente','Complexité croissante','Pression sur les coûts','Systèmes legacy'];
 var IMP=['Alignement avec la stratégie d’entreprise','Sécurité, conformité, durabilité','Pertinence des logiciels pour les métiers','Bénéfices tangibles de l’IA','Réduction du time-to-market','Innovation continue'];
 var LY={p:'Offres',a:'Building blocks',m:'Méthodes',x:'Expertises'},LM={'Données fragmentées':'x','Systèmes legacy':'p','Architecture mille-feuilles':'x','Silos organisationnels':'m','Transformation permanente':'m','Complexité croissante':'a','Pression sur les coûts':'p','Alignement avec la stratégie d’entreprise':'p','Sécurité, conformité, durabilité':'x','Pertinence des logiciels pour les métiers':'a','Bénéfices tangibles de l’IA':'p','Réduction du time-to-market':'m','Innovation continue':'a'};
-function li(x){return '<li>'+esc(x)+'</li>'}
+function li(x,i){return '<li style="--i:'+i+'">'+esc(x)+'</li>'}
 var T=['AI for Business Performance','Data to Business Value','Cloud Forge','Revalorisation du Legacy','AI-augmented SDLC','Product Strategy & Discovery','Lean Strike Teams','Platform Engineering','Performance-driven Delivery'];
 var R0=[[5,8],[6],[5,8],[6,7],[7],[0,2],[1,3],[3,4],[0,2]],ORD=[5,6,7,8,0,1,2,3,4],INV=[];ORD.forEach(function(d,k){INV[d]=k});
 var REL=ORD.map(function(d){return R0[d].map(function(j){return INV[j]})});
@@ -3641,7 +3661,7 @@ var tr=document.createElement('div');tr.className='svb2-track';
 tr.innerHTML='<div class="svb-card svb2-card"><div class="svb2-hd"><h3><span class="ha"><em>Nous maîtrisons</em><br><em>la complexité</em> des SI<br>et des organisations…</span><span class="hb"><em>Nos offres</em> s’appuient sur<br>des briques fonctionnelles<br>et des méthodes éprouvées…</span></h3><h3><span class="ha">… pour traduire vos<br>investissements IT en<br><em>valeur métier mesurable.</em></span><span class="hb">… pour <em>concrétiser</em><br><em>votre ambition.</em></span></h3></div>'
 +'<div class="svb2-st"><div class="svb2-tags"><div><p class="svb2-k">Le constat</p><ul>'+CONST.map(li).join('')+'</ul></div><div><p class="svb2-k">6 impacts concrets</p><ul>'+IMP.map(li).join('')+'</ul></div></div>'
 +'<div class="svb2-mx"><div class="pyr-so"><p class="pyr-gh">Building blocks</p><div class="pyr-g5">'+m5+'</div></div><div class="pyr-lt svb2-of"><p class="pyr-gh">Offres métier</p><div class="pyr-g4">'+m4+'</div></div></div>'
-+'<div class="svb2-dt"><div><p class="svb2-dn"></p><p class="svb2-dd"></p></div><div><p class="svb2-dk">S’appuie sur</p><p class="svb2-dr"></p></div></div></div></div>';
++'<div class="svb2-real"></div><div class="svb2-dt"><div><p class="svb2-dn"></p><p class="svb2-dd"></p></div><div><p class="svb2-dk">S’appuie sur</p><p class="svb2-dr"></p></div></div></div></div>';
 a.parentNode.insertBefore(tr,a);
 var nx=wrap.querySelector('.svc-off');if(nx&&!nx.id)nx.id='svb2-next';
 var card=tr.firstChild,ws=[].slice.call(tr.querySelectorAll('.pyr-w'));
@@ -3654,22 +3674,24 @@ function show(i){ws.forEach(function(w){var k=+w.getAttribute('data-k');w.classL
 show(0);
 ws.forEach(function(w){var k=+w.getAttribute('data-k');w.addEventListener('mouseenter',function(){show(k)});w.addEventListener('focusin',function(){show(k)})});
 tr.addEventListener('mouseleave',function(){show(0)});
+var real=tr.querySelector('.svb2-real'),pyr=document.getElementById('pyr'),pHome=pyr&&pyr.parentNode,pNext=pyr&&pyr.nextSibling;
+function pyrMove(on){if(!pyr)return;if(on){if(pyr.parentNode!==real)real.appendChild(pyr)}else if(pyr.parentNode===real){pHome.insertBefore(pyr,pNext&&pNext.parentNode===pHome?pNext:null)}}
 var KEY='znk-svb2-mode',mode='A',tk=false,reduce=matchMedia('(prefers-reduced-motion:reduce)').matches,extra=0,active=false;
-try{if(localStorage.getItem(KEY)==='B')mode='B'}catch(e){}
+try{var sv=localStorage.getItem(KEY);if(sv==='B'||sv==='C')mode=sv}catch(e){}
 var sw=document.createElement('div');sw.className='svb2-ab';sw.setAttribute('role','group');sw.setAttribute('aria-label','Comparer les deux versions de la section');
-sw.innerHTML='<button type="button" data-m="A" aria-pressed="false">Version A <small>actuelle</small></button><button type="button" data-m="B" aria-pressed="false">Version B <small>pinned</small></button>';
+sw.innerHTML='<button type="button" data-m="A" aria-pressed="false">Version A <small>actuelle</small></button><button type="button" data-m="B" aria-pressed="false">Version B <small>pinned</small></button><button type="button" data-m="C" aria-pressed="false">Version C <small>fusion</small></button>';
 document.body.appendChild(sw);
 function fits(){card.parentNode.style.display='block';var h=card.offsetHeight;return innerWidth>900&&h+100<=innerHeight&&!reduce}
 function apply(){
- wrap.classList.add('svb2-on');var ok=mode==='B'&&fits();wrap.classList.toggle('svb2-on',ok);active=ok;
+ wrap.classList.add('svb2-on');var ok=mode!=='A'&&fits();wrap.classList.toggle('svb2-on',ok);wrap.classList.toggle('svb2-c',ok&&mode==='C');active=ok;pyrMove(ok&&mode==='C');
  [].forEach.call(sw.querySelectorAll('button'),function(b){b.setAttribute('aria-pressed',String(b.getAttribute('data-m')===mode))});
  if(ok){var h=card.offsetHeight;extra=Math.round(innerHeight*1.6);tr.style.height=(h+extra)+'px';card.style.setProperty('--svb2-top',Math.max(88,(innerHeight-h)/2)+'px');
-  var st=tr.querySelector('.svb2-st'),tg=tr.querySelector('.svb2-tags'),mh=tr.querySelector('.svb2-mx').offsetHeight,th=tg.offsetHeight;wrap.classList.add('svb2-s2');tg.style.transition='none';var sm=tg.offsetHeight;tg.offsetHeight;tg.style.transition='';wrap.classList.remove('svb2-s2');st.style.setProperty('--svb2-ty',(mh+26)+'px');var dh=tr.querySelector('.svb2-dt').offsetHeight;st.style.setProperty('--svb2-sh',Math.max(th,mh+26+sm,mh+26+dh)+'px');h=card.offsetHeight;tr.style.height=(h+extra)+'px';card.style.setProperty('--svb2-top',Math.max(88,(innerHeight-h)/2)+'px')}
+  var st=tr.querySelector('.svb2-st'),tg=tr.querySelector('.svb2-tags'),mh=tr.querySelector('.svb2-mx').offsetHeight,th=tg.offsetHeight;wrap.classList.add('svb2-s2');tg.style.transition='none';var sm=tg.offsetHeight;tg.offsetHeight;tg.style.transition='';wrap.classList.remove('svb2-s2');st.style.setProperty('--svb2-ty',(mh+26)+'px');var dh=tr.querySelector('.svb2-dt').offsetHeight,rh=mode==='C'?tr.querySelector('.svb2-real').offsetHeight:0;st.style.setProperty('--svb2-sh',Math.max(th,mh+26+sm,mh+26+dh,rh)+'px');h=card.offsetHeight;tr.style.height=(h+extra)+'px';card.style.setProperty('--svb2-top',Math.max(88,(innerHeight-h)/2)+'px')}
  else{tr.style.height='';tr.style.removeProperty('display');card.parentNode.style.display='';wrap.classList.remove('svb2-s2','svb2-s3')}
  upd()}
 function upd(){tk=false;var r=wrap.getBoundingClientRect(),vh=innerHeight;sw.classList.toggle('show',r.top<vh*.7&&r.bottom>vh*.3&&innerWidth>900);
  if(!active)return;var T0=parseFloat(getComputedStyle(card).top)||92,t=tr.getBoundingClientRect(),p=(T0-t.top)/extra;
- wrap.classList.toggle('svb2-s2',p>=.12);wrap.classList.toggle('svb2-s3',p>=.5)}
+ if(!wrap.classList.contains('svb2-go')&&r.top<vh*.85)wrap.classList.add('svb2-go');wrap.classList.toggle('svb2-s2',p>=.12);wrap.classList.toggle('svb2-s3',p>=.5)}
 function rq(){if(!tk){tk=true;requestAnimationFrame(upd)}}
 sw.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;mode=b.getAttribute('data-m');try{localStorage.setItem(KEY,mode)}catch(x){}apply()});
 addEventListener('scroll',rq,{passive:true});addEventListener('resize',apply);
