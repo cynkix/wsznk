@@ -3790,6 +3790,18 @@ html[data-theme="dark"] .svs-bb:not(:last-child)::after{background:#1F232C}
  .svs-mid i:first-child{transform-origin:right}.svs-mid i:last-child{transform-origin:left}
  }
 @media(max-width:560px){.svs-ofs{grid-template-columns:minmax(0,1fr);grid-template-rows:none}}
+/* V3.8 : building blocks sur fond noir, offres sur le dégradé rouge ; le filet suit la catégorie (offres : en haut, building blocks : à gauche) */
+html body .svs-card .svs-bb{background:#0B0C10}
+html body .svs-card .svs-of{background:linear-gradient(135deg,#EE2238 0%,#BF1D67 100%);padding:14px 16px 14px 18px}
+html body .svs-card .svs-it b{color:#fff}
+html body .svs-card .svs-it span{color:rgba(255,255,255,.76)}
+html body .svs-card .svs-of::before{left:18px;right:18px;top:0;bottom:auto;width:auto;height:2px;border-radius:0 0 2px 2px;background:#fff;opacity:0;transition:opacity .25s ease}
+html body .svs-card .svs-of.on::before{opacity:.9}
+html body .svs-card .svs-it.on.svs-bb{background:#2A0B10;box-shadow:inset 3px 0 0 #E2001A}
+html body .svs-card .svs-it.on.svs-of{background:linear-gradient(135deg,#EE2238 0%,#BF1D67 100%);box-shadow:0 8px 20px rgba(226,0,26,.3)}
+html[data-theme="dark"] body .svs-card .svs-bb,html[data-theme="dark"] .svs-card .svs-bb{background:#000;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
+html[data-theme="dark"] .svs-card .svs-it.on.svs-bb{background:#2A0B10;box-shadow:inset 3px 0 0 #E2001A}
+
 </style>
 <script id="svs-js">
 /* parallaxe : chaque élément apparaît selon sa propre position au scroll (aller et retour), la gauche avant la droite */
@@ -3960,8 +3972,8 @@ D.innerHTML=DEF;last=DEF;paint();
 /* apparition en parallaxe : chaque élément selon sa position, le haut puis les côtés, le bas, puis le centre */
 var seq=[],reduce=matchMedia('(prefers-reduced-motion:reduce)').matches,tk=false,cl=function(x){return x<0?0:x>1?1:x},ease=function(t){return 1-Math.pow(1-t,3)};
 [].forEach.call(root.querySelectorAll('.sqr-rv'),function(e,i){seq.push({e:e,k:i,cur:0,dy:e.classList.contains('sqr-mid')?60:34})});
-function upd(){tk=false;var vh=innerHeight,U=innerWidth>900?5:0;
- seq.forEach(function(o){var t=1;if(!reduce){var top=o.e.getBoundingClientRect().top-o.cur;t=ease(cl((vh*.97-top-o.k*U)/(vh*.16)))}
+function upd(){tk=false;var vh=innerHeight,U=innerWidth>900?2:0;
+ seq.forEach(function(o){var t=1;if(!reduce){var top=o.e.getBoundingClientRect().top-o.cur;t=ease(cl((vh*1.03-top-o.k*U)/(vh*.08)))}
   o.cur=o.dy*(1-t);o.e.style.opacity=t.toFixed(3);o.e.style.transform='translate3d(0,'+o.cur.toFixed(1)+'px,0)'})}
 function rq(){if(!tk){tk=true;requestAnimationFrame(upd)}}
 addEventListener('scroll',rq,{passive:true});addEventListener('resize',rq);upd();
@@ -4017,7 +4029,7 @@ function drawMx(t){var W=mw,H=mh;mxc.setTransform(dpr,0,0,dpr,0,0);mxc.clearRect
   if(edge>0){a+=edge*.12*fe}
   mxc.fillStyle='rgba('+col+','+Math.min(.55,a).toFixed(3)+')';mxc.beginPath();mxc.arc(x,y,rad,0,6.283);mxc.fill()}}
  if(pulse>=0){pulse+=0.016;if(pulse*620>maxR+40)pulse=-1}}
-function setReveal(){var r=root.getBoundingClientRect(),vh=innerHeight;if(!root.classList.contains('drawn')&&(reduce2||r.top<vh*.7))root.classList.add('drawn');revealP=reduce2?1:Math.max(0,Math.min(1,(vh*.95-r.top)/(vh*.55)));revealP=revealP*revealP*(3-2*revealP)}
+function setReveal(){var r=root.getBoundingClientRect(),vh=innerHeight;if(!root.classList.contains('drawn')){var fx=root.querySelector('.sqr-f[data-f=x]'),fy=fx?fx.getBoundingClientRect().top:r.top;if(reduce2||fy<vh*.98)root.classList.add('drawn')}revealP=reduce2?1:Math.max(0,Math.min(1,(vh*.95-r.top)/(vh*.55)));revealP=revealP*revealP*(3-2*revealP)}
 addEventListener('pointermove',function(e){var r=MX.getBoundingClientRect(),q=ZC.getBoundingClientRect();ptr.px=e.clientX-r.left;ptr.py=e.clientY-r.top;
  ptr.nx=Math.max(-1,Math.min(1,(e.clientX-(q.left+q.width/2))/(innerWidth*.35)));ptr.ny=Math.max(-1,Math.min(1,(e.clientY-(q.top+q.height/2))/(innerHeight*.45)));
  ptr.in=(e.clientX>=r.left-60&&e.clientX<=r.right+60&&e.clientY>=r.top-60&&e.clientY<=r.bottom+60)?1:0;if(!ptr.in){ptr.px=-999;ptr.py=-999}},{passive:true});
