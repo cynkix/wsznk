@@ -3563,6 +3563,31 @@ var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isInter
 .svb2-s2 .svb2-mx{opacity:1;transform:none;pointer-events:auto}
 .svb2-mx .pyr-w{opacity:0;transform:translateY(14px);transition:opacity .5s ease,transform .55s cubic-bezier(.22,.8,.2,1);transition-delay:var(--bd,0s)}
 .svb2-s2 .svb2-mx .pyr-w{opacity:1;transform:none}
+.svb2-tags li[data-s]{padding-left:20px}
+.svb2-tags li[data-s]::before,.svb2-ly i{width:11px;height:11px;border-radius:2px;background:transparent;border:1px solid #C5CAD5;box-sizing:border-box;top:.32em}
+.svb2-tags li[data-s=p]::before,.svb2-ly i[data-s=p]{border-top:3px solid #E2001A}
+.svb2-tags li[data-s=x]::before,.svb2-ly i[data-s=x]{border-bottom:3px solid #E2001A}
+.svb2-tags li[data-s=a]::before,.svb2-ly i[data-s=a]{border-left:3px solid #E2001A}
+.svb2-tags li[data-s=m]::before,.svb2-ly i[data-s=m]{border-right:3px solid #E2001A}
+.svb2-tags li[data-s]::after{content:attr(data-l);margin-left:10px;font:600 10px var(--display,inherit);letter-spacing:.1em;text-transform:uppercase;color:#8A91A1;white-space:nowrap}
+.svb2-s2 .svb2-tags li[data-s]{padding-left:15px}
+.svb2-s2 .svb2-tags li[data-s]::before{width:9px;height:9px;top:.28em}
+.svb2-s2 .svb2-tags li[data-s]::after{display:none}
+.svb2-nx{display:flex;align-items:center;justify-content:space-between;gap:20px;margin-top:clamp(18px,2vw,28px);padding-top:16px;border-top:1px solid rgba(11,15,25,.1);opacity:0;transform:translateY(10px);transition:opacity .5s ease .25s,transform .6s cubic-bezier(.22,.8,.2,1) .25s;pointer-events:none}
+.svb2-s2 .svb2-nx{opacity:1;transform:none;pointer-events:auto}
+.svb2-ly{display:flex;flex-wrap:wrap;align-items:center;gap:6px 20px;margin:0;font:600 12px var(--display,inherit);letter-spacing:.02em;color:var(--ink,#0B0C10)}
+.svb2-ly b{font-weight:700;color:#E2001A;letter-spacing:.1em;text-transform:uppercase;font-size:10.5px;margin-right:2px}
+.svb2-ly span{display:inline-flex;align-items:center;gap:7px;white-space:nowrap}
+.svb2-ly i{display:inline-block;flex:none}
+.svb2-go{font:700 12px var(--display,inherit);color:#E2001A;text-decoration:none;white-space:nowrap;display:inline-flex;gap:6px;align-items:center}
+.svb2-go:hover{text-decoration:underline}
+html[data-theme="dark"] .svb2-nx{border-top-color:rgba(255,255,255,.14)}
+html[data-theme="dark"] .svb2-ly{color:#E8ECF4}
+html[data-theme="dark"] .svb2-tags li[data-s]::before,html[data-theme="dark"] .svb2-ly i{border-color:#4A5163}
+html[data-theme="dark"] .svb2-tags li[data-s=p]::before,html[data-theme="dark"] .svb2-ly i[data-s=p]{border-top-color:#FF4A5E}
+html[data-theme="dark"] .svb2-tags li[data-s=x]::before,html[data-theme="dark"] .svb2-ly i[data-s=x]{border-bottom-color:#FF4A5E}
+html[data-theme="dark"] .svb2-tags li[data-s=a]::before,html[data-theme="dark"] .svb2-ly i[data-s=a]{border-left-color:#FF4A5E}
+html[data-theme="dark"] .svb2-tags li[data-s=m]::before,html[data-theme="dark"] .svb2-ly i[data-s=m]{border-right-color:#FF4A5E}
 .svb2-ab{position:fixed;right:18px;bottom:18px;z-index:60;display:flex;gap:2px;padding:4px;border-radius:999px;background:#fff;box-shadow:0 8px 28px rgba(11,15,25,.16),0 0 0 1px rgba(11,15,25,.08);font-family:var(--display,Montserrat),sans-serif;opacity:0;transform:translateY(10px);pointer-events:none;transition:opacity .25s ease,transform .25s ease}
 .svb2-ab.show{opacity:1;transform:none;pointer-events:auto}
 .svb2-ab button{all:unset;cursor:pointer;padding:8px 14px;border-radius:999px;font-size:12px;font-weight:700;color:#5B6070;display:flex;gap:6px;align-items:center}
@@ -3583,6 +3608,8 @@ a.classList.add('svb2-a');
 var esc=function(t){return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;')};
 var CONST=['Données fragmentées','Architecture mille-feuilles','Silos organisationnels','Transformation permanente','Complexité croissante','Pression sur les coûts','Systèmes legacy'];
 var IMP=['Alignement avec la stratégie d’entreprise','Sécurité, conformité, durabilité','Pertinence des logiciels pour les métiers','Bénéfices tangibles de l’IA','Réduction du time-to-market','Innovation continue'];
+var LY={p:'Offres',a:'Building blocks',m:'Méthodes',x:'Expertises'},LM={'Données fragmentées':'x','Systèmes legacy':'p','Architecture mille-feuilles':'x','Silos organisationnels':'m','Transformation permanente':'m','Complexité croissante':'a','Pression sur les coûts':'p','Alignement avec la stratégie d’entreprise':'p','Sécurité, conformité, durabilité':'x','Pertinence des logiciels pour les métiers':'a','Bénéfices tangibles de l’IA':'p','Réduction du time-to-market':'m','Innovation continue':'a'};
+function li(x){var k=LM[x];return '<li'+(k?' data-s="'+k+'" data-l="'+LY[k]+'"':'')+'>'+esc(x)+'</li>'}
 var T=['AI for Business Performance','Data to Business Value','Cloud Forge','Revalorisation du Legacy','AI-augmented SDLC','Product Strategy & Discovery','Lean Strike Teams','Platform Engineering','Performance-driven Delivery'];
 var R0=[[5,8],[6],[5,8],[6,7],[7],[0,2],[1,3],[3,4],[0,2]],ORD=[5,6,7,8,0,1,2,3,4],INV=[];ORD.forEach(function(d,k){INV[d]=k});
 var REL=ORD.map(function(d){return R0[d].map(function(j){return INV[j]})});
@@ -3590,9 +3617,11 @@ function tl(k){return '<div class="pyr-w" data-k="'+k+'"><button type="button" c
 var m4='',m5='';for(var k=0;k<4;k++)m4+=tl(k);for(k=4;k<9;k++)m5+=tl(k);
 var tr=document.createElement('div');tr.className='svb2-track';
 tr.innerHTML='<div class="svb-card svb2-card"><div class="svb2-hd"><h3><em>Nous maîtrisons</em><br><em>la complexité</em> des SI<br>et des organisations…</h3><h3>… pour traduire vos<br>investissements IT en<br><em>valeur métier mesurable.</em></h3></div>'
-+'<div class="svb2-st"><div class="svb2-tags"><div><p class="svb2-k">Le constat</p><ul>'+CONST.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul></div><div><p class="svb2-k">6 impacts concrets</p><ul>'+IMP.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul></div></div>'
-+'<div class="svb2-mx"><div class="pyr-so"><p class="pyr-gh">Building blocks</p><div class="pyr-g5">'+m5+'</div></div><div class="pyr-lt svb2-of"><p class="pyr-gh">Offres métier</p><div class="pyr-g4">'+m4+'</div></div></div></div></div>';
++'<div class="svb2-st"><div class="svb2-tags"><div><p class="svb2-k">Le constat</p><ul>'+CONST.map(li).join('')+'</ul></div><div><p class="svb2-k">6 impacts concrets</p><ul>'+IMP.map(li).join('')+'</ul></div></div>'
++'<div class="svb2-mx"><div class="pyr-so"><p class="pyr-gh">Building blocks</p><div class="pyr-g5">'+m5+'</div></div><div class="pyr-lt svb2-of"><p class="pyr-gh">Offres métier</p><div class="pyr-g4">'+m4+'</div></div></div></div>'
++'<div class="svb2-nx"><p class="svb2-ly"><b>Toute l’offre en 4 couches</b><span><i data-s="p"></i>Offres</span><span><i data-s="a"></i>Building blocks</span><span><i data-s="m"></i>Méthodes</span><span><i data-s="x"></i>Expertises</span></p><a class="svb2-go" href="#svb2-next">Voir le résumé <span aria-hidden="true">↓</span></a></div></div>';
 a.parentNode.insertBefore(tr,a);
+var nx=wrap.querySelector('.svc-off');if(nx&&!nx.id)nx.id='svb2-next';
 var card=tr.firstChild,ws=[].slice.call(tr.querySelectorAll('.pyr-w'));
 ws.forEach(function(w,i){var k=+w.getAttribute('data-k');w.style.setProperty('--bd',((k<4?k:k-4)*0.06+(k<4?0.15:0)).toFixed(2)+'s')});
 function show(i){ws.forEach(function(w,k){w.classList.toggle('cur',k===i);w.classList.toggle('rel',REL[i].indexOf(k)>-1)})}
