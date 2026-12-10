@@ -3513,9 +3513,11 @@ if(window.ResizeObserver)new ResizeObserver(draw).observe(cols);
 <style id="v3-dark-css">
 /* V3 : la carte du dessous passe en negatif (fond noir) pour faire ressortir la carte offres ; CTA remplace « Et pour les mettre en oeuvre » */
 .svc .v3k-card{transition:background-color .5s ease}
-.svc.v3-neg .v3k-card{background:#0B0C10 !important;box-shadow:none !important}
+.svc.v3-neg .v3k-card{background:#0A0B10 !important;box-shadow:none !important}
+.svc .v3k-card::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .6s ease;background:radial-gradient(62% 90% at 4% 0%,rgba(238,34,56,.50),rgba(238,34,56,0) 70%),radial-gradient(55% 80% at 100% 100%,rgba(191,29,103,.46),rgba(191,29,103,0) 70%),radial-gradient(40% 55% at 72% 8%,rgba(91,20,80,.45),rgba(91,20,80,0) 70%)}
+.svc.v3-neg .v3k-card::before{opacity:1}
 .svc.v3-neg .v3k-hd h3,.svc.v3-neg .v3k-k,.svc.v3-neg .v3k-tags li{color:#fff !important}
-.svc.v3-neg .v3k-hd h3 em{color:#FF3B52 !important}
+.svc.v3-neg .v3k-hd h3 em{color:#FF4D63 !important;background:linear-gradient(90deg,#FF4D63,#E0338A);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
 .svc.v3-neg .v3k-tags li::before{background:transparent !important;color:#FF3B52 !important;border-color:#FF3B52 !important}
 .svc.v3-neg .v3k-tags li::after{background:#FF3B52 !important}
 .svc .svc-off .svc-sep,.svc .svc-off .svc-cols2{display:none !important}
