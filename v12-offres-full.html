@@ -1,4 +1,5 @@
-<!doctype html><html><head><script>try{if(localStorage.getItem('zk-theme')==='dark')document.documentElement.setAttribute('data-theme','dark')}catch(e){}</script><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
+<!doctype html><html><head>
+<script id="jmp-wrap">(function(){var o=window.addEventListener;window.__jmping=false;window.addEventListener=function(t,f,c){if(t==='scroll'&&typeof f==='function'){var w=function(){if(window.__jmping)return;return f.apply(this,arguments)};return o.call(this,t,w,c)}return o.apply(this,arguments)}})();</script><script>try{if(localStorage.getItem('zk-theme')==='dark')document.documentElement.setAttribute('data-theme','dark')}catch(e){}</script><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
 /* Sélecteur de version du prototype (discret, dans la navigation) */
 .vpick{position:relative;display:inline-flex;align-items:center}
 .vpick .vcur{display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 10px 0 11px;border-radius:999px;border:1px solid var(--line);color:var(--muted);font-family:var(--display);font-weight:700;font-size:12px;letter-spacing:.02em;pointer-events:none;transition:border-color .2s ease,color .2s ease}
@@ -3527,9 +3528,15 @@ if(document.readyState==='complete')setTimeout(init,50);else addEventListener('l
 <style id="fofull-sw-css">.fosw{position:fixed;left:18px;bottom:18px;z-index:9000;display:flex;gap:2px;padding:4px;border-radius:999px;background:#fff;box-shadow:0 8px 28px rgba(11,15,25,.18),0 0 0 1px rgba(11,15,25,.08);font:700 12px var(--display,inherit)}.fosw a{padding:8px 14px;border-radius:999px;color:#4b5468;text-decoration:none}.fosw a small{font-weight:500;opacity:.7;margin-left:4px}.fosw a.on{background:linear-gradient(135deg,#EE2238,#BF1D67);color:#fff}html[data-theme="dark"] .fosw{background:#161A24}html[data-theme="dark"] .fosw a{color:#B6BECF}html[data-theme="dark"] .fosw a.on{color:#fff}@media(max-width:900px){.fosw{display:none}}</style>
 <div class="fosw" role="group" aria-label="Variante de la page offres"><a href="v12-offres.html">Résumé<small>actuelle</small></a><a href="v12-offres-full.html" class="on" aria-current="page">Offre complète<small>sans modale</small></a></div>
 <script id="jump-direct">(function(){
-function fx(dir){var vh=innerHeight,els=[].slice.call(document.querySelectorAll('.ost-grid>*,.md-grid>*,#expertises>*,.oh>*')).filter(function(e){var r=e.getBoundingClientRect();return r.height>20&&r.bottom>0&&r.top<vh});
- els.forEach(function(e,i){var d=dir*(36+i*26);try{e.animate([{translate:'0 '+d+'px',opacity:0},{translate:'0 0',opacity:1}],{duration:620+i*70,easing:'cubic-bezier(.2,.8,.2,1)'})}catch(x){}})}
-window.__jmp=function(y){var dir=y>scrollY?1:-1;scrollTo({top:y,behavior:'instant'});if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;requestAnimationFrame(function(){fx(dir)})};
+var raf=0;
+/* le trajet entre Offres, Méthodes et Expertises est un vrai déplacement vertical, mais les étapes intermédiaires (9 offres, 7 méthodes) ne défilent pas : l'état n'est recalculé qu'à l'arrivée */
+window.__jmp=function(y){cancelAnimationFrame(raf);var y0=scrollY,dy=y-y0;
+ if(!dy)return;if(matchMedia('(prefers-reduced-motion:reduce)').matches){scrollTo({top:y,behavior:'instant'});return}
+ var D=Math.max(650,Math.min(1150,Math.abs(dy)*.12+450)),t0=performance.now();window.__jmping=true;
+ function ease(t){return t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2}
+ function step(now){var k=Math.min(1,(now-t0)/D);scrollTo({top:y0+dy*ease(k),behavior:'instant'});if(k<1)raf=requestAnimationFrame(step);else{window.__jmping=false;dispatchEvent(new Event('scroll'));requestAnimationFrame(function(){dispatchEvent(new Event('scroll'))})}}
+ raf=requestAnimationFrame(step)};
+['wheel','touchstart','keydown'].forEach(function(e){addEventListener(e,function(){if(window.__jmping){cancelAnimationFrame(raf);window.__jmping=false;dispatchEvent(new Event('scroll'))}},{passive:true})});
 document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a.ost-next');if(!a)return;var t=document.querySelector(a.getAttribute('href'));if(!t)return;e.preventDefault();window.__jmp(t.getBoundingClientRect().top+scrollY-(a.classList.contains('md-next')?70:0))},true);
 })();</script>
 </body></html>
