@@ -89,7 +89,41 @@ html[data-theme="dark"] .sv .ai-pt{fill:#E3B5FA}
 html[data-theme="dark"] .sv .ai-k{fill:#D58BF7}
 @media (prefers-reduced-motion:reduce){.sv.on .ai-seg,.sv.on .ai-arrow{animation:none}}
 .cl-r{background:linear-gradient(90deg,#EE2238,#BF1D67);-webkit-background-clip:text;background-clip:text;color:transparent !important;-webkit-text-fill-color:transparent}
-</style><script>try{sessionStorage.setItem('zk-ver','v15')}catch(e){}</script><style id="of6-css">
+</style><script>try{sessionStorage.setItem('zk-ver','v15')}catch(e){}</script><style>
+.contact .cband > div:first-child{display:block !important}
+.cg{margin-top:clamp(18px,2.4vw,30px);color:var(--ink,#14171F)}
+.cg-t{margin:0 0 10px;font-size:13px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:var(--muted)}
+.cg ul{list-style:none;margin:0 0 22px;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.cg li{font-size:14.5px;font-weight:600;color:var(--ink,#14171F)}
+.cg-i li{background:linear-gradient(135deg,#EE2238,#C93B7E) !important;color:#fff;border:0 !important;padding:6px 14px;border-radius:99px}
+.cg:not(.x) ul:not(.cg-i){gap:8px 10px !important}
+.cg:not(.x) ul:not(.cg-i) li{background:none !important;border:1.5px solid rgba(20,23,31,.5) !important;border-radius:99px !important;padding:6px 16px !important}
+html[data-theme="dark"] .cg,html[data-theme="dark"] .cg li:not(.x){color:#fff}
+html[data-theme="dark"] .cg:not(.x) ul:not(.cg-i) li{border-color:rgba(255,255,255,.55) !important}
+</style>
+<style>
+/* V6 : « Parlons-en » reprend le hero : fond sombre, aurore, grille et mots-clés qui défilent */
+#contact.contact{position:relative;overflow:hidden;isolation:isolate;background:#0A0B10 !important;color:#fff}
+#contact .wrap{position:relative;z-index:2}
+#contact .hx-mq{bottom:2%}
+#contact .cband h2{color:#fff !important}
+#contact .cg,#contact .cg li{color:#fff !important}
+#contact .cg-t{color:rgba(255,255,255,.72) !important}
+#contact .cg:not(.x) ul:not(.cg-i) li{border-color:rgba(255,255,255,.55) !important;background:none !important}
+#contact .cg-i li{color:#fff !important}
+#contact .form,#contact .form label,#contact .form .rg{color:revert}
+</style>
+<style>
+/* mode sombre : fond noir total (comme la V8) */
+html[data-theme="dark"] body,html[data-theme="dark"] body::before{background:#000 !important}
+html[data-theme="dark"]{--bg:#000;--white:#000;--wash:#000}
+html[data-theme="dark"] .clients,html[data-theme="dark"] .contact{background:#000 !important}
+html[data-theme="dark"] .split{background:#000 !important}
+html[data-theme="dark"] .hdr.solid{background:rgba(0,0,0,.92) !important}
+</style>
+<style>.hx-mq span{display:block;line-height:0;-webkit-text-stroke:0}.hx-mq svg{display:block;height:1em;width:auto;overflow:visible;fill:none;stroke:rgba(255,255,255,.14);stroke-width:1.5px;stroke-linejoin:round}.hx-mq svg path{vector-effect:non-scaling-stroke}</style>
+<style>@media(max-width:900px){.two{grid-template-columns:minmax(0,1fr) !important}.cband{grid-template-columns:minmax(0,1fr) !important}.cband .form{width:100%;max-width:none}}</style>
+<style id="of6-css">
 .of6{--ink:#0B0F19;--g1:#5B6475;--g2:#6B7183;--ln:rgba(11,15,25,.14);--hr:rgba(11,15,25,.08);--red:#E2001A;--bg:#fff;--fill:#F3F4F8;--fill2:#E6E9F0;--sh:0 12px 30px -16px rgba(11,15,25,.26);--grad:linear-gradient(135deg,#EE2238,#BF1D67);--pg:#fff;color:var(--ink)}
 html[data-theme="dark"] .of6{--ink:#fff;--g1:#AAB1C0;--g2:#8D95A6;--ln:rgba(255,255,255,.18);--hr:rgba(255,255,255,.1);--red:#FF5A70;--bg:#141A26;--fill:rgba(255,255,255,.06);--fill2:rgba(255,255,255,.13);--sh:none;--pg:#0E131D}
 .of6 .wrap{max-width:1240px}
@@ -163,6 +197,8 @@ html[data-theme="dark"] .of6-fi{background:var(--fill)}
 .of6-cols.one{grid-template-columns:1fr}
 .of6 h2{margin:0 0 12px;font:700 11px var(--display,inherit);letter-spacing:.14em;text-transform:uppercase;color:var(--red)}
 .of6 h2.of6-t{margin:0;font:700 28px/1.15 var(--display,inherit);letter-spacing:-.01em;text-transform:none;color:var(--ink);text-wrap:balance}
+.of6 .contact{--ink:#1A202C;--g1:#5B6475;--g2:#6B7183}html[data-theme="dark"] .of6 .contact{--ink:#F2F3F7}
+.of6 .contact h2{font-size:clamp(30px,3.75vw,48px) !important;line-height:1.12 !important;font-weight:700 !important;letter-spacing:-.02em !important;text-transform:none !important}
 .of6 h2.of6-bh{margin:0;font:700 clamp(17px,1.9vw,24px)/1.1 var(--display,inherit);letter-spacing:.22em;text-transform:uppercase;color:var(--red)}
 .of6 .of6-blk+.of6-blk{margin-top:24px}
 .of6 ul.l{display:grid;gap:8px;margin:0;padding:0;list-style:none}
