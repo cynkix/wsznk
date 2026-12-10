@@ -3414,6 +3414,10 @@ var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isInter
 @media(max-width:900px){.v3k-hd,.v3k-tags{grid-template-columns:1fr}}
 html[data-theme="dark"] .v3k-hd h3,html[data-theme="dark"] .v3k-k,html[data-theme="dark"] .v3k-tags li{color:#fff}
 </style>
+<style id="v3k-x-css">
+/* constat = problèmes : croix au lieu de la coche (la coche reste pour les impacts) */
+.v3k-tags>div:first-child li::before{content:"✕";font-size:10px}
+</style>
 <script id="v3k-js">
 (function(){
 var wrap=document.querySelector('#sequence .wrap.svb.svc');if(!wrap)return;
