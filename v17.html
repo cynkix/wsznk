@@ -4238,6 +4238,7 @@ html body .svsB .svs-card.b-st2 .svs-r .svs-kw li::before{width:12px;height:12px
 html body .mgp-t .svb-t{color:var(--ink,#0B0F19) !important;-webkit-text-fill-color:var(--ink,#0B0F19) !important}html body .mgp-t .svb-t em{color:#E2001A !important;-webkit-text-fill-color:#E2001A !important}
 .mgp-t p{margin:10px 0 0;font-size:clamp(14px,1.15vw,16px);color:var(--ink-2,#555b6b)}
 .mgp-kw{position:absolute;left:clamp(22px,3.4vw,48px);right:clamp(22px,3.4vw,48px);top:calc(34px + 112px + 90px);display:grid;grid-template-columns:minmax(0,1fr) var(--mid) minmax(0,1fr);column-gap:14px;z-index:3;transition:opacity .5s ease,transform .6s ease}
+.mgp-kw{pointer-events:none}
 .mgp-kw ul{list-style:none;margin:0;padding:0;display:grid;gap:19px;align-content:start;font-size:clamp(16px,1.35vw,20px);line-height:1.25;font-weight:600;color:var(--ink)}
 .mgp-kw li{display:flex;gap:11px;align-items:flex-start;opacity:0;transform:translateY(14px);animation:mgpIn .6s cubic-bezier(.22,.8,.2,1) both;animation-delay:calc(var(--i,0)*.12s + .35s)}
 .mgp-kl li::before{content:"";flex:0 0 auto;width:7px;height:7px;border-radius:50%;background:#E2001A;margin-top:.5em}
@@ -4319,7 +4320,7 @@ function apply(){
 function upd(){tk=false;var tgt=on?sec:seq,r=tgt.getBoundingClientRect(),vh=innerHeight;sw.classList.toggle('show',r.top<vh*.7&&r.bottom>vh*.3&&innerWidth>900);
  if(!on)return;var t=tr.getBoundingClientRect(),p=(T-t.top)/extra;if(!card.classList.contains('in')&&card.getBoundingClientRect().top<vh*.8)card.classList.add('in');var s2=p>=.25;card.classList.toggle('s2',s2);var dd=card.querySelectorAll('.mgp-rep i');dd[0].classList.toggle('on',!s2);dd[1].classList.toggle('on',s2)}
 function rq(){if(!tk){tk=true;requestAnimationFrame(upd)}}
-sqr.addEventListener('click',function(e){var m=e.target.closest&&e.target.closest('.sqr-mid');if(!m||e.target.closest('a'))return;if(sqr.classList.contains('has')||sqr.getAttribute('data-face'))return;location.href='v17-offre.html'});
+sqr.addEventListener('click',function(e){var m=e.target.closest&&e.target.closest('.sqr-mid');if(!m||e.target.closest('a'))return;if(sqr.classList.contains('has')||sqr.getAttribute('data-face'))return;if(on&&!card.classList.contains('s2')){var y=tr.getBoundingClientRect().top+scrollY-T+extra*.32;scrollTo({top:y,behavior:'smooth'});return}location.href='v17-offre.html'});
 sw.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;mode=b.getAttribute('data-m');try{localStorage.setItem(KEY,mode)}catch(x){}apply()});
 addEventListener('scroll',rq,{passive:true});addEventListener('resize',function(){if(mode!=='A')apply();else rq()});
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){if(mode!=='A')apply()});
