@@ -4256,8 +4256,10 @@ html body .mgp-t .svb-t{color:var(--ink,#0B0F19) !important;-webkit-text-fill-co
 .mgp-card:not(.s2) .mgp-stage .sqr-mid{scale:.8}
 .mgp-rep{position:absolute;right:16px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:10px;z-index:6;pointer-events:none}.mgp-rep i{width:7px;height:7px;border-radius:50%;background:#D5D8E0;transition:background .3s ease,transform .3s ease}.mgp-rep i.on{background:#8B92A3;transform:scale(1.25)}html[data-theme=dark] .mgp-rep i{background:#3A3F4C}html[data-theme=dark] .mgp-rep i.on{background:#8B92A3}
 .mgp-card:not(.s2) .mgp-stage .sqr-d.idle{opacity:0}
-.mgp-go{position:absolute;top:140px;right:clamp(22px,3.4vw,48px);z-index:7;min-height:0 !important;height:30px;padding:0 16px !important;font-size:13px !important;opacity:0;visibility:hidden;transform:translateY(-8px);transition:opacity .5s ease .25s,transform .5s ease .25s,visibility 0s linear .75s;white-space:nowrap}
-.mgp-card.s2 .mgp-go{opacity:1;visibility:visible;transform:none;transition-delay:.25s,.25s,0s}
+.mgp-go{position:sticky;top:var(--mgp-gotop,880px);z-index:7;display:flex;width:max-content;margin:10px auto 0;height:40px;min-height:0 !important;padding:0 24px !important;font-size:14px !important;opacity:0;visibility:hidden;transform:translateY(-8px);transition:opacity .5s ease,transform .5s ease,visibility 0s linear .5s;white-space:nowrap}
+.mgp-card.s2 ~ .mgp-go{opacity:1;visibility:visible;transform:none;transition-delay:0s}
+.sqr[data-face=''] .sqr-mid{cursor:pointer}
+.sqr.has .sqr-mid{cursor:default}
 html.mgp-on .cta-solu{display:none}
 .mgp-stage .sqr-d:not(.idle){width:90%;max-height:none;overflow:visible;padding:10px 6px}
 .mgp-stage .sqr-d:not(.idle) h4{margin-bottom:6px;font-size:clamp(16px,1.35vw,19px)}
@@ -4280,7 +4282,7 @@ var oP=sqr.parentNode,oN=sqr.nextSibling;
 var sec=document.createElement('section');sec.className='mgp';sec.id='seqP';
 sec.innerHTML='<div class="wrap"><div class="mgp-track"><div class="mgp-card"><div class="mgp-top"><div class="mgp-q"><h3></h3><h3></h3></div><div class="mgp-t"><h4 class="svb-t"></h4><p></p></div></div><div class="mgp-kw"><ul class="mgp-kl"></ul><span></span><ul class="mgp-kr"></ul></div><div class="mgp-stage"></div><div class="mgp-rep" aria-hidden="true"><i class="on"></i><i></i></div></div></div></div>';
 seq.parentNode.insertBefore(sec,seq);
-var cta=document.querySelector('.cta-solu a.zx-btn');if(cta){var g=cta.cloneNode(true);g.className=cta.className+' mgp-go';g.removeAttribute('id');sec.querySelector('.mgp-card').appendChild(g)}
+var cta=document.querySelector('.cta-solu a.zx-btn');if(cta){var g=cta.cloneNode(true);g.className=cta.className+' mgp-go';g.removeAttribute('id');sec.querySelector('.mgp-track').appendChild(g)}
 var tr=sec.querySelector('.mgp-track'),card=sec.querySelector('.mgp-card'),stage=sec.querySelector('.mgp-stage'),hs=sec.querySelectorAll('.mgp-q h3');
 hs[0].innerHTML=L.innerHTML;hs[1].innerHTML=R.innerHTML;
 sec.querySelector('.mgp-t .svb-t').innerHTML=tt.innerHTML;sec.querySelector('.mgp-t p').textContent=lead?lead.textContent:'';
@@ -4292,20 +4294,21 @@ var sw=document.createElement('div');sw.className='svs-ab';sw.setAttribute('role
 sw.innerHTML='<button type="button" data-m="A" aria-pressed="false">Version A <small>actuelle</small></button><button type="button" data-m="B" aria-pressed="false">Proposition B <small>fusion</small></button>';
 document.body.appendChild(sw);
 function mv(into){if(into){if(sqr.parentNode!==stage)stage.appendChild(sqr)}else if(sqr.parentNode===stage){oP.insertBefore(sqr,oN&&oN.parentNode===oP?oN:null)}}
-function fits(){mv(true);card.style.removeProperty('--mgp-top');tr.style.height='';var h=card.offsetHeight;return innerWidth>900&&h+64<=innerHeight}
+function fits(){mv(true);card.style.removeProperty('--mgp-top');tr.style.height='';var h=card.offsetHeight;return innerWidth>900&&h+64+54<=innerHeight}
 function apply(){
  if(busy)return;busy=true;
  var want=mode==='B',ok=false;
  if(want){document.documentElement.classList.add('mgp-on');ok=fits()}
  on=want&&ok;
  document.documentElement.classList.toggle('mgp-on',on);
- if(on){var h=card.offsetHeight;extra=Math.round(innerHeight*1.3);tr.style.height=(h+extra)+'px';T=Math.max(84,(innerHeight-h)/2);card.style.setProperty('--mgp-top',T+'px');try{dispatchEvent(new Event('resize'))}catch(e){}}
+ if(on){var h=card.offsetHeight;extra=Math.round(innerHeight*1.3);tr.style.height=(h+extra)+'px';T=Math.max(84,(innerHeight-h-54)/2);card.style.setProperty('--mgp-top',T+'px');card.parentNode.style.setProperty('--mgp-gotop',(T+h+12)+'px');try{dispatchEvent(new Event('resize'))}catch(e){}}
  else{mv(false);tr.style.height=''}
  [].forEach.call(sw.querySelectorAll('button'),function(b){b.setAttribute('aria-pressed',String(b.getAttribute('data-m')===mode));if(b.getAttribute('data-m')==='B'){var sm=b.querySelector('small');sm.textContent=(want&&!ok)?'fenêtre trop petite':'fusion'}});
  busy=false;upd()}
 function upd(){tk=false;var tgt=on?sec:seq,r=tgt.getBoundingClientRect(),vh=innerHeight;sw.classList.toggle('show',r.top<vh*.7&&r.bottom>vh*.3&&innerWidth>900);
  if(!on)return;var t=tr.getBoundingClientRect(),p=(T-t.top)/extra;if(!card.classList.contains('in')&&card.getBoundingClientRect().top<vh*.8)card.classList.add('in');var s2=p>=.25;card.classList.toggle('s2',s2);var dd=card.querySelectorAll('.mgp-rep i');dd[0].classList.toggle('on',!s2);dd[1].classList.toggle('on',s2)}
 function rq(){if(!tk){tk=true;requestAnimationFrame(upd)}}
+sqr.addEventListener('click',function(e){var m=e.target.closest&&e.target.closest('.sqr-mid');if(!m||e.target.closest('a'))return;if(sqr.classList.contains('has')||sqr.getAttribute('data-face'))return;location.href='v17-offre.html'});
 sw.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;mode=b.getAttribute('data-m');try{localStorage.setItem(KEY,mode)}catch(x){}apply()});
 addEventListener('scroll',rq,{passive:true});addEventListener('resize',function(){if(mode==='B')apply();else rq()});
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){if(mode==='B')apply()});
