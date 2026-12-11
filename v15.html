@@ -3925,12 +3925,14 @@ var KEY='znk-svs-mode';
 var extra=0,active=false;
 var rep=document.createElement('div');rep.className='svs-rep';rep.setAttribute('aria-hidden','true');rep.innerHTML='<i class="on"></i><i></i>';card.appendChild(rep);
 var rs=document.createElement('style');rs.textContent='.svs-rep{position:absolute;right:16px;top:50%;transform:translateY(-50%);display:none;flex-direction:column;gap:10px;z-index:6;pointer-events:none}.svsB .svs-rep{display:flex}.svs-rep i{width:7px;height:7px;border-radius:50%;background:#D5D8E0;transition:background .3s ease,transform .3s ease}.svs-rep i.on{background:#8B92A3;transform:scale(1.25)}html[data-theme=dark] .svs-rep i{background:#3A3F4C}html[data-theme=dark] .svs-rep i.on{background:#8B92A3}@media(max-width:900px){.svs-rep{display:none !important}}';document.head.appendChild(rs);
-function fits(){return innerWidth>900&&card.offsetHeight+100<=innerHeight}
+function fits(){return innerWidth>900&&(innerHeight-100)/card.offsetHeight>=.7}
+/* fenêtre basse : la carte est réduite (jusqu'à 70 %) pour garder le module épinglé */
+function lay(){var h=card.offsetHeight,z=Math.min(1,(innerHeight-100)/h),hz=h*z;card.style.transformOrigin='50% 0';card.style.transform=z<1?'scale('+z.toFixed(4)+')':'';track.style.height=(hz+extra)+'px';track.style.marginBottom=z<1?(-(h-hz)).toFixed(1)+'px':'';card.style.setProperty('--svsb-top',Math.max(88,(innerHeight-hz)/2)+'px')}
 function apply(){
  var on=(mode==='B'||mode==='C')&&fits();
  wrap.classList.toggle('svsB',on);wrap.classList.toggle('svsP',mode==='C'&&innerWidth>900);active=on;
- if(on){var h=card.offsetHeight;extra=Math.round(innerHeight*1.0);track.style.height=(h+extra)+'px';card.style.setProperty('--svsb-top',Math.max(88,(innerHeight-h)/2)+'px')}
- else{track.style.height='';card.style.removeProperty('--svsb-top');G.forEach(function(g){g.els.forEach(function(e){e.classList.remove('b-in')})});card.classList.remove('b-st2')}
+ if(on){extra=Math.round(innerHeight*1.0);lay()}
+ else{track.style.height='';track.style.marginBottom='';card.style.transform='';card.style.removeProperty('--svsb-top');G.forEach(function(g){g.els.forEach(function(e){e.classList.remove('b-in')})});card.classList.remove('b-st2')}
  upd()}
 function upd(){tk=false;
  var r=wrap.getBoundingClientRect(),vh=innerHeight;
