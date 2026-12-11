@@ -3680,9 +3680,9 @@ var selB=0;tr.addEventListener('mouseleave',function(){show(selB)});
 var real=tr.querySelector('.svb2-real'),pyr=document.getElementById('pyr'),pHome=pyr&&pyr.parentNode,pNext=pyr&&pyr.nextSibling;
 function pyrMove(on){if(!pyr)return;if(on){if(pyr.parentNode!==real)real.appendChild(pyr)}else if(pyr.parentNode===real){pHome.insertBefore(pyr,pNext&&pNext.parentNode===pHome?pNext:null)}}
 var KEY='znk-svb2-mode',mode='C',tk=false,reduce=matchMedia('(prefers-reduced-motion:reduce)').matches,extra=0,active=false;
-try{var sv=localStorage.getItem(KEY);if(sv==='A'||sv==='B'||sv==='C')mode=sv}catch(e){}
+try{var sv=localStorage.getItem(KEY);if(sv==='A'||sv==='C')mode=sv}catch(e){}
 var sw=document.createElement('div');sw.className='svb2-ab';sw.setAttribute('role','group');sw.setAttribute('aria-label','Comparer les deux versions de la section');
-sw.innerHTML='<button type="button" data-m="A" aria-pressed="false">Version A <small>actuelle</small></button><button type="button" data-m="B" aria-pressed="false">Version B <small>pinned</small></button><button type="button" data-m="C" aria-pressed="false">Version C <small>fusion</small></button>';
+sw.innerHTML='<button type="button" data-m="A" aria-pressed="false">Version A <small>actuelle</small></button><button type="button" data-m="C" aria-pressed="false">Version C <small>fusion</small></button>';
 document.body.appendChild(sw);
 function fits(){card.parentNode.style.display='block';var h=card.offsetHeight;return innerWidth>900&&h+100<=innerHeight&&!reduce}
 function apply(){
