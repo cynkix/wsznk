@@ -3285,6 +3285,10 @@ html[data-theme="dark"]{--bg:#000;--white:#000;--wash:#000}
 html[data-theme="dark"] .clients,html[data-theme="dark"] .contact{background:#000 !important}
 html[data-theme="dark"] .split{background:#000 !important}
 html[data-theme="dark"] .hdr.solid{background:rgba(0,0,0,.92) !important}
+/* dark : le fond animé reste fixe et bien visible ; les sections/cartes noires passent par-dessus */
+html[data-theme="dark"] .zv,html[data-theme="dark"] body.cv-on .zv{opacity:.6}
+html[data-theme="dark"] .mgp-card,html[data-theme="dark"] .svb-card{background:#000 !important;box-shadow:0 0 0 1px rgba(255,255,255,.09),0 24px 60px rgba(0,0,0,.7) !important}
+html[data-theme="dark"] .clients,html[data-theme="dark"] .contact{box-shadow:0 0 0 1px rgba(255,255,255,.07),0 0 60px rgba(0,0,0,.8)}
 </style>
 <style id="m-spl-center">@media(max-width:900px){.spl{min-height:calc(100svh - 76px) !important;justify-content:center}.spl-in{padding:40px 24px 60px !important;text-align:center;width:100%;box-sizing:border-box;display:flex;flex-direction:column;align-items:center}.spl h1,.hx-sub,.hx-pre{margin-left:auto;margin-right:auto;text-align:center}.spl-ctas,.hx-tags{justify-content:center}.spl .hdots{left:50%;transform:translateX(-50%)}.zv canvas{transform:translateY(22vh)}}</style>
 <style id="ct20-ctas">
