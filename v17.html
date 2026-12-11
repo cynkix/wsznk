@@ -4086,7 +4086,7 @@ html[data-theme="dark"] .svs-ab button{color:#B6BBC8}
 .svsB .svs-card .svs-cap li.b-in{opacity:1 !important;transform:none !important}
 /* B : les mots-clés occupent la place des solutions, puis s'effacent pour laisser composer les building blocks */
 @media(min-width:901px){html body .svsB .svs-card .svs-cap{grid-row:2;align-self:start;height:0;overflow:visible;margin:0;position:relative;top:var(--cy,60px);pointer-events:none;transition:top .6s cubic-bezier(.22,.8,.2,1)}html body .svsB .svs-card.b-st2 .svs-cap{--cy:14px}html body .svsB .svs-card .svs-col>*{grid-column:1}html body .svsB .svs-card .svs-h{grid-row:1}html body .svsB .svs-card .svs-lbl{grid-row:3;margin-top:104px}html body .svsB .svs-card .svs-bbs,html body .svsB .svs-card .svs-ofs{grid-row:4}}
-html body .svsB .svs-card .svs-kw{display:grid;grid-template-columns:1fr;justify-items:start;justify-content:start;text-align:left;font-size:clamp(17px,1.5vw,21px);gap:12px 28px;transition:font-size .6s cubic-bezier(.22,.8,.2,1),gap .6s ease}html body .svsB .svs-card.b-st2 .svs-kw{grid-template-columns:auto auto;grid-template-rows:repeat(4,auto);grid-auto-flow:column;font-size:11px;font-weight:500;gap:4px 30px;line-height:1.35}html body .svsB .svs-card.b-st2 .svs-kw li{white-space:nowrap}
+html body .svsB .svs-card .svs-kw{display:grid;grid-template-columns:1fr;justify-items:start;justify-content:start;text-align:left;font-size:clamp(17px,1.5vw,21px);gap:12px 28px;transition:font-size .6s cubic-bezier(.22,.8,.2,1),gap .6s ease}
 html body .svsB .svs-card .svs-cap{justify-self:stretch;width:100%;max-width:none;padding-left:4px}
 html body .sv.v-c .svs.svsB .svs-card .svs-h{height:112px;align-self:start;overflow:visible;font-size:clamp(26px,2.6vw,40px) !important;line-height:1.12;letter-spacing:-.02em;transition:font-size .6s cubic-bezier(.22,.8,.2,1)}
 html body .sv.v-c .svs.svsB .svs-card.b-st2 .svs-h{font-size:clamp(22px,2.2vw,32px) !important}html body .svsB .svs-card.b-st2 .svs-kw li::before{width:5px;height:5px}
@@ -4143,6 +4143,14 @@ html[data-theme="dark"] body .svs-card .svs-mid::after{background-color:#0f1117}
 .svs-sq .qd,.svs-sq .qt{fill:#E2001A}
 html[data-theme="dark"] .svs-sq .q1{fill:#0f1117}html[data-theme="dark"] .svs-sq .q2{stroke:rgba(255,255,255,.2)}
 </style>
+<style id="svs-v38b-css">
+/* V3.8 B : les mots-clés restent grands puis s'effacent (plus de réduction) ; les blocs remontent et prennent la place */
+@media(min-width:901px){
+html body .svsB .svs-card .svs-cap{transition:top .6s cubic-bezier(.22,.8,.2,1),opacity .5s ease}
+html body .svsB .svs-card.b-st2 .svs-cap,html body .svsB .svs-card.b-st2 .svs-cap li,html body .svsB .svs-card.b-st2 .svs-cap li.b-in{opacity:0 !important;visibility:hidden;transition:opacity .45s ease,visibility 0s linear .45s}
+html body .svsB .svs-card.b-st2 .svs-l .svs-lbl,html body .svsB .svs-card.b-st2 .svs-r .svs-lbl,html body .svsB .svs-card.b-st2 .svs-bbs,html body .svsB .svs-card.b-st2 .svs-ofs{translate:0 -52px}
+}
+</style>
 <script id="svs-orb-js">
 (function(){var card=document.querySelector('.svs-card');if(!card||!customElements.get('olyric-shapes')&&!document.querySelector('script[src="olyric-shapes.js"]'))return;
 var wrap=card.closest('.svs'),sq=document.createElement('olyric-shapes');
@@ -4157,8 +4165,8 @@ function frame(){var mv=false;
  var p=reduce?1:clamp((T-tr.top)/extra,0,1);
  var M=card.querySelector('.svs-l .svs-lbl').getBoundingClientRect(),cr=card.getBoundingClientRect();
  if(!shown&&p>=0&&tr.top<=T+2){shown=true;setTimeout(function(){sq.style.opacity=1},reduce?0:2200)}
- var sz=190,rest=(M.top-cr.top)/zz+10,start=h-sz/2-22,q=ease(clamp((p-.1)/.35,0,1));mv=q>0&&q<1;
- var cy=start+(rest-start)*q,k=Math.round(w)+'|'+Math.round(cy)+'|'+(p*50|0);
+ var H=card.querySelector('.svs-l .svs-h').getBoundingClientRect(),big=Math.min(430,w*.32),small=170,rest=((H.top+H.height/2)-cr.top)/zz-18,start=h-big*.3-6,q=ease(clamp((p-.22)/.3,0,1));mv=q>0&&q<1;
+ var sz=big+(small-big)*Math.min(1,q*1.5),cy=start+(rest-start)*q,k=Math.round(w)+'|'+Math.round(cy)+'|'+Math.round(sz);
  if(k!==last){last=k;sq.style.width=sq.style.height=sz+'px';sq.style.left=(w/2-sz/2)+'px';sq.style.top=(cy-sz/2)+'px';}}
  setTimeout(function(){requestAnimationFrame(frame)},mv?0:90)}
 requestAnimationFrame(frame);
@@ -4173,10 +4181,10 @@ var q=function(s){return [].slice.call(card.querySelectorAll(s))};
 var L=card.querySelector('.svs-l'),R=card.querySelector('.svs-r');
 var G=[{els:[].slice.call(L.querySelectorAll('.svs-cap li')),t:-.3},
  {els:[].slice.call(R.querySelectorAll('.svs-cap li')),t:-.22},
- {els:[].slice.call(L.querySelectorAll('.svs-lbl')).concat(q('.svs-bb')),t:.2},
- {els:[].slice.call(R.querySelectorAll('.svs-lbl')).concat(q('.svs-of')),t:.42}];
+ {els:[].slice.call(L.querySelectorAll('.svs-lbl')).concat(q('.svs-bb')),t:.22},
+ {els:[].slice.call(R.querySelectorAll('.svs-lbl')).concat(q('.svs-of')),t:.44}];
 G.forEach(function(g){g.els.forEach(function(e,k){e.style.setProperty('--bd',(k*0.07).toFixed(2)+'s')})});
-var ST2=.10,mode='B',tk=false,reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+var ST2=.22,mode='B',tk=false,reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
 var extra=0,active=false;
 function zf(){card.style.zoom='';var nh=card.offsetHeight;if(innerWidth<=900)return 0;var z=Math.min(1,(innerHeight-104)/nh);return z<.62?0:z}
 function apply(){
