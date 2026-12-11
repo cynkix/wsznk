@@ -4273,6 +4273,12 @@ html.mgp-c .mgp-stage .sqr-f[data-f=m] .sqr-t.on{border-top-color:rgba(120,125,1
 html[data-theme=dark].mgp-c .mgp-stage .sqr-t{background:transparent;border-color:rgba(255,255,255,.2)}
 html[data-theme=dark].mgp-c .mgp-stage .sqr-f[data-f=m] .sqr-l{background:transparent;border-color:rgba(255,255,255,.2)}
 
+.svs-ab{right:10px;bottom:10px;gap:0;padding:2px;box-shadow:0 0 0 1px rgba(11,15,25,.07);background:rgba(255,255,255,.85);opacity:0;transition:opacity .3s ease,transform .25s ease}
+.svs-ab.show{opacity:.38}.svs-ab.show:hover,.svs-ab.show:focus-within{opacity:1}
+.svs-ab button{padding:3px 8px;font-size:10px;font-weight:600}.svs-ab button small{display:none}
+.svs-ab button[aria-pressed=true]{background:#E9EBF0;color:#1B1E27}
+html[data-theme="dark"] .svs-ab{background:rgba(20,22,28,.85);box-shadow:0 0 0 1px rgba(255,255,255,.1)}
+html[data-theme="dark"] .svs-ab button[aria-pressed=true]{background:#2A2E39;color:#fff}
 .mgp-go{position:sticky;top:var(--mgp-gotop,880px);z-index:7;display:flex;width:max-content;margin:10px auto 0;height:40px;min-height:0 !important;padding:0 24px !important;font-size:14px !important;opacity:0;visibility:hidden;transform:translateY(-8px);transition:opacity .5s ease,transform .5s ease,visibility 0s linear .5s;white-space:nowrap}
 .mgp-card.s2 ~ .mgp-go{opacity:1;visibility:visible;transform:none;transition-delay:0s}
 .sqr[data-face=''] .sqr-mid{cursor:pointer}
@@ -4305,7 +4311,7 @@ hs[0].innerHTML=L.innerHTML;hs[1].innerHTML=R.innerHTML;
 sec.querySelector('.mgp-t .svb-t').innerHTML=tt.innerHTML;sec.querySelector('.mgp-t p').textContent=lead?lead.textContent:'';
 function lis(src,dst){[].forEach.call(src.children,function(li,i){var n=document.createElement('li');n.textContent=li.textContent;n.style.setProperty('--i',i);dst.appendChild(n)})}
 lis(kl,sec.querySelector('.mgp-kl'));lis(kr,sec.querySelector('.mgp-kr'));
-var KEY='znk-v17-prop2',mode='B',on=false,busy=false,extra=0,tk=false,T=92;
+var KEY='znk-v17-prop3',mode='C',on=false,busy=false,extra=0,tk=false,T=92;
 try{var sv=localStorage.getItem(KEY);if(sv==='A'||sv==='B'||sv==='C')mode=sv}catch(e){}
 var sw=document.createElement('div');sw.className='svs-ab';sw.setAttribute('role','group');sw.setAttribute('aria-label','Comparer les deux propositions');
 sw.innerHTML='<button type="button" data-m="A" aria-pressed="false">Version A <small>actuelle</small></button><button type="button" data-m="B" aria-pressed="false">Proposition B <small>fusion</small></button><button type="button" data-m="C" aria-pressed="false">Version C <small>contours</small></button>';
