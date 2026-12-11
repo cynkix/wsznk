@@ -1971,8 +1971,13 @@ var T=document.getElementById('bb-track'),n=D.length,cur=-1,mob=function(){retur
 var sel0=sel;sel=function(i,a){if(i===cur)return;cur=i;sel0(i,a)};
 function upd(){if(mob())return;var r=T.getBoundingClientRect(),H=r.height-innerHeight,p=H>0?Math.min(1,Math.max(0,-r.top/H)):0;sel(Math.min(n-1,Math.floor(p*n*.999)),true)}
 var tk=false;addEventListener('scroll',function(){if(!tk){tk=true;requestAnimationFrame(function(){tk=false;upd()})}},{passive:true});addEventListener('resize',function(){cur=-1;upd()});
-L.addEventListener('click',function(e){var li=e.target.closest('.md-it');if(!li)return;var i=+li.dataset.i;if(mob()){sel(i,true);return}var r=T.getBoundingClientRect(),H=r.height-innerHeight;scrollTo({top:r.top+scrollY+H*((i+.5)/n),behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})});
-sel(0,false);upd()})();</script>
+var pnHome=P.parentNode,pnNext=P.nextSibling,open=-1;
+[].forEach.call(L.querySelectorAll('.md-hd'),function(b){b.setAttribute('aria-expanded','false')});
+function bClose(){if(open>=0){var b=L.children[open].querySelector('.md-hd');if(b)b.setAttribute('aria-expanded','false')}[].forEach.call(L.children,function(li){li.classList.remove('on','open')});pnHome.insertBefore(P,pnNext);P.classList.add('md-hid');open=-1;cur=-1}
+function bOpen(i){bClose();open=i;sel(i,true);var li=L.children[i];li.classList.add('open');li.appendChild(P);P.classList.remove('md-hid');var b=li.querySelector('.md-hd');if(b)b.setAttribute('aria-expanded','true')}
+addEventListener('resize',function(){if(mob()){if(open<0)P.classList.add('md-hid')}else if(open>=0||P.classList.contains('md-hid')){bClose();P.classList.remove('md-hid');cur=-1;sel(0,false);upd()}});
+L.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('.md-pn'))return;var li=e.target.closest('.md-it');if(!li)return;var i=+li.dataset.i;if(mob()){if(open===i)bClose();else bOpen(i);return}var r=T.getBoundingClientRect(),H=r.height-innerHeight;scrollTo({top:r.top+scrollY+H*((i+.5)/n),behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})});
+if(mob()){bClose()}else{sel(0,false);upd()}})();</script>
 <section class="md" id="reponses" aria-labelledby="md-t">
 <div class="wrap md-intro"><effect-3d-duo id="md-fx" always static dot count="1" speed="1.4" parallax="0.2" beam="17" aria-hidden="true"></effect-3d-duo><span class="md-eb">Nos approches opérationnelles</span><h2 id="md-t">Une approche opérationnelle qui <em>intègre vos équipes</em> et votre organisation…</h2><p>Du diagnostic flash de 5 jours aux programmes pluriannuels, nos équipes s’intègrent naturellement à votre gouvernance pour accélérer vos livraisons et pérenniser vos compétences.</p></div>
 <div class="md-track" id="md-track"><div class="md-stick"><a class="ost-next md-next" href="#expertises" aria-label="Passer aux expertises"><i>4</i>Expertises <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M8 2v11M3 8.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a><div class="wrap md-grid"><ol class="md-list" id="md-list"></ol><article class="md-pn" id="md-pn" aria-live="polite"><div class="md-ph"><h3 id="md-pt"></h3></div><p class="md-tag" id="md-pg"></p><p class="md-desc" id="md-pp"></p><div class="md-cols"><div><b class="md-cl">Livrables &amp; engagements tangibles</b><ul id="md-pl"></ul></div><div><b class="md-cl">Quand l’activer ?</b><p id="md-pq"></p></div></div><div class="md-scale" aria-hidden="true"><span class="md-sl">Durée<b class="md-sv" id="md-pd">1 à 3 semaines</b></span><div class="md-tr"><i class="md-bar" id="md-bar"></i><span style="left:0%">1 jour</span><span style="left:25.7%">1 sem.</span><span style="left:50.3%">1 mois</span><span style="left:75%">6 mois</span><span style="left:100%">2 ans</span></div></div><div class="md-pf"><div class="md-of" id="md-po"></div><span class="md-gov">Gouvernance Agile · Experts Seniors Zenika</span><a class="md-cta" href="#contact">Parlons-en<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></article></div></div></div>
@@ -2671,7 +2676,7 @@ html:not([data-theme="dark"]) .od-p span{color:#0b0f19}
 html:not([data-theme="dark"]) .wb text{fill:#3a4152 !important}
 html:not([data-theme="dark"]) .wb.on text{fill:#ee2238 !important}
 </style>
-<nav class="tabs" id="otabs" aria-label="Repère de la page" hidden><button type="button" data-t="offres-pile" class="on"><i>1</i>Offres</button><span aria-hidden="true"></span><button type="button" data-t="blocks"><i>2</i>Building blocks</button><span aria-hidden="true"></span><button type="button" data-t="reponses"><i>3</i>Méthodes</button><span aria-hidden="true"></span><button type="button" data-t="expertises"><i>4</i>Expertises</button></nav>
+<nav class="tabs" id="otabs" aria-label="Repère de la page" hidden><button type="button" data-t="offres-pile" class="on"><i>1</i><b class="tt">Offres</b></button><span aria-hidden="true"></span><button type="button" data-t="blocks"><i>2</i><b class="tt">Building blocks</b></button><span aria-hidden="true"></span><button type="button" data-t="reponses"><i>3</i><b class="tt">Méthodes</b></button><span aria-hidden="true"></span><button type="button" data-t="expertises"><i>4</i><b class="tt">Expertises</b></button></nav>
 <style id="bb-gap-css">@media(min-width:901px){#bb-track{margin-top:-104px}}</style>
 <style id="ost-dial-card">html:not([data-theme="dark"]) .ost-dial{background:#fff !important;border:1px solid #E5E7EB !important;border-radius:32px !important;box-shadow:0 18px 50px rgba(11,15,25,.07) !important}html[data-theme="dark"] .ost-dial{background:rgba(255,255,255,.04) !important;border:1px solid rgba(255,255,255,.12) !important;border-radius:32px !important;box-shadow:none !important}</style>
 <style id="ost-nolabel">.ost-t small{display:none !important}</style>
@@ -2690,7 +2695,15 @@ html:not([data-theme="dark"]) .wb.on text{fill:#ee2238 !important}
 .tabs button:focus-visible{outline:2px solid #EE2238;outline-offset:2px}
 html[data-theme="dark"] .tabs{background:rgba(18,21,27,.82);border-color:rgba(255,255,255,.14);box-shadow:0 8px 24px rgba(0,0,0,.45)}
 html[data-theme="dark"] .tabs button{color:#aab4c6}html[data-theme="dark"] .tabs button.on{color:#fff}
-@media(max-width:700px){.tabs{top:70px}.tabs button{padding:7px 13px 7px 7px;font-size:13px}}
+@media(max-width:700px){
+ .tabs{top:auto;bottom:calc(10px + env(safe-area-inset-bottom,0px));left:10px;right:10px;width:auto;gap:2px;padding:5px;transform:translateY(160%);z-index:60;box-shadow:0 12px 32px rgba(11,15,25,.24)}
+ .tabs.vis{transform:none}
+ .tabs span{display:none}
+ .tabs button{flex:1 1 0;min-width:0;justify-content:center;gap:0;padding:8px 4px;font-size:13px}
+ .tabs button .tt{display:none;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+ .tabs button.on{flex:2.8 1 0;gap:8px;padding:8px 10px}
+ .tabs button.on .tt{display:inline}
+}
 @media(prefers-reduced-motion:reduce){.tabs{transition:none}}
 </style>
 <script>(function(){var n=document.getElementById('otabs'),A=document.getElementById('ost-track'),B=document.getElementById('reponses'),O=document.getElementById('offres');if(!n||!A||!B)return;var bt=[].slice.call(n.querySelectorAll('button'));

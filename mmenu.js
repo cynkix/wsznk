@@ -34,6 +34,12 @@
     '.mm-foot{margin-top:auto;display:flex;flex-wrap:wrap;gap:10px;padding:28px 20px calc(24px + env(safe-area-inset-bottom,0px))}' +
     '.mm-foot button,.mm-foot select{font:600 14px var(--display,inherit);color:inherit;background:transparent;border:1.5px solid rgba(11,15,25,.14);border-radius:999px;padding:11px 16px;cursor:pointer}' +
     '.mm-foot select{max-width:100%;appearance:auto}' +
+    '.mm{height:100vh;height:100dvh;bottom:auto}' +
+    '.mm-foot{flex-wrap:nowrap;align-items:center;gap:12px;padding:28px 20px calc(72px + env(safe-area-inset-bottom,0px))}' +
+    '.mm-foot .mm-thm{flex:none;display:inline-flex;align-items:center;justify-content:center;width:48px;height:48px;padding:0;border-radius:50%}' +
+    '.mm-foot .mm-thm svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}' +
+    '.mm-foot .mm-thm .i-sun{display:none}html[data-theme="dark"] .mm-foot .mm-thm .i-sun{display:block}html[data-theme="dark"] .mm-foot .mm-thm .i-moon{display:none}' +
+    '.mm-foot select{flex:1 1 auto;min-width:0;height:48px;padding:0 14px;font-size:14px}' +
     'html[data-theme="dark"] .mm-bt{background:#1B1E26;color:#fff;border-color:rgba(255,255,255,.18)}' +
     'html[data-theme="dark"] .mm{background:#0E1015;color:#fff}' +
     'html[data-theme="dark"] .mm .logo{color:#fff}' +
@@ -115,8 +121,10 @@
       var tb = document.createElement('button');
       tb.type = 'button';
       var lab = function () { return document.documentElement.getAttribute('data-theme') === 'dark' ? 'Passer en mode clair' : 'Passer en mode sombre'; };
-      tb.textContent = lab();
-      tb.addEventListener('click', function () { thm.click(); setTimeout(function () { tb.textContent = lab(); }, 60); });
+      tb.className = 'mm-thm';
+      tb.innerHTML = '<svg class="i-moon" viewBox="0 0 20 20" aria-hidden="true"><path d="M16.5 12.2A7 7 0 0 1 7.8 3.5a7 7 0 1 0 8.7 8.7z"/></svg><svg class="i-sun" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.6"/><path d="M10 1.8v2M10 16.2v2M1.8 10h2M16.2 10h2M4.2 4.2l1.4 1.4M14.4 14.4l1.4 1.4M4.2 15.8l1.4-1.4M14.4 5.6l1.4-1.4"/></svg>';
+      tb.setAttribute('aria-label', lab());
+      tb.addEventListener('click', function () { thm.click(); setTimeout(function () { tb.setAttribute('aria-label', lab()); }, 60); });
       foot.appendChild(tb);
     }
     var vp = document.getElementById('vpick');
