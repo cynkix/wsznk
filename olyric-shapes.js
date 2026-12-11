@@ -58,7 +58,17 @@
       this.style.display = 'block';
       if (!this.style.position) this.style.position = 'absolute';
       if (!this.style.inset) this.style.inset = '0';
-      if (this._started) return;
+      if (this._started) {
+        // élément déplacé dans le DOM : disconnectedCallback a arrêté la boucle, on la relance
+        if (this._loop && !this._reduce) {
+          cancelAnimationFrame(this._raf);
+          this._last = performance.now();
+          this._raf = requestAnimationFrame(this._loop);
+          if (this._onMove) window.addEventListener('pointermove', this._onMove, { passive: true });
+          if (this._ro) { this._ro.observe(this); this._resize(); }
+        }
+        return;
+      }
       this._started = true;
       const want = (this.getAttribute('shapes') || 'cercle,carré,triangle').split(',').map((s) => s.trim());
       this._S = want.map((n) => SHAPES.find((s) => s.name === n)).filter(Boolean);
@@ -124,6 +134,7 @@
         this._last = now; this._time += dt;
         this._tick(this._time, dt);
       };
+      this._loop = loop; this._reduce = reduce;
       this._vis = true;
       if ('IntersectionObserver' in window) {
         this._io = new IntersectionObserver((es) => { this._vis = es[es.length - 1].isIntersecting; });

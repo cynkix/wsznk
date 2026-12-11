@@ -3852,4 +3852,18 @@ apply();
 .fz-all:hover{filter:brightness(1.07)}
 .fz-all:focus-visible{outline:2px solid #E2001A;outline-offset:2px}
 </style>
+<style id="sv-skip-css">
+.sv-skip{position:fixed;left:50%;bottom:14px;z-index:55;transform:translate(-50%,12px);opacity:0;pointer-events:none;transition:opacity .35s ease,transform .35s ease;padding:11px 22px;font-size:14px}
+.sv-skip.show{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+@media(max-width:900px){.sv-skip{display:none}}
+</style>
+<a class="zx-btn zx-dn sv-skip" id="sv-skip" href="#culture" aria-label="Passer la section et aller à la suite">Suite<svg class="zx-ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
+<script id="sv-skip-js">
+(function(){var b=document.getElementById('sv-skip'),sec=document.getElementById('sequence'),nx=document.getElementById('culture');if(!b||!sec||!nx)return;
+var tk=false;function upd(){tk=false;var r=sec.getBoundingClientRect(),vh=innerHeight;var on=sec.offsetHeight>vh*1.4&&r.top<vh*.35&&r.bottom>vh*.85&&innerWidth>900;b.classList.toggle('show',on)}
+function rq(){if(!tk){tk=true;requestAnimationFrame(upd)}}
+addEventListener('scroll',rq,{passive:true});addEventListener('resize',rq);upd();
+b.addEventListener('click',function(e){e.preventDefault();var y=nx.getBoundingClientRect().top+scrollY-76;var rm=matchMedia('(prefers-reduced-motion:reduce)').matches;scrollTo({top:Math.max(0,y),behavior:rm?'auto':'smooth'})});
+})();
+</script>
 </body></html>
