@@ -3509,8 +3509,8 @@ var cd=document.getElementById('pyr-cd'),gs=[],ls=[].slice.call(root.querySelect
 function card(i){var f=i>=4,ch=REL[i].map(function(j){return '<span>'+esc(T[j][0])+'</span>'}).join('');
  return '<p class="pyr-ey">'+(f?'Building block':'Offre métier')+'</p><h4>'+esc(T[i][0])+'</h4><p class="d">'+esc(T[i][1])+'</p><div class="pyr-ch"><b>'+(f?'Mobilisé dans nos offres métier':'S’appuie sur ces building blocks')+'</b>'+ch+'</div><a class="pyr-go" href="v12-offres-full.html#offre-'+(ORD[i]+1)+'">Voir le détail de l’offre<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>'}
 function set(i,quick){if(i===cur)return;cur=i;
- gs.forEach(function(e,k){var t=e.firstChild;t.classList.toggle('cur',k===i);t.classList.toggle('rel',REL[i].indexOf(k)>-1)});
- ls.forEach(function(e,k){e.classList.toggle('cur',k===i);e.classList.toggle('rel',REL[i].indexOf(k)>-1)});
+ gs.forEach(function(e,k){var t=e.firstChild;t.classList.toggle('cur',k===i)});
+ ls.forEach(function(e,k){e.classList.toggle('cur',k===i)});
  if(quick||rm){cd.innerHTML=card(i);return}
  cd.classList.add('pyr-sw');setTimeout(function(){cd.innerHTML=card(cur);cd.classList.remove('pyr-sw')},180)}
 function user(i){auto=false;clearInterval(tm);set(i)}
@@ -3648,6 +3648,7 @@ html[data-theme="dark"] .svb2-tags li{color:#E8ECF4}
 @media(max-width:900px){.svb2-ab{display:none}}
 </style>
 <style id="svb2-rep-css">.svb2-rep{position:absolute;right:16px;top:50%;transform:translateY(-50%);display:none;flex-direction:column;gap:10px;z-index:4;pointer-events:none}.svb2-on .svb2-rep{display:flex}.svb2-rep i{width:7px;height:7px;border-radius:50%;background:#D5D8E0;transition:background .3s ease,transform .3s ease}.svb2-rep i.on{background:#8B92A3;transform:scale(1.25)}html[data-theme="dark"] .svb2-rep i{background:#3A3F4C}html[data-theme="dark"] .svb2-rep i.on{background:#8B92A3}@media(max-width:900px){.svb2-rep{display:none !important}}</style>
+<style id="svb2-nodep">/* accueil : on n'affiche pas les dépendances (briques liées en rouge, « S'appuie sur… ») */.pyr-cd .pyr-ch,.svb2-dt>div:last-child{display:none !important}.svb2-dt{grid-template-columns:1fr}</style>
 <script id="svb2-js">
 (function(){
 var wrap=document.querySelector('.svb.svc');if(!wrap||innerWidth<0)return;
@@ -3675,7 +3676,7 @@ ws.forEach(function(w,i){var k=+w.getAttribute('data-k');w.style.setProperty('--
 var L0=[].slice.call(wrap.querySelectorAll('.sv-offs')),DB=L0[0]?[].slice.call(L0[0].querySelectorAll('li')):[],DO=L0[1]?[].slice.call(L0[1].querySelectorAll('li')):[];
 function dsc(k){var li=k<4?DO[k]:DB[k-4];return li&&li.querySelector('span')?li.querySelector('span').textContent:''}
 var dn=tr.querySelector('.svb2-dn'),dd=tr.querySelector('.svb2-dd'),dr=tr.querySelector('.svb2-dr');
-function show(i){ws.forEach(function(w){var k=+w.getAttribute('data-k');w.classList.toggle('cur',k===i);w.classList.toggle('rel',REL[i].indexOf(k)>-1)});
+function show(i){ws.forEach(function(w){var k=+w.getAttribute('data-k');w.classList.toggle('cur',k===i)});
  dn.textContent=(i+1)+' · '+T[i];dd.textContent=dsc(i);dr.textContent=REL[i].map(function(j){return (j+1)+' · '+T[j]}).join('  ·  ')}
 show(0);
 ws.forEach(function(w){var k=+w.getAttribute('data-k');w.addEventListener('mouseenter',function(){show(k)});w.addEventListener('focusin',function(){show(k)})});
@@ -3708,6 +3709,8 @@ ws.forEach(function(w){w.style.cursor='pointer';w.addEventListener('click',funct
 addEventListener('scroll',rq,{passive:true});addEventListener('resize',apply);
 /* remesure une fois les polices chargées : sinon l'espace sous la matrice est calculé trop court */
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){apply()});addEventListener('load',function(){setTimeout(apply,250)});
+/* « Découvrir Zenika » : arrive exactement sur le premier point du scroll (étape 1) */
+[].forEach.call(document.querySelectorAll('a[href="#sequence"]'),function(l){l.addEventListener('click',function(e){if(!active)return;e.preventDefault();e.stopImmediatePropagation();var T0=parseFloat(getComputedStyle(card).top)||92,t=tr.getBoundingClientRect();mgGo=Math.round(t.top+scrollY-T0);mgBusyT=Date.now()+1800;scrollTo({top:mgGo,behavior:'smooth'})},true)});
 /* magnétisme léger : à l'arrêt du scroll, le module se cale sur la mise en page la plus proche (étape 1, étape 2, puis chaque brique) */
 var mgT=0,mgY=scrollY,mgDir=1,mgTouch=false,mgGo=null,mgBusyT=0;['wheel','touchstart','keydown','mousedown'].forEach(function(e){addEventListener(e,function(){mgGo=null},{passive:true})});
 addEventListener('touchstart',function(){mgTouch=true},{passive:true});addEventListener('touchend',function(){mgTouch=false;mgArm()},{passive:true});addEventListener('touchcancel',function(){mgTouch=false;mgArm()},{passive:true});
