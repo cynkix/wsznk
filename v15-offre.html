@@ -273,6 +273,10 @@ html[data-theme="dark"] .lb-i.cur{background:var(--grad)}
 @media(max-width:1000px){.of6-x2{grid-template-columns:1fr}.of6 .of6-x2>.of6-blk+.of6-blk{margin-top:24px}.of6-lay{grid-template-columns:1fr}.ln,.of6[data-v="b"] .ln{position:static;max-height:none;overflow:visible;padding:0;margin:0}.of6-win{display:none}.of6-cards,.of6-cols{grid-template-columns:1fr}.of6-nav a{max-width:48%}.ln-card .of6-ph{padding:20px}
  .of6[data-v="b"] .lb-tabs{top:70px;justify-content:flex-start;overflow-x:auto;margin-left:-6px;margin-right:-6px;padding:4px 6px;scrollbar-width:none}.lb-tabs::-webkit-scrollbar{display:none}.lb-tab{font-size:13.5px;padding-right:13px}}
 </style>
+<style id="of6-narrow-nav">
+/* V3.6 offre : menu de gauche resserre (titres sur 2 lignes), plus de place pour la colonne contenu */
+@media(min-width:901px){.of6-lay{grid-template-columns:minmax(240px,310px) minmax(0,1fr) !important;gap:clamp(24px,3vw,44px) !important}}
+</style>
 </head><body>
 <title>Offres · Zenika.com Prototype</title>
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -1975,6 +1979,7 @@ html[data-theme="dark"] .tl20-top{background:rgba(14,16,21,.8)}
 <div class="hact"><label class="vpick" title="Version du prototype"><span class="vcur" aria-hidden="true">V3.6 · Pyramide concept</span><select id="vpick" aria-label="Version du prototype">
 <option value="home">Accueil · toutes les versions</option>
 <optgroup label="Déclinaisons de la V3">
+<option value="v17">V3.8 · Square Concept</option>
 <option value="v15" selected>V3.6 · Pyramide concept</option>
 <option value="v16">V3.7 · Flow compo</option>
 <option value="v14">V3.5 · Système coordonné</option>
@@ -2147,7 +2152,7 @@ html[data-theme="dark"] .tl20-top{background:rgba(14,16,21,.8)}
   window.zkTop=top;
 })();
 (function(){var sel=document.getElementById('vpick');if(!sel)return;
-var files={home:'index.html#home',v11:'v11.html',v10:'v10.html',v9:'v9.html',v7:'v7.html',v12:'v12.html',v13:'v13.html',v14:'v14.html',v15:'v15.html',v16:'v16.html',v8:'v8.html',v3:'v3.html',v4:'v4.html',v6:'v6.html',v1:'v1.html',v2:'v2.html',voffres:'v1-solutions-archive.html',vopy:'v1-offres-pyramide.html',vo2:'v1-offres-v2.html'};
+var files={home:'index.html#home',v11:'v11.html',v10:'v10.html',v9:'v9.html',v7:'v7.html',v12:'v12.html',v13:'v13.html',v14:'v14.html',v15:'v15.html',v17:'v17.html',v16:'v16.html',v8:'v8.html',v3:'v3.html',v4:'v4.html',v6:'v6.html',v1:'v1.html',v2:'v2.html',voffres:'v1-solutions-archive.html',vopy:'v1-offres-pyramide.html',vo2:'v1-offres-v2.html'};
 sel.addEventListener('change',function(){var id=sel.value;
   if(window.zkTop)window.zkTop();
   try{if(window.parent!==window&&typeof window.parent.zkShow==='function'){window.parent.zkShow(id);return;}}catch(e){}

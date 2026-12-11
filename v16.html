@@ -1874,6 +1874,7 @@ html[data-theme="dark"] .tl20-top{background:rgba(14,16,21,.8)}
 <div class="hact"><label class="vpick" title="Version du prototype"><span class="vcur" aria-hidden="true">V3.7 · Flow compo</span><select id="vpick" aria-label="Version du prototype">
 <option value="home">Accueil · toutes les versions</option>
 <optgroup label="Déclinaisons de la V3">
+<option value="v17">V3.8 · Square Concept</option>
 <option value="v15">V3.6 · Pyramide concept</option>
 <option value="v16" selected>V3.7 · Flow compo</option>
 <option value="v14">V3.5 · Système coordonné</option>
@@ -2162,7 +2163,7 @@ html[data-theme="dark"] .tl20-top{background:rgba(14,16,21,.8)}
   window.zkTop=top;
 })();
 (function(){var sel=document.getElementById('vpick');if(!sel)return;
-var files={home:'index.html#home',v11:'v11.html',v10:'v10.html',v9:'v9.html',v7:'v7.html',v12:'v12.html',v13:'v13.html',v14:'v14.html',v15:'v15.html',v16:'v16.html',v8:'v8.html',v3:'v3.html',v4:'v4.html',v6:'v6.html',v1:'v1.html',v2:'v2.html',voffres:'v1-solutions-archive.html',vopy:'v1-offres-pyramide.html',vo2:'v1-offres-v2.html'};
+var files={home:'index.html#home',v11:'v11.html',v10:'v10.html',v9:'v9.html',v7:'v7.html',v12:'v12.html',v13:'v13.html',v14:'v14.html',v15:'v15.html',v17:'v17.html',v16:'v16.html',v8:'v8.html',v3:'v3.html',v4:'v4.html',v6:'v6.html',v1:'v1.html',v2:'v2.html',voffres:'v1-solutions-archive.html',vopy:'v1-offres-pyramide.html',vo2:'v1-offres-v2.html'};
 sel.addEventListener('change',function(){var id=sel.value;
   if(window.zkTop)window.zkTop();
   try{if(window.parent!==window&&typeof window.parent.zkShow==='function'){window.parent.zkShow(id);return;}}catch(e){}
@@ -3688,4 +3689,167 @@ lab('cmp-a',A.map(function(a){return a.t}));lab('cmp-m',MS);lab('cmp-x',X);
 function go(k){k.classList.add('go')}
 if(!('IntersectionObserver' in window)){[].forEach.call(L,go);return}
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){go(e.target);io.unobserve(e.target)}})},{threshold:.35});[].forEach.call(L,function(k){io.observe(k)})})();</script>
+<style id="fz-css">
+/* V3.7 B : section fusionnée. mots-clés → méthodes & solutions | enjeux (avec leurs interactions) → approches opérationnelles et expertises */
+.fz-track{display:none;position:relative}
+.fz-on .fz-track{display:block}
+.fz-on .fz-a{display:none !important}
+.fz-card{position:sticky;top:var(--fz-top,92px);padding:clamp(28px,3vw,44px) clamp(24px,4vw,56px) !important;text-align:left !important}
+.fz-hd{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,64px)}
+.fz-hd h3{margin:0;font-family:var(--display,Montserrat),sans-serif;font-weight:700;font-size:clamp(22px,2.4vw,36px);line-height:1.15;letter-spacing:-.015em;color:var(--ink,#0B0C10);white-space:nowrap;text-align:left}
+.fz-hd h3 em{font-style:normal;color:#E2001A;background:none;-webkit-text-fill-color:currentColor}
+.fz-st{position:relative;margin-top:clamp(24px,2.6vw,38px);height:var(--fz-sh,300px)}
+.fz-tags,.fz-mx,.fz-bt{position:absolute;left:0;right:0;top:0}
+.fz-tags{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,64px);align-content:start;transition:transform .7s cubic-bezier(.22,.8,.2,1),opacity .5s ease;z-index:1}
+.fz-k{margin:0 0 clamp(14px,1.4vw,22px);font:700 13px var(--display,inherit);letter-spacing:.16em;text-transform:uppercase;color:var(--ink,#0B0C10)}
+.fz-tags ul{list-style:none;margin:0;padding:0;display:grid;gap:clamp(11px,1.1vw,16px)}
+.fz-tags li{position:relative;padding-left:28px;font-size:clamp(15px,1.25vw,18px);line-height:1.3;color:var(--ink,#0B0C10);font-weight:600;opacity:0;transform:translateY(12px)}
+.fz-tags li::before{content:"✓";position:absolute;left:0;top:.08em;width:19px;height:19px;border-radius:50%;border:1.5px solid #E2001A;box-sizing:border-box;color:transparent;font:700 11px/16px var(--display,inherit);text-align:center}
+.fz-tags li::after{content:"";position:absolute;left:28px;right:0;bottom:-5px;height:2px;background:#E2001A;transform:scaleX(0);transform-origin:left;opacity:0}
+.fz-go .fz-tags li{animation:fzli .55s cubic-bezier(.22,.8,.2,1) forwards;animation-delay:calc(var(--i)*.22s)}
+.fz-go .fz-tags li::after{animation:fzul 1s ease forwards;animation-delay:calc(var(--i)*.22s + .35s)}
+.fz-go .fz-tags li::before{animation:fzck .35s ease forwards;animation-delay:calc(var(--i)*.22s + 1s)}
+@keyframes fzli{to{opacity:1;transform:none}}
+@keyframes fzul{0%{transform:scaleX(0);opacity:1}55%{transform:scaleX(1);opacity:1}100%{transform:scaleX(1);opacity:0}}
+@keyframes fzck{to{background:#E2001A;color:#fff}}
+.fz-s2 .fz-tags{transform:translateY(var(--fz-ty,300px))}
+.fz-s2 .fz-k{font-size:10.5px;margin-bottom:8px}
+.fz-s2 .fz-tags ul{grid-template-columns:1fr 1fr;gap:4px 18px}
+.fz-s2 .fz-tags li{font-size:11.5px;font-weight:500;padding-left:15px;white-space:nowrap}
+.fz-s2 .fz-tags li::before{width:11px;height:11px;top:.15em;font-size:7px;line-height:8px}
+.fz-s2 .fz-tags li::after{display:none}
+.fz-s3 .fz-tags{opacity:0;pointer-events:none}
+.fz-mx{display:grid;grid-template-columns:1fr 1fr;gap:clamp(90px,10vw,150px);align-items:start;opacity:0;transform:translateY(-26px);pointer-events:none;transition:opacity .55s ease,transform .7s cubic-bezier(.22,.8,.2,1);z-index:2}
+.fz-s2 .fz-mx{opacity:1;transform:none;pointer-events:auto}
+.fz-pn{border-radius:20px;padding:12px 12px 12px}
+.fz-so{background:#14171F}
+.fz-lt{background:#F1F2F6;box-shadow:inset 0 0 0 1px #E2E5EC}
+.fz-gh{margin:2px 6px 10px;font:700 11px var(--display,inherit);letter-spacing:.14em;text-transform:uppercase;color:#fff}
+.fz-gh small{font:500 11px var(--body,inherit);letter-spacing:.02em;text-transform:none;opacity:.7;margin-left:6px}
+.fz-lt .fz-gh{color:#E2001A}.fz-lt .fz-gh small{color:#5B6475;opacity:1}
+.fz-ul{list-style:none;margin:0;padding:0;display:grid;gap:8px;height:244px;grid-auto-rows:1fr}
+.fz-ul li{display:flex;min-height:0}
+.fz-t{all:unset;box-sizing:border-box;width:100%;cursor:pointer;display:flex;align-items:center;padding:0 14px;border-radius:12px;font:600 clamp(12.5px,1vw,14px)/1.25 var(--display,inherit);transition:background .25s,box-shadow .25s,color .25s;opacity:0;transform:translateY(14px);transition-property:background,box-shadow,color,opacity,transform}
+.fz-so .fz-t{background:#232A3B;color:#fff}
+.fz-lt .fz-t{background:#fff;color:#0B0F19;box-shadow:inset 0 0 0 1.5px #D5D9E1}
+.fz-s2 .fz-t{opacity:1;transform:none;transition-delay:var(--bd,0s),var(--bd,0s),0s,var(--bd,0s),var(--bd,0s)}
+.fz-t:focus-visible{outline:2px solid #E2001A;outline-offset:2px}
+.fz-t.rel{box-shadow:inset 0 0 0 2px #E2001A !important}
+.fz-t.cur{background:#E2001A !important;color:#fff !important;box-shadow:none !important}
+.fz-ed{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;overflow:visible;z-index:3}
+.fz-ed path{fill:none;stroke:#E2001A;stroke-opacity:.38;stroke-width:1.4;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1s ease,stroke-opacity .25s,stroke-width .25s}
+.fz-s2 .fz-ed path{stroke-dashoffset:0;transition-delay:calc(.9s + var(--k)*.07s),0s,0s}
+.fz-ed.has path{stroke-opacity:.12}
+.fz-ed.has path.on{stroke-opacity:1;stroke-width:2.6}
+.fz-bt{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,64px);opacity:0;transform:translateY(14px);pointer-events:none;transition:opacity .5s ease .3s,transform .6s cubic-bezier(.22,.8,.2,1) .3s;top:var(--fz-ty,300px)}
+.fz-s3 .fz-bt{opacity:1;transform:none;pointer-events:auto}
+.fz-bt .fz-k{margin-bottom:10px;font-size:11px;color:#6B7183}
+.fz-bt ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:7px}
+.fz-bt li{display:flex;align-items:center;gap:8px;min-height:32px;padding:5px 12px;border-radius:11px;border:1px solid rgba(11,15,25,.14);background:#fff;color:#0B0F19;font:600 12px/1.25 var(--display,inherit)}
+.fz-bt li::before{content:"";flex:none;width:6px;height:6px;background:#E2001A;border-radius:2px}
+.fz-bt .fz-ex li::before{border-radius:50%}
+.fz-ab{position:fixed;right:18px;bottom:18px;z-index:60;display:flex;gap:2px;padding:4px;border-radius:999px;background:#fff;box-shadow:0 8px 28px rgba(11,15,25,.16),0 0 0 1px rgba(11,15,25,.08);font-family:var(--display,Montserrat),sans-serif;opacity:0;transform:translateY(10px);pointer-events:none;transition:opacity .25s ease,transform .25s ease}
+.fz-ab.show{opacity:1;transform:none;pointer-events:auto}
+.fz-ab button{all:unset;cursor:pointer;padding:8px 14px;border-radius:999px;font-size:12px;font-weight:700;color:#5B6070;display:flex;gap:6px;align-items:center}
+.fz-ab button small{font-size:11px;font-weight:600;opacity:.8}
+.fz-ab button[aria-pressed=true]{background:linear-gradient(135deg,#EE2238,#BF1D67);color:#fff}
+.fz-ab button:focus-visible{outline:2px solid #E2001A;outline-offset:2px}
+html[data-theme="dark"] .fz-ab{background:#14161C;box-shadow:0 8px 28px rgba(0,0,0,.5),0 0 0 1px rgba(255,255,255,.12)}
+html[data-theme="dark"] .fz-ab button{color:#B6BBC8}
+html[data-theme="dark"] .fz-hd h3,html[data-theme="dark"] .fz-k,html[data-theme="dark"] .fz-tags li{color:#fff}
+html[data-theme="dark"] .fz-lt{background:#0E1017;box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)}
+html[data-theme="dark"] .fz-lt .fz-t{background:#232A3B;color:#fff;box-shadow:none}
+html[data-theme="dark"] .fz-so{background:#0B0C10}
+html[data-theme="dark"] .fz-lt .fz-gh small{color:#9AA4B8}
+html[data-theme="dark"] .fz-bt li{background:#161A24;border-color:rgba(255,255,255,.16);color:#fff}
+html[data-theme="dark"] .fz-bt .fz-k{color:#9AA4B8}
+@media(max-width:900px){.fz-ab{display:none}}
+</style>
+<script id="fz-js">
+(function(){
+var wrap=document.querySelector('.svb.svc');if(!wrap)return;
+var cards=[].slice.call(wrap.querySelectorAll('.svb-card'));
+var a=cards.filter(function(c){return !c.classList.contains('svc-off')&&c.textContent.indexOf('Nous maîtrisons')>-1})[0],off=wrap.querySelector('.svc-off');if(!a||!off)return;
+a.classList.add('fz-a');off.classList.add('fz-a');
+var esc=function(t){return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;')};
+var CONST=['Données fragmentées','Architecture mille-feuilles','Silos organisationnels','Transformation permanente','Complexité croissante','Pression sur les coûts','Systèmes legacy'];
+var IMP=['Alignement avec la stratégie d’entreprise','Sécurité, conformité, durabilité','Pertinence des logiciels pour les métiers','Bénéfices tangibles de l’IA','Réduction du time-to-market','Innovation continue'];
+var BB=['AI-augmented SDLC','Product Strategy & Discovery','Lean Strike Teams','Platform Engineering','Performance-driven Delivery'];
+var OF=['AI for Business Performance','Data to Business Value','Cloud Forge – from Strategy to Value','Revalorisation du Legacy'];
+var AP=['Diagnostic flash & audit 360°','Cadrage','Solution clés en mains','Régie & renfort','Centre de services','Expertise ponctuelle & coaching','Programmes de transformation'];
+var EX=['Agentic systems','Architectures modernes','Software Excellence','Data & IA','Infrastructures & Cloud','Product design & management','Delivery Management','Organisations, conduite du changement'];
+var R=[[0,2],[1],[0,2],[1,3],[3]]; /* building block -> offres */
+var li=function(x,i){return '<li style="--i:'+i+'">'+esc(x)+'</li>'};
+var tr=document.createElement('div');tr.className='fz-track';
+tr.innerHTML='<div class="svb-card fz-card"><div class="fz-hd"><h3><em>Nous maîtrisons<br>la complexité</em> des SI<br>et des organisations…</h3><h3>… pour traduire vos<br>investissements IT en<br><em>valeur métier mesurable.</em></h3></div><div class="fz-st">'
++'<div class="fz-tags"><div><p class="fz-k">Le constat</p><ul>'+CONST.map(li).join('')+'</ul></div><div><p class="fz-k">6 impacts concrets</p><ul>'+IMP.map(li).join('')+'</ul></div></div>'
++'<div class="fz-mx"><div class="fz-pn fz-so"><p class="fz-gh">Méthodes &amp; solutions<small>building blocks</small></p><ul class="fz-ul">'+BB.map(function(x,i){return '<li><a class="fz-t" href="v16-offres.html#offre-'+(i+1)+'" data-s="b" data-i="'+i+'" style="--bd:'+(i*.07).toFixed(2)+'s">'+esc(x)+'</a></li>'}).join('')+'</ul></div>'
++'<div class="fz-pn fz-lt"><p class="fz-gh">Votre enjeu<small>offres métier</small></p><ul class="fz-ul">'+OF.map(function(x,i){return '<li><a class="fz-t" href="v16-offres.html#offre-'+(i+6)+'" data-s="o" data-i="'+i+'" style="--bd:'+(.12+i*.07).toFixed(2)+'s">'+esc(x)+'</a></li>'}).join('')+'</ul></div><svg class="fz-ed" aria-hidden="true"></svg></div>'
++'<div class="fz-bt"><div><p class="fz-k">Approches opérationnelles</p><ul>'+AP.map(function(x,i){return '<li><a href="v16-offres.html#modele-'+(i+1)+'">'+esc(x)+'</a></li>'}).join('')+'</ul></div><div><p class="fz-k">Expertises</p><ul class="fz-ex">'+EX.map(function(x,i){return '<li><a href="v16-offres.html#expertise-'+(i+1)+'">'+esc(x)+'</a></li>'}).join('')+'</ul></div></div></div>'+'<a class="fz-all" href="v16-offres.html">Voir toutes les offres <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>'
++'</div>';
+a.parentNode.insertBefore(tr,a);
+var card=tr.firstChild,mx=tr.querySelector('.fz-mx'),svg=tr.querySelector('.fz-ed'),T={b:[],o:[]};
+[].forEach.call(tr.querySelectorAll('.fz-t'),function(b){T[b.dataset.s][+b.dataset.i]=b});
+var paths=[];
+function draw(){var r0=mx.getBoundingClientRect();svg.innerHTML='';paths=[];var k=0;
+ R.forEach(function(os,bi){os.forEach(function(oi){var A=T.b[bi].getBoundingClientRect(),B=T.o[oi].getBoundingClientRect();
+  var x1=A.right-r0.left,y1=A.top+A.height/2-r0.top,x2=B.left-r0.left,y2=B.top+B.height/2-r0.top,dx=(x2-x1)*.5;
+  var p=document.createElementNS('http://www.w3.org/2000/svg','path');p.setAttribute('d','M'+x1+','+y1+' C'+(x1+dx)+','+y1+' '+(x2-dx)+','+y2+' '+x2+','+y2);p.setAttribute('pathLength','1');p.style.setProperty('--k',k++);p.dataset.b=bi;p.dataset.o=oi;svg.appendChild(p);paths.push(p)})})}
+function hi(s,i){svg.classList.add('has');[].forEach.call(tr.querySelectorAll('.fz-t'),function(t){t.classList.remove('cur','rel')});T[s][i].classList.add('cur');
+ paths.forEach(function(p){var on=s==='b'?+p.dataset.b===i:+p.dataset.o===i;p.classList.toggle('on',on);if(on){var o=T[s==='b'?'o':'b'][s==='b'?+p.dataset.o:+p.dataset.b];o.classList.add('rel')}})}
+function lo(){svg.classList.remove('has');paths.forEach(function(p){p.classList.remove('on')});[].forEach.call(tr.querySelectorAll('.fz-t'),function(t){t.classList.remove('cur','rel')})}
+[].forEach.call(tr.querySelectorAll('.fz-t'),function(b){var s=b.dataset.s,i=+b.dataset.i;b.addEventListener('mouseenter',function(){hi(s,i)});b.addEventListener('focus',function(){hi(s,i)});b.addEventListener('blur',lo);b.addEventListener('mouseleave',lo)});
+var KEY='znk-fz-mode',mode='B',tk=false,reduce=matchMedia('(prefers-reduced-motion:reduce)').matches,extra=0,active=false;
+try{var sv=localStorage.getItem(KEY);if(sv==='A'||sv==='B')mode=sv}catch(e){}
+var sw=document.createElement('div');sw.className='fz-ab';sw.setAttribute('role','group');sw.setAttribute('aria-label','Comparer les deux versions de la section');
+sw.innerHTML='<button type="button" data-m="A" aria-pressed="false">Version A <small>actuelle</small></button><button type="button" data-m="B" aria-pressed="false">Version B <small>fusion</small></button>';
+document.body.appendChild(sw);
+function apply(){
+ wrap.classList.add('fz-on');var st=tr.querySelector('.fz-st'),tg=tr.querySelector('.fz-tags'),bt=tr.querySelector('.fz-bt');
+ var ok=mode==='B'&&innerWidth>900&&!reduce;
+ if(ok){var mh=mx.offsetHeight,th=tg.offsetHeight,bh=bt.offsetHeight;wrap.classList.add('fz-s2');tg.style.transition='none';var sm=tg.offsetHeight;tg.offsetHeight;tg.style.transition='';wrap.classList.remove('fz-s2');
+  st.style.setProperty('--fz-ty',(mh+26)+'px');st.style.setProperty('--fz-sh',Math.max(th,mh+26+sm,mh+26+bh)+'px');
+  var h=card.offsetHeight;ok=h+100<=innerHeight;
+  if(ok){extra=Math.round(innerHeight*1.6);tr.style.height=(h+extra)+'px';card.style.setProperty('--fz-top',Math.max(88,(innerHeight-h)/2)+'px');draw()}}
+ wrap.classList.toggle('fz-on',ok);active=ok;
+ if(!ok){tr.style.height='';wrap.classList.remove('fz-s2','fz-s3')}
+ [].forEach.call(sw.querySelectorAll('button'),function(b){b.setAttribute('aria-pressed',String(b.dataset.m===mode))});
+ upd()}
+function upd(){tk=false;var r=wrap.getBoundingClientRect(),vh=innerHeight;sw.classList.toggle('show',r.top<vh*.7&&r.bottom>vh*.3&&innerWidth>900);
+ if(!active)return;var T0=parseFloat(getComputedStyle(card).top)||92,t=tr.getBoundingClientRect(),p=(T0-t.top)/extra;
+ if(!wrap.classList.contains('fz-go')&&r.top<vh*.85)wrap.classList.add('fz-go');
+ wrap.classList.toggle('fz-s2',p>=.12);wrap.classList.toggle('fz-s3',p>=.5)}
+function rq(){if(!tk){tk=true;requestAnimationFrame(upd)}}
+sw.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;mode=b.dataset.m;try{localStorage.setItem(KEY,mode)}catch(x){}apply()});
+addEventListener('scroll',rq,{passive:true});addEventListener('resize',apply);addEventListener('load',function(){setTimeout(apply,60)});try{document.fonts&&document.fonts.ready.then(function(){apply()})}catch(e){}
+apply();
+})();
+</script>
+<style id="fz-bul-css">
+/* constat (colonne de gauche) : simple puce rouge ; la coche reste du côté des impacts */
+.fz-tags>div:first-child li::before{content:"";width:7px;height:7px;left:3px;top:.5em;border:0;border-radius:50%;background:#E2001A;animation:none !important}
+.fz-s2 .fz-tags>div:first-child li::before{width:5px;height:5px;left:2px;top:.55em}
+</style>
+<style id="fz-plus-css">
+/* méthodes & solutions : un « + » devant chaque bloc, car les blocs se combinent librement */
+.fz-so .fz-t::before{content:"+";flex:none;width:22px;margin-right:8px;font:700 22px/1 var(--display,inherit);color:#FF6683;text-align:center;transition:transform .3s ease,color .25s}
+.fz-so .fz-t:hover::before,.fz-so .fz-t.cur::before,.fz-so .fz-t:focus-visible::before{transform:rotate(90deg)}
+.fz-so .fz-t.cur::before,.fz-so .fz-t.rel::before{color:#fff}
+</style>
+<style id="fz-link-css">
+.fz-t{text-decoration:none}
+.fz-bt li{padding:0 !important;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.fz-bt li::before{display:none !important}
+.fz-bt li a{display:flex;align-items:center;min-height:30px;padding:4px 13px;color:inherit;text-decoration:none;border-radius:inherit}
+.fz-bt li:hover,.fz-bt li:focus-within{background:#E2001A !important;border-color:#E2001A !important;color:#fff !important}
+.fz-t:focus-visible,.fz-bt li a:focus-visible{outline:2px solid #E2001A;outline-offset:2px}
+</style>
+<style id="fz-all-css">
+.fz-all{position:absolute;right:clamp(24px,4vw,56px);bottom:clamp(14px,1.6vw,24px);display:inline-flex;align-items:center;gap:8px;padding:9px 18px;border-radius:999px;background:linear-gradient(135deg,#EE2238,#BF1D67);color:#fff !important;font:700 13px var(--display,inherit);text-decoration:none !important;box-shadow:0 8px 20px -10px rgba(191,29,103,.7);opacity:0;pointer-events:none;transform:translateY(8px);transition:opacity .5s ease,transform .5s ease,filter .2s;z-index:5}
+.fz-s3 .fz-all{opacity:1;pointer-events:auto;transform:none}
+.fz-on .fz-st{margin-top:12px !important}
+.fz-on .fz-card{padding-bottom:calc(clamp(28px,3vw,44px) + 40px) !important}
+.fz-all:hover{filter:brightness(1.07)}
+.fz-all:focus-visible{outline:2px solid #E2001A;outline-offset:2px}
+</style>
 </body></html>
