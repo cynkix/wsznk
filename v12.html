@@ -3706,6 +3706,19 @@ function goS3(k){if(!active)return;var T0=parseFloat(getComputedStyle(card).top)
 if(pyr)pyr.addEventListener('click',function(e){var w=e.target.closest&&e.target.closest('.pyr-w');if(!w||!e.isTrusted||!active||mode!=='C')return;var k=+w.getAttribute('data-k'),vh=innerHeight,t=tr.getBoundingClientRect(),T0=parseFloat(getComputedStyle(card).top)||92;lastPick=k;scrollTo({top:Math.round(t.top+scrollY-T0+.9*vh+k*.28*vh+.05*vh),behavior:'instant'})},true);
 ws.forEach(function(w){w.style.cursor='pointer';w.addEventListener('click',function(e){e.preventDefault();goS3(+w.getAttribute('data-k'))})});
 addEventListener('scroll',rq,{passive:true});addEventListener('resize',apply);
+/* remesure une fois les polices chargées : sinon l'espace sous la matrice est calculé trop court */
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){apply()});addEventListener('load',function(){setTimeout(apply,250)});
+/* magnétisme léger : à l'arrêt du scroll, le module se cale sur la mise en page la plus proche (étape 1, étape 2, puis chaque brique) */
+var mgT=0,mgY=scrollY,mgDir=1,mgTouch=false,mgGo=null,mgBusyT=0;['wheel','touchstart','keydown','mousedown'].forEach(function(e){addEventListener(e,function(){mgGo=null},{passive:true})});
+addEventListener('touchstart',function(){mgTouch=true},{passive:true});addEventListener('touchend',function(){mgTouch=false;mgArm()},{passive:true});addEventListener('touchcancel',function(){mgTouch=false;mgArm()},{passive:true});
+function mgAnchors(){var a=[0,.45];for(var k=0;k<9;k++)a.push(.95+.28*k);return a}
+function mgSnap(){mgT=0;if(!active||mode!=='C'||mgTouch)return;if(mgGo!==null){if(Math.abs(scrollY-mgGo)>2&&Date.now()<mgBusyT){mgArm();return}mgGo=null}var vh=innerHeight,T0=parseFloat(getComputedStyle(card).top)||92,t=tr.getBoundingClientRect(),d=(T0-t.top)/vh,A=mgAnchors();
+ if(d<-.001||d>A[A.length-1]+.09)return;
+ if(A.some(function(x){return Math.abs(x-d)*vh<4}))return;var q=d+mgDir*.18,best=A[0];A.forEach(function(x){if(Math.abs(x-q)<Math.abs(best-q))best=x});
+ if(Math.abs(best-d)*vh<3)return;
+ mgGo=Math.round(t.top+scrollY-T0+best*vh);mgBusyT=Date.now()+1600;scrollTo({top:mgGo,behavior:'smooth'})}
+function mgArm(){clearTimeout(mgT);mgT=setTimeout(mgSnap,mgTouch?9999:170)}
+addEventListener('scroll',function(){var y=scrollY;if(y!==mgY){mgDir=y>mgY?1:-1;mgY=y}mgArm()},{passive:true});
 apply();
 })();
 </script>
