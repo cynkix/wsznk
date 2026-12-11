@@ -4178,10 +4178,9 @@ var G=[{els:[].slice.call(L.querySelectorAll('.svs-cap li')),t:-.3},
 G.forEach(function(g){g.els.forEach(function(e,k){e.style.setProperty('--bd',(k*0.07).toFixed(2)+'s')})});
 var ST2=.10,mode='B',tk=false,reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
 var KEY='znk-svs-mode';
-try{var sv=localStorage.getItem(KEY);if(sv==='A'||sv==='B')mode=sv}catch(e){}
+
 var sw=document.createElement('div');sw.className='svs-ab';sw.setAttribute('role','group');sw.setAttribute('aria-label','Comparer les deux versions de la section');
 sw.innerHTML='<button type="button" data-m="A" aria-pressed="false">Version A <small>actuelle</small></button><button type="button" data-m="B" aria-pressed="false">Version B <small>pinned</small></button>';
-document.body.appendChild(sw);
 var extra=0,active=false;
 function fits(){return innerWidth>900&&card.offsetHeight+100<=innerHeight}
 function apply(){
