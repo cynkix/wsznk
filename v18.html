@@ -3558,9 +3558,26 @@ html.v39-lock,html.v39-lock body{overflow:hidden !important}
 .v39-body{display:none;position:relative;z-index:2;background:var(--bg,#fff);padding:clamp(56px,9vh,104px) 0 clamp(24px,4vh,48px)}
 .v39-body.on{display:block}
 .v39-body .svc-off{position:relative !important;top:auto !important}
+/* offres compactes : tout visible sur un écran */
+.v39-body{padding:clamp(18px,3vh,32px) 0 clamp(16px,3vh,28px)}
+html body .v39-body .svc-off{padding:clamp(16px,2.6vh,26px) clamp(22px,3.2vw,44px) !important}
+html body .v39-body .svc-head{display:none !important}
+html body .v39-body .v39-rt{font-size:clamp(16px,1.35vw,20px);margin:0 0 8px}
+html body .v39-body .svc-k{margin:0 0 10px !important}
+html body .v39-body .svb-cols{gap:clamp(24px,4vw,56px)}
+html body .v39-body .sv-offs,html body .v39-body .sv-offs-r,html body .v39-body .svb-cols .svc-col ul.sv-offs,html body .v39-body .svb-cols .svc-col ul.sv-offs-r{gap:10px !important;margin:0 !important}
+html body .v39-body .sv-lk{padding:10px 16px !important;min-height:0 !important}
+html body .v39-body .svb-cols .sv-off{padding:0 !important}
+html body .v39-body .sv-off b{font-size:15.5px !important;line-height:1.2}
+html body .v39-body .sv-off span{font-size:12.5px !important;line-height:1.35 !important;margin-top:2px !important}
+html body .v39-body .sv-off-r span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+html body .v39-body .v3-all{margin:14px 0 0 !important}
+html body .v39-body .svc-sep{margin:clamp(14px,2.4vh,24px) 0 !important}
+html body .v39-body .svc-cols2 .sv-lk{padding:9px 16px !important}
+
 .v39-rt{display:none;margin:0 0 clamp(14px,2vh,22px);font:700 clamp(18px,1.7vw,24px)/1.25 var(--display,Montserrat),sans-serif;letter-spacing:-.01em;color:var(--ink,#0B0C10)}
 .v39-rt em{font-style:normal;color:#E2001A}
-.v39-body .v39-rt{display:block}
+html body .v39-body .v39-rt{display:block}
 .v39-more{position:absolute;left:50%;bottom:clamp(28px,6vh,56px);transform:translate(-50%,16px);display:flex;align-items:center;gap:10px;opacity:0;pointer-events:none;font:700 15px var(--body,sans-serif);padding:14px 26px;border-radius:999px;border:0;background:#E2001A;color:#fff;cursor:pointer;box-shadow:0 10px 30px rgba(226,0,26,.35);transition:opacity .8s ease,transform .8s cubic-bezier(.22,.8,.2,1),background .2s}
 .v39-more:hover{background:#FF3B52}
 .v39-more svg{width:16px;height:16px}
@@ -3570,6 +3587,13 @@ html.v39-lock,html.v39-lock body{overflow:hidden !important}
 .v39-skip:hover{background:#fff;color:#14171F}
 @media(max-width:900px){.svc .v3k-card,.svc.v3-neg .v3k-card{position:relative;top:auto;min-height:0;padding-top:28px !important}.v39-track,.v39-intro,.v39-ab,.v39-skip,.v39-more{display:none !important}.v39-card .v3k-hd h3,.v39-card .v3k-tags>div,.v39-card[data-v] .v3k-hd h3,.v39-card[data-v] .v3k-tags>div{opacity:1 !important;transform:none !important}.v39-card .v3k-tags>div li,.v39-card[data-v] .v3k-tags li{opacity:1 !important;transform:none !important;animation:none !important}}
 @media(prefers-reduced-motion:reduce){.v39-card .v3k-hd h3,.v39-card .v3k-tags>div{opacity:1;transform:none;transition:none}.v39-card .v3k-tags li,.v39-card[data-v] .v3k-tags li{opacity:1 !important;transform:none !important;animation:none !important}.v39-card[data-v] .v3k-hd h3,.v39-card[data-v] .v3k-tags>div{opacity:1 !important;transform:none !important}}
+html body .v39-body .svb-cols .svc-col ul.sv-offs .sv-off,html body .v39-body .svb-cols .svc-col ul.sv-offs-r .sv-off{margin:0 !important}
+html body .v39-body .svc-sep span{padding-top:0 !important;padding-bottom:0 !important}
+html body .v39-body .svc-sep{padding:0 !important;margin:8px 0 6px !important;min-height:0 !important;height:auto !important}
+html body .v39-body .svc-cols2{margin-top:0 !important;padding-top:0 !important}
+html body .v39-body .svb-cols:not(.svc-cols2){padding-bottom:0 !important;margin-bottom:0 !important}
+html body .v39-body .v3-all{margin:12px 0 0 !important;padding:0 !important;min-height:0 !important}
+html body .v39-body .v3-all a,html body .v39-body .v3-all .btn{padding:10px 20px !important;font-size:14px !important}
 </style>
 <script id="v39-js">
 (function(){
@@ -3627,7 +3651,7 @@ function applyAB(force){
 }
 function setV(v,init){
  V=v;c.dataset.v=V;last='';bt.forEach(function(b){b.classList.toggle('on',b.dataset.v===V)});
- w.style.setProperty('--trk','130vh');w.classList.toggle('v39-c',V==='c');place();
+ w.style.setProperty('--trk','130vh');w.classList.toggle('v39-c',V==='c');place();setTimeout(function(){dispatchEvent(new Event('resize'))},60);
  resetC();lock(false);
  if(V==='c'){
   if(mob()||reduce||(init&&scrollY>40)){finish()}
