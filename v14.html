@@ -3830,7 +3830,7 @@ var tr=document.createElement('div');tr.className='fz-track';
 tr.innerHTML='<div class="svb-card fz-card"><div class="fz-hd"><h3><em>Nous maîtrisons<br>la complexité</em> des SI<br>et des organisations…</h3><h3>… pour traduire vos<br>investissements IT en<br><em>valeur métier mesurable.</em></h3></div><div class="fz-st">'
 +'<div class="fz-tags"><div><p class="fz-k">Le constat</p><ul>'+CONST.map(li).join('')+'</ul></div><div><p class="fz-k">6 impacts concrets</p><ul>'+IMP.map(li).join('')+'</ul></div></div>'
 +'<div class="fz-mx"><div class="fz-pn fz-so"><p class="fz-gh">Méthodes &amp; solutions<small>building blocks</small></p><ul class="fz-ul">'+BB.map(function(x,i){return '<li><a class="fz-t" href="v14-offres.html#bb-'+i+'" data-s="b" data-i="'+i+'" style="--bd:'+(.2+i*.2).toFixed(2)+'s">'+esc(x)+'</a></li>'}).join('')+'</ul></div>'
-+'<div class="fz-pn fz-lt"><p class="fz-gh">Votre enjeu<small>offres métier</small></p><ul class="fz-ul">'+OF.map(function(x,i){return '<li><a class="fz-t" href="v14-offres.html#of-'+i+'" data-s="o" data-i="'+i+'" style="--bd:'+(3.9+i*.16).toFixed(2)+'s">'+esc(x)+'</a></li>'}).join('')+'</ul></div><svg class="fz-ed" aria-hidden="true"></svg></div>'
++'<div class="fz-pn fz-lt"><p class="fz-gh">Votre enjeu<small>offres métier</small></p><ul class="fz-ul">'+OF.map(function(x,i){return '<li><a class="fz-t" href="v14-offres.html#of-'+i+'" data-s="o" data-i="'+i+'" style="--bd:'+(5.1+i*.16).toFixed(2)+'s">'+esc(x)+'</a></li>'}).join('')+'</ul></div><svg class="fz-ed" aria-hidden="true"></svg></div>'
 +'<div class="fz-bt"><div><p class="fz-k">Approches opérationnelles</p><ul>'+AP.map(function(x,i){return '<li><a href="v14-offres.html#reponses">'+esc(x)+'</a></li>'}).join('')+'</ul></div><div><p class="fz-k">Expertises</p><ul class="fz-ex">'+EX.map(function(x,i){return '<li><a href="v14-offres.html#expertises">'+esc(x)+'</a></li>'}).join('')+'</ul></div><div class="fz-all"><a href="v14-offres.html">Voir toutes les offres <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></div>'
 +'</div></div>';
 a.parentNode.insertBefore(tr,a);
@@ -4095,6 +4095,13 @@ html[data-theme="dark"] .fz-on .fz-tags li{color:#fff}
 .fz-rep i.on{height:26px;background:#E2001A}
 html[data-theme="dark"] .fz-rep i{background:rgba(255,255,255,.25)}
 html[data-theme="dark"] .fz-rep i.on{background:#E2001A}
+</style>
+<style id="fz-order-css">
+/* V3.5 en 2 temps : la combinaison côté méthodes (arcs rouges) se dessine avant, puis l'enjeu, puis les fils qui les relient */
+.fz-s2 .fz-in path{transition-delay:calc(.85s + var(--k)*.06s)}
+.fz-s2 .fz-in circle{transition-delay:calc(.75s + var(--k)*.06s)}
+.fz-on.fz-s3 .fz-ed path{transition-delay:calc(1.7s + var(--k)*.07s),0s,0s}
+.fz-on.fz-s3 .fz-ed .fz-dt{transition:opacity .4s ease 1.7s,fill .25s,r .25s}
 </style>
 <script id="fz-in-js">
 (function(){var key='';function rep(){var w=document.querySelector('.svb.svc');if(!w)return;var c=w.querySelector('.fz-card');if(!c)return;var r=c.querySelector('.fz-rep');if(!r){r=document.createElement('div');r.className='fz-rep';r.setAttribute('aria-hidden','true');r.innerHTML='<i></i><i></i>';c.appendChild(r)}var n=w.classList.contains('fz-s2')?1:0;[].forEach.call(r.children,function(d,k){d.classList.toggle('on',k===n)})}
