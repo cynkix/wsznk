@@ -3519,6 +3519,7 @@ addEventListener('scroll',u,{passive:true});addEventListener('resize',u);u()})()
 .v39-intro .hx-tags{justify-content:center;margin:0 0 14px;color:#fff}
 .v39-hint{margin:0;font:600 12px var(--body,sans-serif);letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.55)}
 .v39-card.past0 .v39-intro{opacity:0;pointer-events:none}
+.v39-card:not(.past0){cursor:pointer}
 .svc .v3k-hd h3{font-size:clamp(26px,2.9vw,42px) !important;color:#fff !important}
 .svc .v3k-hd h3 em{color:#FF4D63 !important;background:linear-gradient(90deg,#FF4D63,#E0338A);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
 .svc .v3k-k{color:rgba(255,255,255,.7) !important}
@@ -3560,6 +3561,10 @@ function apply(force){
 }
 bt.forEach(function(b){b.addEventListener('click',function(){V=b.dataset.v;try{localStorage.setItem('v39-intro',V)}catch(e){}apply(true)})});
 addEventListener('scroll',function(){apply(false)},{passive:true});addEventListener('resize',function(){apply(true)});
+sp.addEventListener('click',function(e){
+ if(innerWidth<=900||scrollY>=innerHeight*.25||e.target.closest('a,button,select,input'))return;
+ scrollTo({top:Math.round(innerHeight*.4),behavior:reduce?'auto':'smooth'});
+});
 window.__zPT=innerWidth<=900?0:1;apply(true);
 })();
 </script>
