@@ -3666,11 +3666,17 @@ body.h20-d .v20-tx p{margin-top:6px}
 }
 </style>
 <script id="h20-d-js">(function(){var c=document.getElementById('ct20'),l=c&&c.querySelector('.v20-tl');if(!l||!('IntersectionObserver' in window))return;
-var it=[].slice.call(l.children),n=it.length,T=[],on=false;
+var it=[].slice.call(l.children),n=it.length,T=[],on=false,rm=matchMedia('(prefers-reduced-motion:reduce)');
+function act(){return !document.body.classList.contains('h20-c')}
 function clr(){T.forEach(clearTimeout);T=[];it.forEach(function(x){x.classList.remove('in')});l.style.setProperty('--p',0);l.classList.remove('done')}
 function run(){clr();it.forEach(function(x,k){T.push(setTimeout(function(){x.classList.add('in');l.style.setProperty('--p',k===n-1?1:((k+.5)/n).toFixed(3));if(k===n-1)l.classList.add('done')},350+k*700))})}
-var o=new IntersectionObserver(function(es){var v=es[es.length-1].isIntersecting;if(!document.body.classList.contains('h20-d'))return;if(v&&!on){on=true;run()}else if(!v&&on){on=false;clr()}},{threshold:.35,rootMargin:'0px 0px -10% 0px'});o.observe(l);
-document.querySelectorAll('.h20-sw button').forEach(function(b){b.addEventListener('click',function(){on=false;clr();if(b.dataset.h==='d'){setTimeout(function(){o.unobserve(l);o.observe(l)},80)}else{it.forEach(function(x){x.classList.add('in')});l.style.setProperty('--p',1);l.classList.add('done')}})})})();</script>
+var o=new IntersectionObserver(function(es){var v=es[es.length-1].isIntersecting;if(!act())return;if(v&&!on){on=true;run()}else if(!v&&on){on=false;clr()}},{threshold:.35,rootMargin:'0px 0px -10% 0px'});o.observe(l);
+function replay(){var top=function(){return c.getBoundingClientRect().top+scrollY};
+ if(rm.matches)return;
+ var up=Math.max(0,top()-innerHeight+60);scrollTo({top:up,behavior:'smooth'});
+ setTimeout(function(){scrollTo({top:Math.max(0,top()-90),behavior:'smooth'})},950)}
+document.querySelectorAll('.h20-sw button').forEach(function(b){b.addEventListener('click',function(){on=false;clr();
+ setTimeout(function(){if(act()){o.unobserve(l);o.observe(l)}else{it.forEach(function(x){x.classList.add('in')});l.style.setProperty('--p',1);l.classList.add('done')}replay()},90)})})})();</script>
 <style id="cl-gap">html body #clients{padding-bottom:clamp(56px,7vw,104px) !important}</style>
 <style id="cl-2l">html body #clients .cl5>h2{max-width:none !important}@media(max-width:700px){.cl-br{display:none}}</style>
 <style id="ct-scroll-css">
