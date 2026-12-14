@@ -3606,6 +3606,7 @@ addEventListener('scroll',u,{passive:true});addEventListener('resize',u);u()})()
 <style id="h20-c-css">
 body.h20-c #ct20 .v20-hd,body.h20-c #ct20 .v20-tl{display:none !important}
 body.h20-c #ct20 .ct-tl{display:block !important}
+@media(max-width:700px){html body.h20-c #ct20 .ct-tl{display:flex !important;flex-direction:column-reverse !important}}
 </style>
 <script id="h20-c-js">(function(){var c=document.getElementById('ct20'),t=c&&c.querySelector('.ct-tl');if(!t||!('IntersectionObserver' in window))return;
 var o=new IntersectionObserver(function(e){if(!document.body.classList.contains('h20-c'))return;c.classList.toggle('on',e[e.length-1].isIntersecting)},{threshold:.3,rootMargin:'0px 0px -22% 0px'});o.observe(t);
