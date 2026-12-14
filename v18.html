@@ -3462,22 +3462,7 @@ html[data-theme="dark"] .svc-off .svb-cols .v3x-of .sv-off:hover,html[data-theme
 (function(){
 var cols=document.querySelector('.svc-off .svb-cols');if(!cols)return;
 var cs=[].slice.call(cols.querySelectorAll('.svc-col'));if(cs.length<2)return;
-var of=cs[0],bb=cs[1];of.classList.add('v3x-of');bb.classList.add('v3x-bb');
-var O=[].slice.call(of.querySelectorAll('.sv-off')),B=[].slice.call(bb.querySelectorAll('.sv-off'));
-var R=[[0,2],[1],[0,2],[1,3],[3]];
-var NS='http://www.w3.org/2000/svg',svg=document.createElementNS(NS,'svg');svg.setAttribute('class','v3x-ed');svg.setAttribute('aria-hidden','true');cols.appendChild(svg);
-var paths=[];
-function draw(){svg.innerHTML='';paths=[];if(innerWidth<=900)return;var r0=cols.getBoundingClientRect(),cb=bb.getBoundingClientRect(),co=of.getBoundingClientRect();
- R.forEach(function(os,bi){os.forEach(function(oi){var a=B[bi].getBoundingClientRect(),b=O[oi].getBoundingClientRect();
-  var x1=cb.right-r0.left+10,y1=a.top+a.height/2-r0.top,x2=co.left-r0.left-10,y2=b.top+b.height/2-r0.top,dx=(x2-x1)*.5;
-  var p=document.createElementNS(NS,'path');p.setAttribute('d','M'+x1+','+y1+' C'+(x1+dx)+','+y1+' '+(x2-dx)+','+y2+' '+x2+','+y2);p.dataset.b=bi;p.dataset.o=oi;svg.appendChild(p);paths.push(p)})})}
-function clear(){svg.classList.remove('has');paths.forEach(function(p){p.classList.remove('on')});B.concat(O).forEach(function(l){l.classList.remove('v3x-rel','v3x-cur')})}
-function hi(side,i){clear();svg.classList.add('has');(side==='b'?B:O)[i].classList.add('v3x-cur');
- paths.forEach(function(p){var on=side==='b'?+p.dataset.b===i:+p.dataset.o===i;p.classList.toggle('on',on);if(on)(side==='b'?O[+p.dataset.o]:B[+p.dataset.b]).classList.add('v3x-rel')})}
-B.forEach(function(l,i){l.addEventListener('mouseenter',function(){hi('b',i)});l.addEventListener('mouseleave',clear);l.addEventListener('focusin',function(){hi('b',i)});l.addEventListener('focusout',clear)});
-O.forEach(function(l,i){l.addEventListener('mouseenter',function(){hi('o',i)});l.addEventListener('mouseleave',clear);l.addEventListener('focusin',function(){hi('o',i)});l.addEventListener('focusout',clear)});
-draw();addEventListener('resize',draw);addEventListener('load',draw);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(draw);
-if(window.ResizeObserver)new ResizeObserver(draw).observe(cols);
+cs[0].classList.add('v3x-of');cs[1].classList.add('v3x-bb');
 })();
 </script>
 <style id="v3-dark-css">
