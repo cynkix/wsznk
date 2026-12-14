@@ -2489,6 +2489,21 @@ var h0=(window.__h0||'').replace('#','');if(!mob()&&valid(h0)&&h0.length>1){var 
  body{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
 }
 </style>
+<style id="of6-tb-motion">
+@media(max-width:1000px){
+ .of6[data-v="b"] .lb-tab{position:relative;background:transparent !important;transition:flex-grow .5s cubic-bezier(.2,.85,.25,1),padding .5s cubic-bezier(.2,.85,.25,1),color .3s ease}
+ .of6[data-v="b"] .lb-tab>*{position:relative;z-index:1}
+ .of6[data-v="b"] .lb-tab::before{content:"";position:absolute;inset:0;border-radius:999px;background:var(--grad);opacity:0;transform:scale(.55);transition:opacity .3s ease,transform .5s cubic-bezier(.25,1.25,.4,1);z-index:0}
+ .of6[data-v="b"] .lb-tab.on::before{opacity:1;transform:none}
+ .of6[data-v="b"] .lb-tab .lb-t{display:inline-block !important;max-width:0;opacity:0;transform:translateX(-6px);transition:max-width .5s cubic-bezier(.2,.85,.25,1),opacity .25s ease,transform .5s cubic-bezier(.2,.85,.25,1)}
+ .of6[data-v="b"] .lb-tab.on .lb-t{max-width:140px;opacity:1;transform:none;transition-delay:0s,.12s,0s}
+ .of6[data-v="b"] .lb-tab .lb-n{display:inline-block !important;max-width:1.6em;opacity:1;transition:max-width .3s ease,opacity .2s ease}
+ .of6[data-v="b"] .lb-tab.on .lb-n{max-width:0;opacity:0}
+ .of6[data-v="b"] .lb-tab.on .lvl{animation:tbPop .55s cubic-bezier(.25,1.4,.4,1)}
+ @keyframes tbPop{0%{transform:scale(.7) rotate(-12deg)}60%{transform:scale(1.15) rotate(3deg)}100%{transform:none}}
+}
+@media(prefers-reduced-motion:reduce){.of6[data-v="b"] .lb-tab,.of6[data-v="b"] .lb-tab::before,.of6[data-v="b"] .lb-tab .lb-t,.of6[data-v="b"] .lb-tab .lb-n{transition:none !important}.of6[data-v="b"] .lb-tab.on .lvl{animation:none}}
+</style>
 <script id="of6-tabbar-js">(function(){var m=document.getElementById('of6-mod');if(!m||!('IntersectionObserver'in window))return;new IntersectionObserver(function(es){document.documentElement.classList.toggle('tb-on',es[es.length-1].isIntersecting)},{threshold:0}).observe(m)})();</script>
 <div class="of-sw" role="group" aria-label="Version de la page Offres"><a href="v7-offres.html">Actuelle</a><a href="v17-offre.html" aria-current="page">Cube</a></div>
 <script id="sqr-js">
