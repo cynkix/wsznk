@@ -437,6 +437,15 @@ html[data-theme="dark"] .of6-recap .rc-lead{color:#aab1c0}
 html[data-theme=dark] .of6-recap .sqr-f .sqr-t{background:transparent;border-color:rgba(255,255,255,.2)}
 html[data-theme=dark] .of6-recap .sqr-f[data-f=m] .sqr-l{background:transparent;border-color:rgba(255,255,255,.2)}
 </style>
+<style id="of6-ct-m">
+.of6-ctb{display:none}
+@media(max-width:700px){
+ #contact.contact:not(.open){display:none !important}
+ .of6-ctb{display:flex;justify-content:center;padding:8px 20px 36px;background:var(--white,#fff)}
+ .of6-ctb button{appearance:none;border:0;cursor:pointer;height:46px;padding:0 26px;border-radius:99px;background:linear-gradient(90deg,#EE2238,#BF1D67);color:#fff;font:700 15px/1 "Montserrat",system-ui,sans-serif}
+ .of6-ctb.gone{display:none}
+}
+</style>
 </head><body>
 <title>Offres · Zenika.com Prototype</title>
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -2609,5 +2618,12 @@ ZC.scene={sc:1.25,ry:.25};function zTheme(){ZC.setAttribute('theme',dark()?'nuit
 new MutationObserver(function(){zTheme();if(reduce2){drawMx(0);drawZ(0)}}).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
 })();
 </script>
+<script id="of6-ct-m-js">(function(){var c=document.getElementById('contact');if(!c)return;var mq=matchMedia('(max-width:700px)');
+var b=document.createElement('div');b.className='of6-ctb';b.innerHTML='<button type="button">Parlons-en</button>';c.parentNode.insertBefore(b,c);
+function open(go){c.classList.add('open');b.classList.add('gone');if(go)setTimeout(function(){var y=c.getBoundingClientRect().top+scrollY-80;window.scrollTo({top:y,behavior:'smooth'})},30)}
+b.querySelector('button').addEventListener('click',function(){open(true)});
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href$="#contact"]');if(a&&mq.matches){open(true)}});
+if(location.hash==='#contact')open(false);
+})();</script>
 </body>
 </html>
