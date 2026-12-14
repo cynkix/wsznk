@@ -309,13 +309,16 @@ html[data-theme="dark"] .lb-i.cur{background:var(--grad)}
 .of6-fi[data-f=x]::after{border-bottom-width:3px}
 </style>
 <style id="of-sw-css">
-.of-sw{position:fixed;left:20px;bottom:20px;z-index:9990;display:flex;align-items:center;gap:6px;padding:6px 6px 6px 14px;border-radius:99px;background:rgba(255,255,255,.94);border:1px solid rgba(120,125,140,.35);box-shadow:0 10px 30px -12px rgba(20,24,40,.35);font:600 12px/1 "Montserrat",system-ui,sans-serif;color:#4A5263;backdrop-filter:blur(8px)}
-.of-sw span{letter-spacing:.08em;text-transform:uppercase;font-size:11px;margin-right:4px}
-.of-sw a{padding:8px 14px;border-radius:99px;color:inherit;text-decoration:none;font-size:13px;border:1px solid transparent}
-.of-sw a:hover{border-color:#E2001A;color:#E2001A}
-.of-sw a[aria-current="page"]{background:linear-gradient(135deg,#EE2238,#C93B7E);color:#fff;border-color:transparent}
-html[data-theme="dark"] .of-sw{background:rgba(14,16,21,.9);color:#C9D0DC;border-color:rgba(255,255,255,.2)}
-@media(max-width:700px){.of-sw{left:12px;right:12px;bottom:12px;justify-content:center;flex-wrap:wrap}}
+.of-sw{position:fixed;right:20px;bottom:20px;left:auto;z-index:9990;display:flex;align-items:center;gap:2px;padding:3px;border-radius:99px;background:#fff;border:1px solid #0B0C10;box-shadow:0 8px 24px -12px rgba(0,0,0,.4);font:600 12px/1 "Montserrat",system-ui,sans-serif;color:#0B0C10}
+.of-sw span{display:none}
+.of-sw a{padding:7px 13px;border-radius:99px;color:#0B0C10;text-decoration:none;font-size:12px;border:0;background:transparent}
+.of-sw a:hover{background:rgba(11,12,16,.08);color:#0B0C10}
+.of-sw a[aria-current="page"]{background:#0B0C10;color:#fff}
+html[data-theme="dark"] .of-sw{background:#0B0C10;border-color:#fff;color:#fff}
+html[data-theme="dark"] .of-sw a{color:#fff}
+html[data-theme="dark"] .of-sw a:hover{background:rgba(255,255,255,.14)}
+html[data-theme="dark"] .of-sw a[aria-current="page"]{background:#fff;color:#0B0C10}
+@media(max-width:700px){.of-sw{right:12px;bottom:12px}}
 </style>
 </head><body>
 <title>Offres · Zenika.com Prototype</title>
@@ -2365,6 +2368,6 @@ var h0=(window.__h0||'').replace('#','');if(!mob()&&valid(h0)&&h0.length>1){var 
 }
 </style>
 <script id="of6-tabbar-js">(function(){var m=document.getElementById('of6-mod');if(!m||!('IntersectionObserver'in window))return;new IntersectionObserver(function(es){document.documentElement.classList.toggle('tb-on',es[es.length-1].isIntersecting)},{threshold:0}).observe(m)})();</script>
-<div class="of-sw" role="group" aria-label="Version de la page Offres"><span>Page Offres</span><a href="v7-offres.html">Version actuelle</a><a href="v17-offre.html" aria-current="page">Version cube</a></div>
+<div class="of-sw" role="group" aria-label="Version de la page Offres"><a href="v7-offres.html">Actuelle</a><a href="v17-offre.html" aria-current="page">Cube</a></div>
 </body>
 </html>
