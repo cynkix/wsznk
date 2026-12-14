@@ -3635,33 +3635,42 @@ html body .svc .svc-off .svb-cols>.svc-col>.sv-offs>.sv-off{flex:1 1 auto;justif
 </style>
 <style id="cv-black">html[data-theme="dark"] #culture .cv-grid{background:#000 !important;box-shadow:0 0 0 1px rgba(255,255,255,.12) !important}</style>
 <style id="h20-c-layout">
-@media(min-width:701px){
-body #ct20 .ct-h:not(.ct-h2c){padding-right:clamp(120px,14vw,200px)}
 body #ct20 .ct-h:not(.ct-h2c) span.r:last-child{display:none}
-body #ct20 .ct-h.ct-h2c{display:block !important;align-self:start !important;margin:clamp(22px,2.6vw,36px) 0 0 !important}
-body.h20-c #ct20{grid-template-areas:"h" "tl" "h2" "p" "cta" !important;grid-template-columns:minmax(0,1fr) !important}
-body:not(.h20-c):not(.h20-d) #ct20{grid-template-areas:"h" "eb" "tl" "h2" "p" "cta" !important;grid-template-columns:minmax(0,1fr) !important}
-body.h20-d #ct20{grid-template-areas:"h" "tl" "h2" "p" "cta" !important;grid-template-columns:minmax(0,1fr) !important}
+body #ct20 .ct-h.ct-h2c{display:block !important;align-self:start !important;margin:clamp(18px,2.6vw,36px) 0 0 !important;max-width:none}
+body #ct20{grid-template-columns:minmax(0,1fr) !important}
+body.h20-c #ct20{grid-template-areas:"h" "tl" "h2" "p" "cta" !important}
+body:not(.h20-c):not(.h20-d) #ct20{grid-template-areas:"h" "eb" "tl" "h2" "p" "cta" !important}
+body.h20-d #ct20{grid-template-areas:"h" "tl" "h2" "p" "cta" !important}
 body #ct20 .ct-h:not(.ct-h2c){grid-area:h !important}
 body #ct20 .ct-h.ct-h2c{grid-area:h2 !important}
 body.h20-c #ct20 .ct-tl{grid-area:tl !important;margin-top:clamp(18px,2.6vw,36px) !important}
 body #ct20 .ct-p{grid-area:p !important}
 body #ct20 .ct-ctas{grid-area:cta !important}
-}
+@media(min-width:701px){body #ct20 .ct-h:not(.ct-h2c){padding-right:clamp(120px,14vw,200px)}}
 /* C : frise horizontale en 4 temps */
 body.h20-d #ct20 .v20-hd,body.h20-d #ct20 .ct-tl{display:none !important}
-@media(min-width:701px){
-body.h20-d #ct20 .v20-tl{grid-area:tl;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;padding:40px 0 0;margin:clamp(14px,2vw,26px) 0 0}
-body.h20-d .v20-tl::before{left:0 !important;right:0 !important;top:11px !important;bottom:auto !important;width:auto !important;height:2px !important;transform-origin:left !important;transform:scaleX(var(--p,0)) !important;background:linear-gradient(90deg,#EE2238,#BF1D67) !important}
+body.h20-d #ct20 .v20-tl{grid-area:tl}
+@media(min-width:640px){
+body.h20-d #ct20 .v20-tl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;padding:40px 0 0;margin:clamp(14px,2vw,26px) 0 0}
+body.h20-d .v20-tl::before{left:0 !important;right:0 !important;top:11px !important;bottom:auto !important;width:auto !important;height:2px !important;transform-origin:left !important;transform:scaleX(var(--p,0)) !important;background:linear-gradient(90deg,#EE2238,#BF1D67) !important;transition:transform .7s cubic-bezier(.4,0,.2,1) !important}
 body.h20-d .v20-tl::after{left:auto !important;right:0 !important;top:6px !important;bottom:auto !important;width:10px !important;height:10px !important;border:0 !important;border-right:2px solid #BF1D67 !important;border-bottom:2px solid #BF1D67 !important;background:none !important;opacity:0;transform:rotate(-45deg) translate(-6px,-6px) !important}
 body.h20-d .v20-tl.done::after{opacity:1 !important;transform:rotate(-45deg) translate(-2px,-2px) !important}
-body.h20-d #ct20 .v20-it{flex-direction:column !important;align-items:flex-start !important;gap:12px;padding:18px 18px 20px}
+body.h20-d #ct20 .v20-it{flex-direction:column !important;align-items:flex-start !important;gap:12px;padding:18px 18px 20px;opacity:0;transform:translateY(22px);transition:opacity .55s ease,transform .7s cubic-bezier(.22,1,.36,1)}
+body.h20-d #ct20 .v20-it.in{opacity:1;transform:none}
 body.h20-d .v20-n{left:18px;top:-38px;margin-top:0}
+body.h20-d .v20-it.in .v20-n{animation:v20pulse .9s ease-out .1s}
 body.h20-d .v20-tx{transform:translateY(8px)}
 body.h20-d .v20-it.in .v20-tx{transform:none}
 body.h20-d .v20-tx p{margin-top:6px}
+@keyframes v20pulse{0%{box-shadow:0 0 0 0 rgba(238,34,56,.45)}100%{box-shadow:0 0 0 14px rgba(238,34,56,0)}}
 }
 </style>
+<script id="h20-d-js">(function(){var c=document.getElementById('ct20'),l=c&&c.querySelector('.v20-tl');if(!l||!('IntersectionObserver' in window))return;
+var it=[].slice.call(l.children),n=it.length,T=[],on=false;
+function clr(){T.forEach(clearTimeout);T=[];it.forEach(function(x){x.classList.remove('in')});l.style.setProperty('--p',0);l.classList.remove('done')}
+function run(){clr();it.forEach(function(x,k){T.push(setTimeout(function(){x.classList.add('in');l.style.setProperty('--p',k===n-1?1:((k+.5)/n).toFixed(3));if(k===n-1)l.classList.add('done')},350+k*700))})}
+var o=new IntersectionObserver(function(es){var v=es[es.length-1].isIntersecting;if(!document.body.classList.contains('h20-d'))return;if(v&&!on){on=true;run()}else if(!v&&on){on=false;clr()}},{threshold:.35,rootMargin:'0px 0px -10% 0px'});o.observe(l);
+document.querySelectorAll('.h20-sw button').forEach(function(b){b.addEventListener('click',function(){on=false;clr();if(b.dataset.h==='d'){setTimeout(function(){o.unobserve(l);o.observe(l)},80)}else{it.forEach(function(x){x.classList.add('in')});l.style.setProperty('--p',1);l.classList.add('done')}})})})();</script>
 <style id="cl-gap">html body #clients{padding-bottom:clamp(56px,7vw,104px) !important}</style>
 <style id="cl-2l">html body #clients .cl5>h2{max-width:none !important}@media(max-width:700px){.cl-br{display:none}}</style>
 </body></html>
