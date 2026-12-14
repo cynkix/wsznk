@@ -118,6 +118,22 @@ html body #ct20 .ct-lg{width:clamp(120px,11vw,160px) !important;height:auto !imp
 body.h20-b #tl20s{display:block}
 body.h20-b #ct20 .v20-hd,body.h20-b #ct20 .v20-tl{display:none !important}
 </style>
+<style id="dk-css">
+/* mode sombre : le Z 3D reste clair ; deux options de fond / sections */
+.dk-sw{display:none;position:fixed;right:16px;bottom:16px;z-index:60;gap:6px;padding:6px;border-radius:99px;background:rgba(20,22,28,.92);border:1px solid rgba(255,255,255,.14);backdrop-filter:blur(8px);align-items:center;font:600 12px var(--display,sans-serif);color:#fff}
+html[data-theme="dark"] .dk-sw{display:flex}
+.dk-sw span{padding:0 8px;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.6);font-size:11px}
+.dk-sw button{font:inherit;padding:7px 12px;border-radius:99px;border:1px solid rgba(255,255,255,.22);background:transparent;color:#fff;cursor:pointer}
+.dk-sw button.on{background:linear-gradient(135deg,#EE2238,#C93B7E);border-color:transparent}
+/* 1 · fond noir, sections gris foncé */
+html[data-theme="dark"][data-dk="1"] body,html[data-theme="dark"][data-dk="1"] body::before{background:#000 !important}
+html[data-theme="dark"][data-dk="1"] .svb-card,html[data-theme="dark"][data-dk="1"] .ct-card,html[data-theme="dark"][data-dk="1"] .clients{background:#171A21 !important}
+html[data-theme="dark"][data-dk="1"] .svc .v3k-card{background:#12141A}
+/* 2 · fond presque noir avec Z 3D et dégradés, sections 100 % noires */
+html[data-theme="dark"][data-dk="2"] body,html[data-theme="dark"][data-dk="2"] body::before{background:radial-gradient(60% 55% at 88% 18%,rgba(238,34,56,.26),transparent 70%),radial-gradient(55% 55% at 6% 82%,rgba(191,29,103,.24),transparent 70%),radial-gradient(40% 40% at 50% 50%,rgba(91,20,80,.22),transparent 70%),#07080C !important;background-attachment:fixed !important}
+html[data-theme="dark"][data-dk="2"] .svb-card,html[data-theme="dark"][data-dk="2"] .ct-card,html[data-theme="dark"][data-dk="2"] .clients{background:#000 !important;box-shadow:0 0 0 1px rgba(255,255,255,.07),0 30px 80px -30px rgba(0,0,0,.9) !important}
+html[data-theme="dark"][data-dk="2"] .clients{background:transparent !important;box-shadow:none !important}
+</style>
 </head><body>
 <title>Zenika.com Prototype</title>
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -2305,8 +2321,8 @@ window.addEventListener('scroll',u,{passive:true});window.addEventListener('resi
     }
     // grand Z blanc arrondi au premier plan, presque hors du cercle
     ctx.translate(cx,cy); ctx.rotate(0.03*Math.sin(t*0.5)+sx*0.04);
-    var dark=document.documentElement.getAttribute('data-theme')==='dark'; ctx.shadowColor=dark?'rgba(0,0,0,0.6)':'rgba(110,15,50,0.32)'; ctx.shadowBlur=S*0.05; ctx.shadowOffsetY=S*0.02;
-    ctx.globalAlpha=1; ctx.lineJoin='round'; ctx.lineCap='round'; ctx.strokeStyle=dark?'#000':'#fff'; ctx.lineWidth=S*0.105;
+    var dark=document.documentElement.getAttribute('data-theme')==='dark'; ctx.shadowColor=dark?'rgba(238,34,56,0.35)':'rgba(110,15,50,0.32)'; ctx.shadowBlur=S*0.05; ctx.shadowOffsetY=S*0.02;
+    ctx.globalAlpha=1; ctx.lineJoin='round'; ctx.lineCap='round'; ctx.strokeStyle='#fff'; ctx.lineWidth=S*0.105;
     var Q=[[-0.36,-0.16],[0.30,-0.25],[-0.30,0.25],[0.37,0.16]];
     ctx.beginPath(); ctx.moveTo(Q[0][0]*S,Q[0][1]*S); for(var qi=1;qi<4;qi++) ctx.lineTo(Q[qi][0]*S,Q[qi][1]*S); ctx.stroke();
     ctx.restore();
@@ -3546,4 +3562,6 @@ function u(){var on=innerWidth>900&&o.getBoundingClientRect().top<c.getBoundingC
 addEventListener('scroll',u,{passive:true});addEventListener('resize',u);u()})();
 </script>
 <script>(function(){var bs=document.querySelectorAll('.h20-sw button');function set(v){document.body.classList.toggle('h20-b',v==='b');bs.forEach(function(b){b.classList.toggle('on',b.dataset.h===v)});window.dispatchEvent(new Event('scroll'));window.dispatchEvent(new Event('resize'))}bs.forEach(function(b){b.addEventListener('click',function(){set(b.dataset.h)})});})();</script>
+<div class="dk-sw" role="group" aria-label="Variante du mode sombre"><span>Mode sombre</span><button type="button" data-dk="1">1 · Noir + gris foncé</button><button type="button" class="on" data-dk="2">2 · Presque noir + Z, sections noires</button></div>
+<script>(function(){var h=document.documentElement,bs=document.querySelectorAll('.dk-sw button');function set(v){h.setAttribute('data-dk',v);bs.forEach(function(b){b.classList.toggle('on',b.dataset.dk===v)})}set('2');bs.forEach(function(b){b.addEventListener('click',function(){set(b.dataset.dk)})});})();</script>
 </body></html>
