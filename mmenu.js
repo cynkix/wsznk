@@ -27,6 +27,10 @@
     '.mm-nav a::after{content:"";width:10px;height:10px;border-top:2px solid currentColor;border-right:2px solid currentColor;transform:rotate(45deg);opacity:.45;margin-right:4px}' +
     '.mm-sub{display:flex;flex-direction:column;padding:6px 20px 0}' +
     '.mm-sub a{display:flex !important;align-items:center;gap:8px;margin:0 !important;padding:14px 0;font-weight:600;font-size:16px;color:#55586a;text-decoration:none}' +
+    '.mm-sub::before{content:"Sites externes";font:700 12px/1 inherit;letter-spacing:.08em;text-transform:uppercase;color:#8a8da0;margin:2px 0 10px}' +
+    '.mm-sub a{border:1.5px solid rgba(11,15,25,.18);border-radius:999px;padding:13px 18px !important;margin:0 0 10px !important;justify-content:space-between;color:#0B0C10 !important}' +
+    '.mm-sub a::after{content:"Site externe";font-size:12px;font-weight:600;color:#8a8da0;order:3}' +
+    '.mm-sub a svg{order:2;margin-left:auto}' +
     '.mm-sub a svg{width:14px;height:14px;stroke:currentColor;stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round}' +
     '.mm-sub .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}' +
     '.mm-cta{display:flex;align-items:center;justify-content:center;gap:10px;margin:22px 20px 0;padding:18px 24px;border-radius:999px;background:linear-gradient(135deg,#ee2238,#bf1d67);color:#fff;font-weight:700;font-size:17px;text-decoration:none}' +
@@ -96,10 +100,10 @@
     var mnav = document.createElement('nav');
     mnav.className = 'mm-nav';
     mnav.setAttribute('aria-label', 'Navigation principale');
-    [].forEach.call(nav.querySelectorAll('a'), function (a) { mnav.appendChild(a.cloneNode(true)); });
+    [].forEach.call(nav.querySelectorAll('a'), function (a) { if (a.classList.contains('ext')) return; mnav.appendChild(a.cloneNode(true)); });
     p.appendChild(mnav);
 
-    var ext = hact.querySelectorAll('.join');
+    var ext = hdr.querySelectorAll('.join');
     if (ext.length) {
       var sub = document.createElement('div');
       sub.className = 'mm-sub';

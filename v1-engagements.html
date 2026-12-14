@@ -1405,7 +1405,7 @@ effect-3d-morph{opacity:.9}
 <div class="hact"><label class="vpick" title="Version du prototype"><span class="vcur" aria-hidden="true">V1 · Z 3D</span><select id="vpick" aria-label="Version du prototype">
 <option value="home">Accueil · toutes les versions</option>
 <optgroup label="Déclinaisons de la V3">
-<option value="v17">V3.8 · Square Concept</option><option value="v18">V3.9 · Value proposition</option>
+<option value="v17">V3.8 · Square Concept</option><option value="v19">V3 Janvier</option><option value="v18">V3.9 · Value proposition</option>
 <option value="v15">V3.6 · Pyramide concept</option>
 <option value="v16">V3.7 · Flow compo</option>
 <option value="v14">V3.5 · Système coordonné</option>
@@ -1638,7 +1638,7 @@ effect-3d-morph{opacity:.9}
   window.zkTop=top;
 })();
 (function(){var sel=document.getElementById('vpick');if(!sel)return;
-var files={home:'index.html#home',v11:'v11.html',v7:'v7.html',v12:'v12.html',v13:'v13.html',v14:'v14.html',v15:'v15.html',v17:'v17.html',v18:'v18.html',v16:'v16.html',v8:'v8.html',v3:'v3.html',v4:'v4.html',v6:'v6.html',v1:'v1.html',v2:'v2.html',voffres:'v1-solutions-archive.html',vopy:'v1-offres-pyramide.html',vo2:'v1-offres-v2.html'};
+var files={home:'index.html#home',v11:'v11.html',v7:'v7.html',v12:'v12.html',v13:'v13.html',v14:'v14.html',v15:'v15.html',v17:'v17.html',v18:'v18.html',v19:'v19.html',v16:'v16.html',v8:'v8.html',v3:'v3.html',v4:'v4.html',v6:'v6.html',v1:'v1.html',v2:'v2.html',voffres:'v1-solutions-archive.html',vopy:'v1-offres-pyramide.html',vo2:'v1-offres-v2.html'};
 sel.addEventListener('change',function(){var id=sel.value;
   if(window.zkTop)window.zkTop();
   try{if(window.parent!==window&&typeof window.parent.zkShow==='function'){window.parent.zkShow(id);return;}}catch(e){}
@@ -2088,6 +2088,7 @@ addEventListener('scroll',kick,{passive:true});addEventListener('resize',kick);k
 <script id="nocache-nav">document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[href]");if(!a)return;var h=a.getAttribute("href")||"";var m=h.match(/^(v[0-9a-z-]*\.html)(#.*)?$/);if(!m)return;a.setAttribute("href",m[1]+"?r="+Date.now()+(m[2]||""))},true);</script>
 <script id="zk-offres-link">(function(){var id='';try{id=sessionStorage.getItem('zk-ver')||''}catch(e){}
 var m={v7:'v7-offres.html',v12:'v12-offres-full.html',v13:'v13-offres.html',v14:'v14-offres.html',v15:'v15-offres.html',v16:'v16-offres.html',v17:'v17-offre.html#p'};
+if(id==='v19'){var vp=document.querySelector('.vpick');if(vp)vp.remove();var nv=document.querySelector('.hdr .nav');if(nv){[].forEach.call(document.querySelectorAll('.hdr .hact a.join.ext'),function(a){nv.appendChild(a)});var st=document.createElement('style');st.textContent='@media(min-width:901px){.hdr .nav{margin-left:clamp(24px,3.5vw,56px);margin-right:auto;align-items:center;gap:44px}.hdr .nav .join.ext+.join.ext{margin-left:0}.hdr .nav .join.ext{border:1px solid var(--line,rgba(120,125,140,.4));border-radius:99px;padding:7px 14px;font-size:14px}.hdr .hact{margin-left:0}}';document.head.appendChild(st)}[].forEach.call(document.querySelectorAll('a[href^="v1-solutions.html"]'),function(a){if(a.closest('nav,.flinks'))a.remove();else a.setAttribute('href','v19.html#contact')});return}
 if(!m[id])return;[].forEach.call(document.querySelectorAll('a[href^="v1-solutions.html"]'),function(a){a.setAttribute('href',m[id])})})();</script>
 <script id="evtilt-js">
 /* Code the world (modale) : le flux de code s'incline en 3D selon la position de la souris.
