@@ -3623,4 +3623,14 @@ body.h20-c #ct20 .ct-tl{display:block !important}
 <script id="h20-c-js">(function(){var c=document.getElementById('ct20'),t=c&&c.querySelector('.ct-tl');if(!t||!('IntersectionObserver' in window))return;
 var o=new IntersectionObserver(function(e){if(!document.body.classList.contains('h20-c'))return;c.classList.toggle('on',e[e.length-1].isIntersecting)},{threshold:.3,rootMargin:'0px 0px -22% 0px'});o.observe(t);
 document.querySelectorAll('.h20-sw button').forEach(function(b){b.addEventListener('click',function(){if(b.dataset.h!=='c')return;setTimeout(function(){c.classList.remove('on');o.unobserve(t);o.observe(t)},60)})})})();</script>
+<style id="v3-bal">
+@media(min-width:901px){
+html body .svc .svc-off .svb-cols{align-items:stretch}
+html body .svc .svc-off .svb-cols>.svc-col{display:flex !important;flex-direction:column}
+html body .svc .svc-off .svb-cols>.svc-col>.sv-offs{flex:1 1 auto;display:flex;flex-direction:column;align-content:normal}
+html body .svc .svc-off .svb-cols>.svc-col>.sv-offs.sv-offs-r{gap:16px !important}
+html body .svc .svc-off .svb-cols>.svc-col>.sv-offs.sv-offs-r>.sv-off{flex:1 1 0}
+html body .svc .svc-off .svb-cols>.svc-col>.sv-offs>.sv-off{flex:1 1 auto;justify-content:center}
+}
+</style>
 </body></html>
