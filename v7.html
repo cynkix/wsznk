@@ -2226,7 +2226,7 @@ window.addEventListener('scroll',u,{passive:true});window.addEventListener('resi
     for(var j=0;j<res;j++)for(var i=0;i<res;i++){ if(!on(i,j)) continue; if(!on(i-1,j)||!on(i+1,j)||!on(i,j-1)||!on(i,j+1)) out.push(i,j); }
     return (masks[res]=out);
   }
-  var VW=0,VH=0,sp=0,spT=0;
+  var VW=0,VH=0,sp=0,spT=0; var FOLLOW=/[?&]zmouse=1/.test(location.search);
   function fit(){ VW=innerWidth; VH=innerHeight; dpr=Math.min(VW<900?1:1.5,window.devicePixelRatio||1); cv.width=VW*dpr; cv.height=VH*dpr; ctx.setTransform(dpr,0,0,dpr,0,0); BS=0; }
   function disc(t){
     ctx.save(); ctx.translate(OX,OX);
@@ -2299,7 +2299,7 @@ window.addEventListener('scroll',u,{passive:true});window.addEventListener('resi
   function draw(t){ t=Math.max(0,t); ctx.clearRect(0,0,VW,VH); trail(t); }
   var t0=performance.now();
   var lastF=0;
-  function loop(now){ if(!reduce) requestAnimationFrame(loop); if(VW<900&&now-lastF<33) return; lastF=now; if(document.hidden) return; sx+=(mx-sx)*0.06; sy+=(my-sy)*0.06; sp+=(spT-sp)*0.08; draw((now-t0)/1000); }
+  function loop(now){ if(!reduce) requestAnimationFrame(loop); if(VW<900&&now-lastF<33) return; lastF=now; if(document.hidden) return; if(!FOLLOW){var tt=(now-t0)/1000; mx=Math.max(-1,Math.min(1,0.5*Math.sin(tt*0.23)+0.9*Math.sin(spT*1.4))); my=Math.max(-1,Math.min(1,0.3*Math.cos(tt*0.19)+0.6*Math.min(spT,2.5)-0.3));} sx+=(mx-sx)*0.06; sy+=(my-sy)*0.06; sp+=(spT-sp)*0.08; draw((now-t0)/1000); }
   var tgt=null; function findT(){ var h=document.querySelectorAll('h2'); for(var i=0;i<h.length;i++) if(/^\s*Des solutions/.test(h[i].textContent)){tgt=h[i];break;} }
   function onS(){ spT=scrollY/Math.max(1,innerHeight);
     if(!tgt) findT(); var q=0; if(tgt){ var top=tgt.getBoundingClientRect().top; q=Math.max(0,Math.min(1,(innerHeight*0.85-top)/(innerHeight*0.9))); }
@@ -2307,7 +2307,8 @@ window.addEventListener('scroll',u,{passive:true});window.addEventListener('resi
     cv.style.opacity=((1-0.3*q-0.2*q2)*(VW<900?0.62:1)).toFixed(3); }
   addEventListener('scroll',onS,{passive:true}); onS(); sp=spT;
   fit(); addEventListener('resize',function(){fit(); if(reduce) draw(0);});
-  addEventListener('pointermove',function(e){window.__zvm=1; mx=e.clientX/innerWidth*2-1; my=e.clientY/innerHeight*2-1;},{passive:true});
+  /* parallaxe : par défaut le Z ne suit plus la souris, il réagit au scroll et dérive lentement ; ?zmouse=1 rétablit le suivi souris */
+  if(FOLLOW) addEventListener('pointermove',function(e){window.__zvm=1; mx=e.clientX/innerWidth*2-1; my=e.clientY/innerHeight*2-1;},{passive:true});
   if(reduce) draw(2); else requestAnimationFrame(loop);
 })();
 </script>
