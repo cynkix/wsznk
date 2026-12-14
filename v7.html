@@ -147,13 +147,13 @@ html[data-theme="dark"][data-dk] .svc.v3-neg .v3k-hd h3 em{background:none !impo
 html[data-theme="dark"][data-dk] .svc.v3-neg .v3k-tags li::before{border-color:rgba(255,255,255,.3) !important;color:rgba(255,255,255,.4) !important}
 html[data-theme="dark"][data-dk] .svc .svc-off{box-shadow:0 0 0 1px rgba(255,255,255,.14),0 -20px 50px -26px rgba(238,34,56,.18),0 30px 80px -30px #000 !important}
 /* cartes building blocks / offres métiers : blanches pour ressortir en mode sombre */
-html[data-theme="dark"][data-dk] .svc .svc-off .sv-off{background:#fff !important;box-shadow:0 10px 26px -14px rgba(0,0,0,.9) !important}
-html[data-theme="dark"][data-dk] .svc .svc-off .sv-off b{color:#0B0C10 !important}
-html[data-theme="dark"][data-dk] .svc .svc-off .sv-off span:not(.sv-go){color:#4A5263 !important}
-html[data-theme="dark"][data-dk] .svc .svc-off .v3x-of .sv-off,html[data-theme="dark"][data-dk] .svc .svc-off .svb-cols .v3x-of .sv-off{border:1px solid #fff !important}
-html[data-theme="dark"][data-dk] .svc .svc-off .sv-off .sv-go{color:#E2001A !important;border-color:#E2001A !important}
+html[data-theme="dark"][data-dk] .svc .svc-off .sv-off{background:#1C1F27 !important;box-shadow:0 10px 26px -14px rgba(0,0,0,.9) !important}
+html[data-theme="dark"][data-dk] .svc .svc-off .sv-off b{color:#fff !important}
+html[data-theme="dark"][data-dk] .svc .svc-off .sv-off span:not(.sv-go){color:rgba(255,255,255,.78) !important}
+html[data-theme="dark"][data-dk] .svc .svc-off .v3x-of .sv-off,html[data-theme="dark"][data-dk] .svc .svc-off .svb-cols .v3x-of .sv-off{border:1px solid rgba(255,255,255,.28) !important}
+html[data-theme="dark"][data-dk] .svc .svc-off .sv-off .sv-go{color:#FF4A5E !important;border-color:#FF4A5E !important}
 html[data-theme="dark"][data-dk] .svc .svc-off .sv-off:hover{box-shadow:0 0 0 2px #E2001A,0 14px 30px -14px rgba(0,0,0,.9) !important}
-html[data-theme="dark"][data-dk] .svc .svc-col.v3x-bb .sv-off:not(:last-child)::after{background:#fff !important;color:#E2001A !important;border-color:#E2001A !important}
+html[data-theme="dark"][data-dk] .svc .svc-col.v3x-bb .sv-off:not(:last-child)::after{background:#14161C !important;color:#FF4A5E !important;border-color:#FF4A5E !important}
 </style>
 </head><body>
 <title>Zenika.com Prototype</title>
@@ -1917,7 +1917,7 @@ html[data-theme="dark"] .tl20-top{background:rgba(14,16,21,.8)}
 
 
 <!-- 5 · Histoire -->
-<div class="h20-sw" role="tablist" aria-label="Version de la section 20 ans"><span class="h20-k">Section 20 ans</span><button type="button" class="on" data-h="a" role="tab">A · Carte et étapes</button><button type="button" data-h="b" role="tab">B · Timeline horizontale</button></div>
+<div class="h20-sw" role="tablist" aria-label="Version de la section 20 ans"><span class="h20-k">Section 20 ans</span><button type="button" class="on" data-h="a" role="tab">A · Carte et étapes</button><button type="button" data-h="b" role="tab">B · Timeline horizontale</button><button type="button" data-h="c" role="tab">C · Barres par époque (V1)</button></div>
 <section class="tl20s" id="tl20s"><div class="tl20" id="tl20" role="group" aria-label="De 2006 à 2026, vingt ans de transformation des SI"><div class="tl20-box">
 <div class="tl20-top"><span class="tl20-y" id="tl20y" aria-hidden="true">2006</span><span class="tl20-n">20 ans de transformation des SI</span></div>
 <div class="tl20-pill"><div class="tl20-line" id="tl20l" aria-hidden="true"><i id="tl20f"></i><b id="tl20d"></b><div class="tl20-ticks" id="tl20t"></div></div>
@@ -3582,7 +3582,45 @@ sep.parentNode.insertBefore(d,sep)})();
 function u(){var on=innerWidth>900&&o.getBoundingClientRect().top<c.getBoundingClientRect().bottom-60;w.classList.toggle('v3-neg',on)}
 addEventListener('scroll',u,{passive:true});addEventListener('resize',u);u()})();
 </script>
-<script>(function(){var bs=document.querySelectorAll('.h20-sw button');function set(v){document.body.classList.toggle('h20-b',v==='b');bs.forEach(function(b){b.classList.toggle('on',b.dataset.h===v)});window.dispatchEvent(new Event('scroll'));window.dispatchEvent(new Event('resize'))}bs.forEach(function(b){b.addEventListener('click',function(){set(b.dataset.h)})});})();</script>
+<script>(function(){var bs=document.querySelectorAll('.h20-sw button');function set(v){document.body.classList.toggle('h20-b',v==='b');document.body.classList.toggle('h20-c',v==='c');bs.forEach(function(b){b.classList.toggle('on',b.dataset.h===v)});window.dispatchEvent(new Event('scroll'));window.dispatchEvent(new Event('resize'))}bs.forEach(function(b){b.addEventListener('click',function(){set(b.dataset.h)})});})();</script>
 <div class="dk-sw" role="group" aria-label="Variante du mode sombre"><span>Mode sombre</span><button type="button" data-dk="1">1 · Noir + gris foncé</button><button type="button" class="on" data-dk="2">2 · Presque noir + Z, sections noires</button></div>
 <script>(function(){var h=document.documentElement,bs=document.querySelectorAll('.dk-sw button');function set(v){h.setAttribute('data-dk',v);bs.forEach(function(b){b.classList.toggle('on',b.dataset.dk===v)})}set('2');bs.forEach(function(b){b.addEventListener('click',function(){set(b.dataset.dk)})});})();</script>
+<style id="ct20-side">
+@media(min-width:901px){
+}
+/* règle : toutes les graduations sont des millimètres (fines) ; les traits rouges sont les centimètres */
+#ct20 .ct-rule i,#ct20 .ct-rule i.M{height:12px !important;width:1.5px !important}
+#ct20.on .ct-rule i.M{opacity:.55 !important}
+#ct20.on .ct-rule i.S{animation:none !important}
+@media(min-width:701px){
+#ct20 .ct-bar{z-index:1}
+#ct20 .ct-row::after{content:"";position:absolute;left:calc(clamp(3px,.45vw,6px) + clamp(6px,.8vw,10px)/2 - 1px);bottom:calc(-1*var(--dd,60px) + 50%);top:50%;height:auto;width:2px;margin:0;background:#EE2238;border-radius:2px;transform-origin:50% 100%;transform:scaleY(0);transition:transform .7s cubic-bezier(.4,0,.2,1) 0s;z-index:0;pointer-events:none;opacity:1}
+#ct20 .ct-row::before{content:"";position:absolute;left:calc(clamp(3px,.45vw,6px) + clamp(6px,.8vw,10px)/2 - 5px);top:calc(50% + var(--dd,60px) - 5px);width:10px;height:10px;border-radius:50%;background:#EE2238;box-shadow:0 0 0 4px rgba(238,34,56,.18);transform:scale(0);transition:transform .45s cubic-bezier(.3,1.6,.5,1) 0s;z-index:2;pointer-events:none}
+#ct20.on .ct-row::before{transform:scale(1);transition-delay:var(--bd,0s)}
+#ct20.on .ct-row::after{transform:scaleY(1);transition-delay:calc(var(--bd,0s) + .2s)}
+}
+@media(max-width:700px){
+/* mobile vertical : règle graduée le long de l'axe, trait rouge entre chaque point et son étiquette */
+#ct20 .ct-tl{background-image:repeating-linear-gradient(to bottom,#EE2238 0 2px,transparent 2px 80px),repeating-linear-gradient(to bottom,rgba(120,125,140,.55) 0 1px,transparent 1px 8px);background-size:14px 100%,8px 100%;background-position:15px 0,15px 0;background-repeat:no-repeat;--tk:0}
+#ct20 .ct-row::after{display:block !important;content:"";position:absolute;left:-18px;top:12px;width:16px;height:2px;border-radius:2px;background:#EE2238;transform-origin:left;transform:scaleX(0);transition:transform .35s ease var(--bd,0s)}
+#ct20.on .ct-row::after{transform:scaleX(1);transition-delay:calc(var(--bd,0s) + .2s)}
+}
+@media(prefers-reduced-motion:reduce){#ct20 .ct-row::after,#ct20 .ct-row::before{transition:none !important}}
+</style>
+<script>(function(){var c=document.getElementById('ct20');if(!c)return;var rows=c.querySelectorAll('.ct-row'),ar=c.querySelector('.ct-arrow');function m(){if(!ar)return;var a=ar.getBoundingClientRect().top+1;rows.forEach(function(r){var b=r.getBoundingClientRect();r.style.setProperty('--dd',Math.max(0,Math.round(a-(b.top+b.height/2)))+'px')})}addEventListener('resize',m);addEventListener('load',m);document.fonts&&document.fonts.ready.then(m);m();setTimeout(m,600)})()</script>
+<style id="ct20-notick">#ct20 .ct-rule i[style*="42.36%"]{display:none !important}</style>
+<style id="ct-bars-perspective">
+/* Test perspective : opacité dégressive des barres (IA 100 / Cloud&Data 93 / Agile 87 / Craft&DevOps 80) */
+#ct20 .ct-ia .ct-bar{opacity:1}
+#ct20 .ct-cd .ct-bar{opacity:.933}
+#ct20 .ct-ag .ct-bar{opacity:.867}
+#ct20 .ct-cr .ct-bar{opacity:.8}
+</style>
+<style id="h20-c-css">
+body.h20-c #ct20 .v20-hd,body.h20-c #ct20 .v20-tl{display:none !important}
+body.h20-c #ct20 .ct-tl{display:block !important}
+</style>
+<script id="h20-c-js">(function(){var c=document.getElementById('ct20'),t=c&&c.querySelector('.ct-tl');if(!t||!('IntersectionObserver' in window))return;
+var o=new IntersectionObserver(function(e){if(!document.body.classList.contains('h20-c'))return;c.classList.toggle('on',e[e.length-1].isIntersecting)},{threshold:.3,rootMargin:'0px 0px -22% 0px'});o.observe(t);
+document.querySelectorAll('.h20-sw button').forEach(function(b){b.addEventListener('click',function(){if(b.dataset.h!=='c')return;setTimeout(function(){c.classList.remove('on');o.unobserve(t);o.observe(t)},60)})})})();</script>
 </body></html>
