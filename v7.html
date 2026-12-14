@@ -139,6 +139,13 @@ html[data-theme="dark"][data-dk] .svc .svc-off{background:#0E1015 !important;box
 html[data-theme="dark"][data-dk="1"] .svc .svc-off{background:#171A21 !important}
 html[data-theme="dark"][data-dk] .svc .svc-off .sv-off{background:#171A21 !important}
 html[data-theme="dark"][data-dk="1"] .svc .svc-off .sv-off{background:#1F232B !important}
+/* mode sombre : pas d'inversion à la superposition ; la carte « Nous maîtrisons » s'efface au profit des offres */
+html[data-theme="dark"][data-dk] .svc.v3-neg .v3k-card{background:#06070B !important}
+html[data-theme="dark"][data-dk] .svc .v3k-card::before{opacity:.0 !important}
+html[data-theme="dark"][data-dk] .svc.v3-neg .v3k-hd h3,html[data-theme="dark"][data-dk] .svc.v3-neg .v3k-tags li{color:rgba(255,255,255,.5) !important;transition:color .5s ease}
+html[data-theme="dark"][data-dk] .svc.v3-neg .v3k-hd h3 em{background:none !important;-webkit-text-fill-color:currentColor !important;color:rgba(226,0,26,.7) !important}
+html[data-theme="dark"][data-dk] .svc.v3-neg .v3k-tags li::before{border-color:rgba(255,255,255,.3) !important;color:rgba(255,255,255,.4) !important}
+html[data-theme="dark"][data-dk] .svc .svc-off{box-shadow:0 0 0 1px rgba(255,255,255,.14),0 -20px 50px -26px rgba(238,34,56,.18),0 30px 80px -30px #000 !important}
 /* cartes building blocks / offres métiers : blanches pour ressortir en mode sombre */
 html[data-theme="dark"][data-dk] .svc .svc-off .sv-off{background:#fff !important;box-shadow:0 10px 26px -14px rgba(0,0,0,.9) !important}
 html[data-theme="dark"][data-dk] .svc .svc-off .sv-off b{color:#0B0C10 !important}
