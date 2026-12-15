@@ -243,6 +243,39 @@ html body .svc .v3k-hd h3{white-space:nowrap !important;min-width:0 !important;j
 <style id="ct20-gap-h2c">html body #ct20 .ct-h.ct-h2c{margin-top:clamp(28px,2.8vw,40px) !important}@media(max-width:700px){html body #ct20 .ct-h.ct-h2c{margin-top:28px !important}}</style>
 <style id="arrow-clean">@media(min-width:701px){html body.h20-d #ct20 .v20-tl::before{height:3px !important;top:11px !important;right:3px !important;border-radius:2px 0 0 2px !important}
 html body.h20-d #ct20 .v20-tl::after{content:"" !important;left:auto !important;right:0 !important;top:2.5px !important;bottom:auto !important;width:14px !important;height:20px !important;border:0 !important;border-radius:0 !important;background:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2214%22 height=%2220%22 viewBox=%220 0 14 20%22 fill=%22none%22%3E%3Cpath d=%22M2.5 2.5L11 10L2.5 17.5%22 stroke=%22%23BF1D67%22 stroke-width=%223%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3C/svg%3E") center/100% 100% no-repeat !important;transform:none !important;opacity:0 !important;transition:opacity .4s .5s !important}html body.h20-d #ct20 .v20-tl.done::after{transform:none !important;opacity:1 !important}}</style>
+<style id="svo-alt">
+.svc .svc-off .svo-sw{display:flex;justify-content:flex-end;margin:0 0 clamp(14px,1.6vw,22px);position:relative;z-index:3}
+.svc .svc-off .svo-sw>div{display:inline-flex;gap:2px;padding:3px;border-radius:999px;background:#F0F1F5}
+.svc .svc-off .svo-sw button{appearance:none;border:0;background:transparent;font:700 13px/1 var(--display,inherit);letter-spacing:.2px;color:#5B6475;padding:9px 16px;border-radius:999px;cursor:pointer;transition:background .2s,color .2s,box-shadow .2s}
+.svc .svc-off .svo-sw button[aria-pressed="true"]{background:#fff;color:#E2001A;box-shadow:0 2px 8px rgba(20,24,40,.14)}
+html[data-theme="dark"] .svc .svc-off .svo-sw>div{background:rgba(255,255,255,.08)}
+html[data-theme="dark"] .svc .svc-off .svo-sw button{color:rgba(255,255,255,.7)}
+html[data-theme="dark"] .svc .svc-off .svo-sw button[aria-pressed="true"]{background:#1C1F27;color:#FF4A5E}
+/* variante Liste */
+html body .svc .svc-off.svo-alt .sv-offs{gap:10px !important}
+html body .svc .svc-off.svo-alt .sv-offs .sv-off{background:#F0F1F5 !important;border:0 !important;border-radius:14px !important;box-shadow:none !important;height:auto !important;min-height:0 !important;cursor:pointer}
+html body .svc .svc-off.svo-alt .sv-offs .sv-off:hover{background:#E8EAF0 !important;box-shadow:none !important}
+html body .svc .svc-off.svo-alt .sv-offs .sv-off::after,html body .svc .svc-off.svo-alt .sv-offs .sv-off::before{display:none !important}
+html body .svc .svc-off.svo-alt .sv-offs .sv-lk{display:flex !important;align-items:flex-start;gap:14px;padding:15px 18px !important;width:100%}
+html body .svc .svc-off.svo-alt .sv-offs .sv-lk::before{content:"+";flex:none;width:20px;text-align:center;font:700 22px/20px var(--display,inherit);color:#E2001A;transition:transform .25s}
+html body .svc .svc-off.svo-alt .sv-offs .sv-off.open .sv-lk::before{content:"\2212"}
+html body .svc .svc-off.svo-alt .sv-offs .sv-lk>div{min-height:0 !important;height:auto !important}
+html body .svc .svc-off.svo-alt .sv-offs .sv-lk>div>b{display:block;font-size:16px !important;line-height:20px;letter-spacing:.5px !important;color:#1A202C !important}
+html body .svc .svc-off.svo-alt .sv-offs .sv-lk>div>span{display:none !important}
+html body .svc .svc-off.svo-alt .sv-offs .sv-off.open .sv-lk>div>span{display:block !important;margin-top:8px;font-size:14.5px;line-height:1.5;color:#566176 !important}
+html body .svc .svc-off.svo-alt .sv-offs .sv-go{display:none !important}
+html[data-theme="dark"] body .svc .svc-off.svo-alt .sv-offs .sv-off{background:rgba(255,255,255,.07) !important}
+html[data-theme="dark"] body .svc .svc-off.svo-alt .sv-offs .sv-off:hover{background:rgba(255,255,255,.11) !important}
+html[data-theme="dark"] body .svc .svc-off.svo-alt .sv-offs .sv-lk>div>b{color:#fff !important}
+html[data-theme="dark"] body .svc .svc-off.svo-alt .sv-offs .sv-off.open .sv-lk>div>span{color:rgba(255,255,255,.78) !important}
+html[data-theme="dark"] body .svc .svc-off.svo-alt .sv-offs .sv-lk::before{color:#FF4A5E}
+</style>
+<style id="h2c-grad">html body #ct20 .ct-h.ct-h2c{display:block !important;width:fit-content !important;max-width:100% !important;background:linear-gradient(90deg,#EE2238,#BF1D67) !important;-webkit-background-clip:text !important;background-clip:text !important;color:transparent !important;-webkit-text-fill-color:transparent !important}
+html body .svc .svc-off.svo-alt .sv-offs,html body .svc .svc-off.svo-alt .sv-offs .sv-off{pointer-events:auto !important}</style>
+<style id="svo-alt2">html body .svc .svc-off.svo-alt .sv-offs{display:flex !important;flex-direction:column !important;grid-template-rows:none !important;align-content:flex-start !important}
+html body .svc .svc-off.svo-alt .sv-offs .sv-off,html body .svc .svc-off.svo-alt .sv-offs .sv-off .sv-lk{flex:none !important;height:auto !important;min-height:0 !important;max-height:none !important;overflow:visible !important}
+html body .svc .svc-off.svo-alt .sv-offs .sv-off.open{background:#E8EAF0 !important}
+html[data-theme="dark"] body .svc .svc-off.svo-alt .sv-offs .sv-off.open{background:rgba(255,255,255,.11) !important}</style>
 </head><body>
 <title>Zenika.com Prototype</title>
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -3782,4 +3815,17 @@ addEventListener('scroll',req,{passive:true});addEventListener('resize',req);
 document.querySelectorAll('.h20-sw button').forEach(function(b){b.addEventListener('click',function(){setTimeout(req,60)})});
 upd()})();</script>
 <script id="svc-cta">(function(){var c=document.querySelector('.svc-off');if(!c||c.querySelector('.svc-cta'))return;var d=document.createElement('div');d.className='svc-cta';d.innerHTML='<a class="zx-btn" href="#contact">Parlons-en</a>';c.appendChild(d)})();</script>
+<script id="svo-js">(function(){
+function init(){var o=document.querySelector('.svc-off');if(!o||o.querySelector('.svo-sw'))return;
+var s=document.createElement('div');s.className='svo-sw';
+s.innerHTML='<div role="group" aria-label="Affichage des items"><button type="button" data-m="cards" aria-pressed="true">Cartes</button><button type="button" data-m="list" aria-pressed="false">Liste</button></div>';
+o.insertBefore(s,o.firstChild);
+s.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var l=b.dataset.m==='list';o.classList.toggle('svo-alt',l);
+s.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed',String(x===b))});
+if(!l)o.querySelectorAll('.sv-off.open').forEach(function(i){i.classList.remove('open')})});
+o.addEventListener('click',function(e){if(!o.classList.contains('svo-alt'))return;var li=e.target.closest('.sv-off');if(li&&o.contains(li))li.classList.toggle('open')});}
+if(document.readyState!=='loading')init();else document.addEventListener('DOMContentLoaded',init);
+setTimeout(init,800);setTimeout(init,2500);
+new MutationObserver(function(){if(!document.querySelector('.svc-off .svo-sw'))init()}).observe(document.body,{childList:true,subtree:true});
+})();</script>
 </body></html>
