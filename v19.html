@@ -163,6 +163,13 @@ html body .svc .svc-off .svb-cols>.svc-col{width:100% !important;max-width:none 
 <script id="svc-align-js">(function(){function m(){var t=document.querySelector('.v3k-tags');if(!t)return;var g=parseFloat(getComputedStyle(t).columnGap);if(g>0)document.documentElement.style.setProperty('--tg',g+'px')}addEventListener('resize',m);addEventListener('load',m);m()})();</script>
 <style id="no-svc-k">.svc-off .svc-k,.svc-off .svc-sep{display:none !important}</style>
 <style id="svc-gap2">@media(min-width:901px){html body .svc .v3k-hd,html body .svc .v3k-tags{column-gap:4.6vw !important}html body .svc .v3k-hd h3{font-size:clamp(22px,2.7vw,42px) !important}}</style>
+<style id="warn-icon">
+html body .v3k-tags>div:first-child li::before,html body .svc.v3-neg .v3k-tags>div:first-child li::before{content:"" !important;width:22px !important;height:22px !important;top:.02em !important;border:0 !important;border-radius:0 !important;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='12' fill='%23E2001A'/%3E%3Ccircle cx='12' cy='12' r='8.6' fill='none' stroke='%23fff' stroke-width='1.7'/%3E%3Cpath d='M8.9 8.9l6.2 6.2M15.1 8.9l-6.2 6.2' stroke='%23fff' stroke-width='1.9' stroke-linecap='round'/%3E%3C/svg%3E") center/contain no-repeat !important;color:transparent !important;opacity:0;transform:scale(.6);animation:none !important}
+html body .v3k-go .v3k-tags>div:first-child li::before{animation:warnIn .45s cubic-bezier(.3,1.5,.5,1) forwards !important;animation-delay:calc(var(--i)*.24s + .5s) !important}
+@keyframes warnIn{to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){html body .v3k-tags>div:first-child li::before{opacity:1;transform:none;animation:none !important}}
+html body .v3k-tags>div:first-child li{padding-left:32px}
+</style>
 </head><body>
 <title>Zenika.com Prototype</title>
 <meta name="claude:viewport-fit-sides" content="cover">
