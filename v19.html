@@ -156,6 +156,11 @@ html[data-theme="dark"][data-dk] .svc .svc-col.v3x-bb .sv-off:not(:last-child)::
 <style id="ct20-mob-z">@media(max-width:700px){html body #ct20 .ct-lg{width:68px !important;top:18px !important;right:18px !important}html body #ct20 .ct-h{padding-right:84px !important;font-size:clamp(24px,7vw,30px) !important;line-height:1.12 !important}}@media(min-width:701px) and (max-width:1000px){html body #ct20 .ct-h{padding-right:140px !important}}</style>
 <style id="svc-black">html[data-theme="dark"][data-dk] .svc .svc-off{background:#06070B !important}</style>
 <style id="svc-dark-glow">html[data-theme="dark"][data-dk] .svc .v3k-card{background:#0A0B10 !important;box-shadow:none !important}html[data-theme="dark"][data-dk] .svc.v3-neg .v3k-card{background:#0A0B10 !important;box-shadow:none !important}html[data-theme="dark"][data-dk] .svc.v3-neg .v3k-card::before{opacity:1 !important}</style>
+<style id="svc-align">html body .svc .svc-off{padding-left:clamp(24px,4vw,56px) !important;padding-right:clamp(24px,4vw,56px) !important}
+@media(min-width:901px){
+html body .svc .svc-off .svb-cols{grid-template-columns:repeat(2,minmax(0,1fr)) !important;column-gap:var(--tg,4vw) !important}
+html body .svc .svc-off .svb-cols>.svc-col{width:100% !important;max-width:none !important}}html,body{overflow-x:clip}</style>
+<script id="svc-align-js">(function(){function m(){var t=document.querySelector('.v3k-tags');if(!t)return;var g=parseFloat(getComputedStyle(t).columnGap);if(g>0)document.documentElement.style.setProperty('--tg',g+'px')}addEventListener('resize',m);addEventListener('load',m);m()})();</script>
 </head><body>
 <title>Zenika.com Prototype</title>
 <meta name="claude:viewport-fit-sides" content="cover">
