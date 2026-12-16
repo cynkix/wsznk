@@ -13,7 +13,7 @@ body{margin:0;font-family:Montserrat,system-ui,sans-serif;color:var(--ink);backg
 a{color:inherit}
 .top{position:absolute;inset:0 0 auto 0;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:22px clamp(20px,5vw,72px)}
 .logo{display:inline-flex;align-items:center;gap:12px;color:#fff;text-decoration:none;font-weight:700;font-size:26px;letter-spacing:-.01em}
-.logo img{width:44px;height:44px;display:block}
+.logo svg{width:44px;height:44px;display:block;flex:none}
 .back{display:inline-flex;align-items:center;gap:10px;height:42px;padding:0 20px;border-radius:999px;border:1.5px solid rgba(255,255,255,.6);color:#fff;text-decoration:none;font-weight:600;font-size:14px;background:transparent;cursor:pointer;font-family:inherit;transition:background .2s,border-color .2s}
 .back:hover,.back:focus-visible{background:rgba(255,255,255,.12);border-color:#fff;outline:none}
 .back svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
@@ -58,7 +58,7 @@ footer a{color:#fff;text-decoration:none}footer a:hover{text-decoration:underlin
 </style>
 </head>
 <body>
-<div class="top"><a class="logo" href="v19.html" aria-label="Zenika, accueil"><img src="img/zenika-logo.png" alt=""><span>zenika</span></a><button type="button" class="back" id="back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Retour</button></div>
+<div class="top"><a class="logo" href="v19.html" aria-label="Zenika, accueil"><svg class="lg" viewBox="0 0 480 480" width="36" height="36" aria-hidden="true"><defs><linearGradient id="lgz" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#EE2238"/><stop offset="1" stop-color="#BF1D67"/></linearGradient><clipPath id="lgc"><circle cx="240" cy="240" r="240"/></clipPath></defs><circle cx="240" cy="240" r="240" fill="url(#lgz)"/><polyline clip-path="url(#lgc)" points="-30,192 342,128 150,346 520,282" fill="none" stroke="#fff" stroke-width="58" stroke-linejoin="round" stroke-linecap="butt"/></svg><span>zenika</span></a><button type="button" class="back" id="back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Retour</button></div>
 <header class="hero"><i></i><i></i><div class="in"><div class="eb">Données personnelles</div><h1>Politique de <em>confidentialité</em></h1><p class="lead">Quelles données nous collectons, pourquoi, pendant combien de temps, et comment exercer vos droits.</p><div class="meta"><span>Pas de vente de données</span><span>Droits RGPD</span><span>Cookies sur consentement</span></div></div></header>
 <main>
 <nav class="toc" aria-label="Sommaire"><b>Sommaire</b><a href="#s1">Responsable du traitement</a><a href="#s2">Données collectées</a><a href="#s3">Finalités</a><a href="#s4">Bases légales</a><a href="#s5">Destinataires</a><a href="#s6">Durées de conservation</a><a href="#s7">Sécurité</a><a href="#s8">Vos droits</a><a href="#s9">Cookies</a><a href="#s10">Modifications</a></nav>
