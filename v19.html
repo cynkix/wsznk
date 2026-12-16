@@ -256,7 +256,7 @@ html[data-theme="dark"] body .svc .svc-off.svo-dark .v3x-bb .sv-offs .sv-off{box
 
 html body .svc .svc-off.svo-dark .v3x-bb .sv-offs .sv-off{border:0 !important;box-shadow:none !important}
 html body .svc .svc-off.svo-red .sv-offs .sv-off{background:#fff !important;box-shadow:none !important;border-radius:14px !important}
-html body .svc .svc-off.svo-red .v3x-bb .sv-offs .sv-off{border:0 !important;border-bottom:10px solid #E2001A !important;border-radius:14px !important}
+html body .svc .svc-off.svo-red .v3x-bb .sv-offs .sv-off{border:2px solid #E2001A !important;border-bottom-width:10px !important;border-radius:14px !important}
 html body .svc .svc-off.svo-red .v3x-of .sv-offs .sv-off{border:2px solid #0B0C10 !important;border-bottom-width:10px !important}
 html body .svc .svc-off.svo-red .sv-offs .sv-off:hover{box-shadow:none !important;transform:translateY(-2px)}
 html body .svc .svc-off.svo-red .v3x-bb .sv-off b,html body .svc .svc-off.svo-red .v3x-of .sv-off b{color:#0B0C10 !important}
@@ -3819,7 +3819,7 @@ upd()})();</script>
  <script id="svo-js">(function(){
 function init(){var o=document.querySelector('.svc-off');if(!o||o.querySelector('.svo-sw'))return;
 var s=document.createElement('div');s.className='svo-sw';
-s.innerHTML='<div role="group" aria-label="Affichage des items"><button type="button" data-m="" aria-pressed="true">Cartes</button><button type="button" data-m="svo-red" aria-pressed="false">Liste rouge</button><button type="button" data-m="svo-dark" aria-pressed="false">Liste noire</button></div>';
+s.innerHTML='<div role="group" aria-label="Affichage des items"><button type="button" data-m="" aria-pressed="true">V1</button><button type="button" data-m="svo-red" aria-pressed="false">V2</button><button type="button" data-m="svo-dark" aria-pressed="false">V3</button></div>';
 var cta=o.querySelector('.svc-cta');if(cta)o.insertBefore(s,cta);else o.appendChild(s);
 s.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;o.classList.remove('svo-red','svo-dark');if(b.dataset.m)o.classList.add(b.dataset.m);
 s.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed',String(x===b))})});}
