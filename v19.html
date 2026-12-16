@@ -4348,4 +4348,10 @@ html[data-theme="dark"] body .svc .svc-off .svc-cta .svo-sw>div{box-shadow:inset
 html body .svc .svc-off.svc-off.svo-v4s.svo-v4s.svo-dark.svo-dark.svo-v4.svo-v5 .v3x-bb .sv-offs{box-shadow:0 0 0 1.5px #E2001A !important}
 html[data-theme="dark"] body .svc .svc-off.svc-off.svo-v4s.svo-v4s.svo-dark.svo-dark.svo-v4.svo-v5 .v3x-bb .sv-offs{box-shadow:0 0 0 1.5px #FF4A5E !important}
 </style>
+<style id="v4-plus-icon">
+/* offres V4 : le « + » devient une petite icône placée avant chaque item (comme les pictos ✕ / ✓), plus de « + » entre les items */
+html body .svc .svc-off.svc-off.svo-v4s.svo-v4s.svo-dark.svo-dark.svo-v4.svo-v5 .svc-col.v3x-bb .sv-off.sv-off:not(:last-child)::after{display:none !important}
+html body .svc .svc-off.svc-off.svo-v4s.svo-v4s.svo-dark.svo-dark.svo-v4.svo-v5 .svc-col.v3x-bb .sv-off.sv-off .sv-lk b::before{content:"";display:inline-block;width:13px;height:13px;margin:0 9px 0 0;vertical-align:-1px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 4v16M4 12h16' stroke='%23E2001A' stroke-width='3' stroke-linecap='round' fill='none'/%3E%3C/svg%3E") center/contain no-repeat;-webkit-text-fill-color:initial}
+html[data-theme="dark"] body .svc .svc-off.svc-off.svo-v4s.svo-v4s.svo-dark.svo-dark.svo-v4.svo-v5 .svc-col.v3x-bb .sv-off.sv-off .sv-lk b::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 4v16M4 12h16' stroke='%23FF4A5E' stroke-width='3' stroke-linecap='round' fill='none'/%3E%3C/svg%3E")}
+</style>
 </body></html>
