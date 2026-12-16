@@ -4122,6 +4122,7 @@ html body .h2v-bc p{font-size:var(--fs-h3,22px) !important;line-height:var(--lh-
 .h2v-bt .h2v-bc:first-child{justify-self:start;align-items:flex-start;text-align:left}
 .h2v-bt .h2v-bc:last-child{justify-self:end;align-items:flex-end;text-align:right}
 @media(max-width:900px){.h2v-bt .h2v-bc:last-child{justify-self:start;align-items:flex-start;text-align:left}}
+html body .h2v-bt .h2v-bc:first-child,html body .h2v-bt .h2v-bc:last-child{justify-self:center !important;align-items:flex-start !important;text-align:left !important;padding-left:0 !important}
 </style>
 <script id="h20-v2-js">(function(){var s=document.getElementById('histoire');if(!s)return;var sw=s.querySelector('.h20-sw'),v2=s.querySelector('.h2v');if(!sw||!v2)return;
 sw.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;s.classList.toggle('h20v2',b.dataset.v==='2');sw.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed',String(x===b))})});
