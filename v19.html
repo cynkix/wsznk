@@ -280,6 +280,11 @@ html[data-theme="dark"] .svc .svc-off .svo-sw button{color:rgba(255,255,255,.7)}
 html[data-theme="dark"] .svc .svc-off .svo-sw button[aria-pressed="true"]{background:#1C1F27;color:#FF4A5E}
 @media(max-width:420px){.svc .svc-off .svo-sw button{padding:9px 12px;font-size:12.5px}}</style>
 <style id="cv-title-wrap">@media(max-width:1380px){html body .cult .cv-grid li h3,html body .cult[data-prop="b"] .cv-grid li:last-child h3,html body .cult[data-prop="d"] .cv-grid li:nth-child(8) h3{white-space:normal !important;max-width:none !important;overflow-wrap:break-word}}</style>
+<style id="mq-tog-css">.split{position:relative}.split .hx-mq{transition:opacity .35s ease}.split.mq-off .hx-mq{opacity:0}
+.split .mq-tog{position:absolute;right:clamp(14px,2.2vw,32px);bottom:clamp(14px,2.2vw,28px);z-index:6;width:36px;height:36px;border-radius:50%;border:1px solid rgba(255,255,255,.28);background:rgba(10,11,16,.45);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:#fff;font:400 17px/1 system-ui,"Apple Color Emoji","Segoe UI Emoji",sans-serif;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;opacity:.55;transition:opacity .2s,border-color .2s,transform .2s;padding:0}
+.split .mq-tog:hover,.split .mq-tog:focus-visible{opacity:1;border-color:rgba(255,255,255,.6);transform:scale(1.06);outline:none}
+.split.mq-off .mq-tog span{opacity:.45;text-decoration:line-through}
+@media(max-width:700px){.split .mq-tog{width:32px;height:32px;font-size:15px}}</style>
 </head><body>
 <title>Zenika.com Prototype</title>
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -3830,4 +3835,9 @@ if(document.readyState!=='loading')init();else document.addEventListener('DOMCon
 setTimeout(init,800);setTimeout(init,2500);
 new MutationObserver(function(){if(!document.querySelector('.svc-off .svo-sw'))init()}).observe(document.body,{childList:true,subtree:true});
 })();</script>
+<script>(function(){var s=document.querySelector('.split');if(!s||s.querySelector('.mq-tog'))return;
+var b=document.createElement('button');b.type='button';b.className='mq-tog';b.innerHTML='<span aria-hidden="true">🔤</span>';
+function set(off,save){s.classList.toggle('mq-off',off);b.setAttribute('aria-pressed',off?'true':'false');b.setAttribute('aria-label',off?'Afficher les mots qui défilent':'Masquer les mots qui défilent');b.title=b.getAttribute('aria-label');if(save){try{localStorage.setItem('zk-mq',off?'off':'on')}catch(e){}}}
+var off=false;try{off=localStorage.getItem('zk-mq')==='off'}catch(e){}
+set(off,false);b.addEventListener('click',function(){set(!s.classList.contains('mq-off'),true)});s.appendChild(b);})();</script>
 </body></html>
