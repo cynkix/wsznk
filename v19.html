@@ -4141,9 +4141,11 @@ html body .cult .cv-grid p{font-size:var(--fs-bm) !important;line-height:var(--l
 /* Body L */
 html body .spl p.hx-pre{font-size:var(--fs-bl) !important;line-height:var(--lh-bl) !important}
 /* Boutons L */
-html body .spl a.hz-ghost,html body a.zx-btn,html body #contact button.btn,html body .h2v-btn,html body .h2v-ghost,html body a.mm-cta,html body a.fcta{font-size:var(--fs-btn) !important;font-weight:var(--fw-btn) !important;height:var(--h-btn) !important;min-height:var(--h-btn) !important;padding-top:0 !important;padding-bottom:0 !important;padding-left:var(--px-btn) !important;padding-right:var(--px-btn) !important;border-radius:var(--r-btn) !important;display:inline-flex !important;align-items:center !important;justify-content:center !important;box-sizing:border-box !important}
+html body .spl a.hz-ghost,html body a.zx-btn,html body #contact button.btn,html body .h2v-btn,html body .h2v-ghost,html body a.mm-cta{font-size:var(--fs-btn) !important;font-weight:var(--fw-btn) !important;height:var(--h-btn) !important;min-height:var(--h-btn) !important;padding-top:0 !important;padding-bottom:0 !important;padding-left:var(--px-btn) !important;padding-right:var(--px-btn) !important;border-radius:var(--r-btn) !important;display:inline-flex !important;align-items:center !important;justify-content:center !important;box-sizing:border-box !important}
 /* Boutons S */
-html body a.join,html body a.hct{font-size:var(--fs-btn-s) !important;font-weight:var(--fw-btn-s) !important;height:var(--h-btn-s) !important;min-height:var(--h-btn-s) !important;border-radius:var(--r-btn) !important;box-sizing:border-box !important}
+html body a.fcta{padding-left:var(--px-btn-s) !important;padding-right:var(--px-btn-s) !important;padding-top:0 !important;padding-bottom:0 !important;display:inline-flex !important;align-items:center !important;gap:8px}
+html body a.fcta svg{width:13px !important;height:13px !important}
+html body a.join,html body a.hct,html body a.fcta{font-size:var(--fs-btn-s) !important;font-weight:var(--fw-btn-s) !important;height:var(--h-btn-s) !important;min-height:var(--h-btn-s) !important;border-radius:var(--r-btn) !important;box-sizing:border-box !important}
 </style>
 <style id="h20-v1">
 /* 20 ans V1 : d'après la maquette (titre, frise, textes, titre de clôture, boutons) */
@@ -4245,5 +4247,19 @@ html[data-theme="dark"] body .h2v-c .c-chips li:not(.c-trail):not(.c-on)::after,
 html[data-theme="dark"] body .h2v-c .c-trail::before{background:#A7ADBA}
 html[data-theme="dark"] body .h2v-c .c-bt{border-top-color:rgba(255,255,255,.16)}
 @media(max-width:900px){html body .h2v-c .c-cta{justify-self:start}}
+</style>
+<style id="h20-v3c">
+/* 20 ans V3 : flèches plus longues entre les puces, flèche qui dépasse un peu le centre après « IA » */
+.h2v-c{--g:clamp(26px,3.3vw,47px)}
+html body .h2v-c .c-chips{width:calc(50% + 80px)}
+html body .h2v-c .c-chips li:not(.c-trail):not(:last-of-type){margin-right:var(--g)}
+html body .h2v-c .c-chips li.c-on.c-on.c-on{margin-right:6px}
+html body .h2v-c .c-chips li:not(.c-trail):not(.c-on)::after{left:calc(100% + 5px);width:calc(var(--g) - 10px);height:1.5px;margin-top:-.75px;background:#5B6275;border-radius:1px}
+html body .h2v-c .c-chips li:not(.c-trail):not(.c-on)::before{content:"";position:absolute;left:calc(100% + var(--g) - 15px);top:50%;width:9px;height:9px;margin-top:-4.5px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M3 1.5L7.5 6L3 10.5' stroke='%235B6275' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E") center/contain no-repeat}
+html body .h2v-c .c-trail::after{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M3 1.5L7.5 6L3 10.5' stroke='%235B6275' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E");width:9px;height:9px;margin-top:-4.5px}
+html[data-theme="dark"] body .h2v-c .c-chips li:not(.c-trail):not(.c-on)::after{background:#A7ADBA}
+html[data-theme="dark"] body .h2v-c .c-chips li:not(.c-trail):not(.c-on)::before,html[data-theme="dark"] body .h2v-c .c-trail::after{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M3 1.5L7.5 6L3 10.5' stroke='%23A7ADBA' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E")}
+@media(max-width:1240px) and (min-width:901px){html body .h2v-c .c-chips{width:100%}.h2v-c{--g:26px}}
+@media(max-width:900px){.h2v-c{--g:30px}html body .h2v-c .c-chips{width:100%}}
 </style>
 </body></html>
