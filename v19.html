@@ -4023,4 +4023,18 @@ html body .split .hx-mq{bottom:66px !important}
 html body .split .hx-mq span{font-size:clamp(48px,5.4vw,78px) !important}
 @media(max-width:700px){html body .split .hx-mq{bottom:60px !important}html body .split .hx-mq span{font-size:clamp(40px,11vw,56px) !important}}
 </style>
+<style id="left-rule">
+/* Colonne gauche (building blocks) : filet vertical qui se trace un à un à l'arrivée sur la section */
+html body .svc .svc-off .v3x-bb .sv-offs .sv-off{position:relative !important}
+html body .svc .svc-off .v3x-bb .sv-offs .sv-off::before{content:"" !important;display:block !important;position:absolute !important;left:0 !important;top:2px !important;bottom:2px !important;width:3px !important;border-radius:3px !important;background:linear-gradient(180deg,#EE2238,#BF1D67) !important;transform:scaleY(0) !important;transform-origin:50% 0 !important;transition:transform .8s cubic-bezier(.22,1,.36,1) !important;pointer-events:none}
+html body .svc .svc-off.in .v3x-bb .sv-offs .sv-off::before{transform:scaleY(1) !important}
+html body .svc .svc-off.in .v3x-bb .sv-offs .sv-off:nth-child(1)::before{transition-delay:.35s !important}
+html body .svc .svc-off.in .v3x-bb .sv-offs .sv-off:nth-child(2)::before{transition-delay:.85s !important}
+html body .svc .svc-off.in .v3x-bb .sv-offs .sv-off:nth-child(3)::before{transition-delay:1.35s !important}
+html body .svc .svc-off.in .v3x-bb .sv-offs .sv-off:nth-child(4)::before{transition-delay:1.85s !important}
+html body .svc .svc-off.in .v3x-bb .sv-offs .sv-off:nth-child(5)::before{transition-delay:2.35s !important}
+html body .svc .svc-off .v3x-bb .sv-off .sv-lk{padding-left:20px !important}
+html[data-theme="dark"] body .svc .svc-off .v3x-bb .sv-offs .sv-off::before{background:linear-gradient(180deg,#FF4A66,#E0338A) !important}
+@media(prefers-reduced-motion:reduce){html body .svc .svc-off .v3x-bb .sv-offs .sv-off::before{transform:scaleY(1) !important;transition:none !important}}
+</style>
 </body></html>
