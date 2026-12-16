@@ -4127,4 +4127,22 @@ html body .h2v-bt .h2v-bc:first-child,html body .h2v-bt .h2v-bc:last-child{justi
 <script id="h20-v2-js">(function(){var s=document.getElementById('histoire');if(!s)return;var sw=s.querySelector('.h20-sw'),v2=s.querySelector('.h2v');if(!sw||!v2)return;
 sw.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;s.classList.toggle('h20v2',b.dataset.v==='2');sw.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed',String(x===b))})});
 if('IntersectionObserver' in window){new IntersectionObserver(function(en,o){en.forEach(function(x){if(x.isIntersecting){v2.classList.add('on');o.unobserve(v2)}})},{threshold:.3}).observe(v2)}else v2.classList.add('on');})();</script>
+<style id="body-btn-scale">
+/* ===== Textes courants & boutons (tokens) ===== */
+:root{
+  --fs-bl:18px;--lh-bl:1.55;--fw-bl:400;          /* body L : intro hero */
+  --fs-bm:16px;--lh-bm:1.5;--fw-bm:400;           /* body M : texte courant */
+  --fs-bs:14px;--lh-bs:1.45;--fw-bs:400;          /* body S : descriptions courtes, mentions */
+  --fs-btn:16px;--fw-btn:600;--h-btn:48px;--px-btn:28px;--r-btn:999px;      /* bouton L */
+  --fs-btn-s:14px;--fw-btn-s:600;--h-btn-s:36px;--px-btn-s:16px;            /* bouton S (header, nav) */
+}
+/* Body M */
+html body .cult .cv-grid p{font-size:var(--fs-bm) !important;line-height:var(--lh-bm) !important;font-weight:var(--fw-bm) !important}
+/* Body L */
+html body .spl p.hx-pre{font-size:var(--fs-bl) !important;line-height:var(--lh-bl) !important}
+/* Boutons L */
+html body .spl a.hz-ghost,html body a.zx-btn,html body #contact button.btn,html body .h2v-btn,html body .h2v-ghost,html body a.mm-cta,html body a.fcta{font-size:var(--fs-btn) !important;font-weight:var(--fw-btn) !important;height:var(--h-btn) !important;min-height:var(--h-btn) !important;padding-top:0 !important;padding-bottom:0 !important;padding-left:var(--px-btn) !important;padding-right:var(--px-btn) !important;border-radius:var(--r-btn) !important;display:inline-flex !important;align-items:center !important;justify-content:center !important;box-sizing:border-box !important}
+/* Boutons S */
+html body a.join,html body a.hct{font-size:var(--fs-btn-s) !important;font-weight:var(--fw-btn-s) !important;height:var(--h-btn-s) !important;min-height:var(--h-btn-s) !important;border-radius:var(--r-btn) !important;box-sizing:border-box !important}
+</style>
 </body></html>
