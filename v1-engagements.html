@@ -2300,4 +2300,30 @@ im.onerror=function(){if(im.src.indexOf('hqdefault')<0){im.src=U+'hqdefault.jpg'
 bt.appendChild(im);bt.insertAdjacentHTML('beforeend','<i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></i>');
 bt.addEventListener('click',function(){o.click()});v.appendChild(bt);v.classList.add('has-poster')}
 })()</script>
+<script id="kpi-scroll-js">(function(){
+/* KPI animés dès l'apparition de la carte au scroll (et plus seulement dans la fenêtre agrandie) */
+var rm=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches;
+var SEL='text.eg-huge,text.eg-big,text.eg-big3';
+function prep(v){if(v.__kp)return;v.__kp=[];v.querySelectorAll(SEL).forEach(function(tx){var n=tx.firstChild;if(!n||n.nodeType!==3)return;var s=n.nodeValue,m=s.match(/^(\d+(?:[\s  ]\d{3})*)(.*)$/);if(!m)return;var raw=m[1],end=parseInt(raw.replace(/\D/g,''),10);if(!end)return;var sep=(raw.match(/[\s\u00a0\u202f]/)||[''])[0];v.__kp.push({n:n,end:end,sep:sep,rest:m[2],full:s})})}
+function fmt(x,sep){var s=String(x);return sep?s.replace(/\B(?=(\d{3})+(?!\d))/g,sep):s}
+function run(v){prep(v);if(rm)return;v.__kp.forEach(function(o){var t0=null;o.n.nodeValue=fmt(0,o.sep)+o.rest;
+function tick(t){if(!t0)t0=t;var p=Math.min(1,(t-t0-250)/1300);if(p<0)p=0;var x=Math.round(o.end*(1-Math.pow(1-p,3)));o.n.nodeValue=fmt(x,o.sep)+o.rest;if(p<1)requestAnimationFrame(tick);else o.n.nodeValue=o.full}
+requestAnimationFrame(tick)})}
+function show(v){if(v.classList.contains('on'))return;v.classList.add('on');run(v)}
+function hide(v){v.classList.remove('on');prep(v);v.__kp.forEach(function(o){o.n.nodeValue=o.full})}
+var cards=[].slice.call(document.querySelectorAll('.eg-stack:not(.mx-host) .eh-p'));
+cards.forEach(function(p){p.querySelectorAll('.egv').forEach(function(v){prep(v);v.classList.remove('on')})});
+if(!('IntersectionObserver' in window)){cards.forEach(function(p){p.querySelectorAll('.egv').forEach(show)});return}
+var io=new IntersectionObserver(function(es){es.forEach(function(e){var vs=e.target.querySelectorAll('.egv');
+if(e.intersectionRatio>=.4){vs.forEach(show)}else if(e.intersectionRatio===0){vs.forEach(hide)}})},{threshold:[0,.4]});
+cards.forEach(function(p){io.observe(p)});
+/* fenêtre agrandie : toujours animée, même pour une carte jamais vue */
+new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(function(n){if(n.nodeType!==1)return;var h=n.classList&&n.classList.contains('mx-host')?n:n.querySelector&&n.querySelector('.mx-host');if(h)setTimeout(function(){h.querySelectorAll('.egv').forEach(function(v){v.classList.remove('on');void v.getBoundingClientRect();show(v)})},0)})})}).observe(document.body,{childList:true});
+})()</script>
+<style id="hx-dot-z">
+/* point de la timeline : plus gros, avec le Z blanc de Zenika */
+.hx-d{width:42px !important;height:42px !important;margin:-21px 0 0 -21px !important;background:#EE2238 url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M5.5 6.5h13L5.5 17.5h13' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/></svg>") center/78% no-repeat !important;box-shadow:0 0 0 4px rgba(238,34,56,.18),0 6px 16px rgba(226,0,26,.38)}
+html[data-theme="dark"] .hx-d{box-shadow:0 0 0 4px rgba(255,74,94,.22),0 6px 18px rgba(0,0,0,.5)}
+@media(max-width:700px){.hx-d{width:34px !important;height:34px !important;margin:-17px 0 0 -17px !important}}
+</style>
 </body></html>
