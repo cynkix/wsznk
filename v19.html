@@ -3924,4 +3924,35 @@ function init(){build();if(read())bar.style.display='none';else setTimeout(showB
   document.addEventListener('click',function(e){var b=e.target.closest('[data-zk-cookies]');if(b){e.preventDefault();openM()}});window.zkCookies={open:openM,get:read}}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 })();</script>
+<style id="type-scale">
+/* ===== Échelle typographique (tokens) =====
+   H1 = titre hero · H2 = titres de section · H3 = chapôs / sous-titres de section */
+:root{
+  --fs-h1:48px;--lh-h1:1.06;--fw-h1:700;--ls-h1:-.025em;
+  --fs-h2:38px;--lh-h2:1.12;--fw-h2:700;--ls-h2:-.02em;
+  --fs-h3:22px;--lh-h3:1.5;--fw-h3:600;--ls-h3:0;
+}
+@media(max-width:1024px){:root{--fs-h1:40px;--fs-h2:32px;--fs-h3:20px}}
+@media(max-width:700px){:root{--fs-h1:30px;--fs-h2:26px;--fs-h3:16px}}
+/* H1 */
+html body h1,html body .spl h1{font-size:var(--fs-h1) !important;line-height:var(--lh-h1) !important;font-weight:var(--fw-h1) !important;letter-spacing:var(--ls-h1) !important}
+/* H2 */
+html body .svb-h,
+html body .cult h2,
+html body .cult .cv-head h2,
+html body .cband h2,
+html body .dz .dz-h,
+html body .dz2 .dz-h,
+html body .clients .cl-head h2,
+html body .cl5 h2,
+html body #ct20 h2.ct-h{font-size:var(--fs-h2) !important;line-height:var(--lh-h2) !important;font-weight:var(--fw-h2) !important;letter-spacing:var(--ls-h2) !important}
+html body .svc .v3k-hd h3{font-size:min(var(--fs-h2),calc((100cqw - 4.6vw) / 26.4)) !important;line-height:var(--lh-h2) !important;font-weight:var(--fw-h2) !important;letter-spacing:var(--ls-h2) !important}
+@media(max-width:900px){html body .svc .v3k-hd h3{font-size:min(var(--fs-h2),calc(100cqw / 13.2)) !important}}
+@media(max-width:900px){html body .v3k-tags>div>h3{font-size:min(var(--fs-h2),5.7vw) !important;line-height:var(--lh-h2) !important;font-weight:var(--fw-h2) !important;letter-spacing:var(--ls-h2) !important}}
+/* H3 */
+html body .cult .cv-lead,
+html body #ct20 .ct-h .ct-sub,
+html body #ct20 .ct-p,
+html body .cl5 .cl-sub2{font-size:var(--fs-h3) !important;line-height:var(--lh-h3) !important;font-weight:var(--fw-h3) !important;letter-spacing:var(--ls-h3) !important}
+</style>
 </body></html>
