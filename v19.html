@@ -4371,4 +4371,31 @@ html[data-theme="dark"] body .svc .svc-off.svc-off.svo-v4s.svo-v4s.svo-dark.svo-
 }
 @media(min-width:1300px){html body .h2v-d .d-nw{white-space:nowrap}}
 </style>
+<style id="h20-v4-light">
+/* 20 ans V4 : la phrase « s'allume » mot à mot au fil du scroll ; les étapes Agilité → IA s'allument ensuite et dérivent légèrement (parallaxe) */
+html body .h2v-d .lw{opacity:.2;transition:opacity .35s ease}
+html body .h2v-d .lw.on{opacity:1}
+html body .h2v-d .c-chips li:not(.c-trail){transition:opacity .5s ease calc(.2s + var(--k,0)*.35s),transform .5s ease calc(.2s + var(--k,0)*.35s),box-shadow .45s ease,background-color .45s ease}
+html body .h2v-d .c-chips li:nth-child(1){--pd:.6}html body .h2v-d .c-chips li:nth-child(2){--pd:1}html body .h2v-d .c-chips li:nth-child(3){--pd:1.4}html body .h2v-d .c-chips li:nth-child(4){--pd:1.8}
+@media(min-width:1100px){html body .h2v-d .c-chips li:not(.c-trail){translate:0 calc(var(--par,0) * var(--pd,0) * -9px)}}
+html body .h2v-d .c-chips li.lit:not(.c-on){box-shadow:0 0 0 4px rgba(226,0,26,.13);background-color:#FFF1F3}
+html body .h2v-d .c-chips li.c-on.lit{box-shadow:0 0 0 5px rgba(226,0,26,.18),0 10px 22px -10px rgba(226,0,26,.7)}
+html[data-theme="dark"] body .h2v-d .c-chips li.lit:not(.c-on){box-shadow:0 0 0 4px rgba(255,74,94,.18);background-color:rgba(255,74,94,.1)}
+html[data-theme="dark"] body .h2v-d .c-chips li.c-on.lit{box-shadow:0 0 0 5px rgba(255,74,94,.25),0 10px 22px -10px rgba(226,0,26,.8)}
+@media(prefers-reduced-motion:reduce){html body .h2v-d .lw{opacity:1 !important;transition:none}html body .h2v-d .c-chips li{translate:none !important}}
+</style>
+<script id="h20-v4-light-js">(function(){var c=document.getElementById('ct20d');if(!c)return;
+var words=[],reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches;
+function wrap(n){[].slice.call(n.childNodes).forEach(function(k){if(k.nodeType===3){var f=document.createDocumentFragment();k.textContent.split(/(\s+)/).forEach(function(w){if(!w)return;if(/^\s+$/.test(w))f.appendChild(document.createTextNode(w));else{var s=document.createElement('span');s.className='lw';s.textContent=w;f.appendChild(s);words.push(s)}});k.parentNode.replaceChild(f,k)}else if(k.nodeType===1)wrap(k)})}
+c.querySelectorAll('.c-hl,.c-hr').forEach(wrap);
+var chips=[].slice.call(c.querySelectorAll('.c-chips li:not(.c-trail)'));
+function upd(){if(!c.offsetParent)return;var r=c.getBoundingClientRect(),vh=window.innerHeight||800;
+var p=reduce?1:Math.max(0,Math.min(1,(vh*.88-r.top)/(vh*.55)));
+var n=Math.round(Math.min(1,p/.7)*words.length);words.forEach(function(w,i){w.classList.toggle('on',i<n)});
+var q=Math.max(0,Math.min(1,(p-.45)/.55));chips.forEach(function(ch,i){ch.classList.toggle('lit',q*chips.length>i+.01)});
+c.style.setProperty('--par',(p-.5).toFixed(3))}
+var tk=false;function req(){if(tk)return;tk=true;requestAnimationFrame(function(){tk=false;upd()})}
+window.addEventListener('scroll',req,{passive:true});window.addEventListener('resize',req);
+var sw=document.querySelector('.h20-sw');if(sw)sw.addEventListener('click',function(){setTimeout(upd,120)});
+upd()})();</script>
 </body></html>
