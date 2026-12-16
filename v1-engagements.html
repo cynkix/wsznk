@@ -2281,24 +2281,11 @@ try{var nx=sessionStorage.getItem('vb-next');if(nx){sessionStorage.removeItem('v
 .evid.has-thumb>.ev-bg{display:none}
 .evid.has-thumb>.ev-thumb{opacity:1;filter:none}
 .evid.has-thumb::after{background:linear-gradient(180deg,rgba(2,2,3,.25),rgba(2,2,3,.55)),radial-gradient(70% 80% at 50% 50%,rgba(2,2,3,.45),rgba(2,2,3,.05) 75%) !important}
-.eh-p[data-k="0"] .ev-poster{position:relative;display:block;width:min(100%,440px);aspect-ratio:16/9;padding:0;border:0;border-radius:20px;overflow:hidden;cursor:pointer;background:#0b0c10;box-shadow:0 18px 40px rgba(0,0,0,.45),0 0 0 1px rgba(255,255,255,.18);transition:transform .25s ease,box-shadow .25s ease}
-.eh-p[data-k="0"] .ev-poster:hover{transform:translateY(-3px) scale(1.015);box-shadow:0 24px 50px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.3)}
-.eh-p[data-k="0"] .ev-poster:focus-visible{outline:3px solid #fff;outline-offset:4px}
-.eh-p[data-k="0"] .ev-poster img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.eh-p[data-k="0"] .ev-poster i{position:absolute;left:50%;top:50%;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;background:linear-gradient(86deg,#EE2238,#BF1D67);display:grid;place-items:center;box-shadow:0 8px 22px rgba(226,0,26,.5)}
-.eh-p[data-k="0"] .ev-poster i svg{width:24px;height:24px;fill:#fff;margin-left:3px}
-.eh-p[data-k="0"] .eh-v.has-poster>svg{display:none}
 </style>
 <script id="evid-thumb-js">(function(){
 var U='https://img.youtube.com/vi/SWHK2MkU_xE/';
 var b=document.getElementById('eg-video'),th=b&&b.querySelector('.ev-thumb');
 if(th){th.onload=function(){b.classList.add('has-thumb')};th.onerror=function(){if(th.src.indexOf('hqdefault')<0){th.src=U+'hqdefault.jpg'}else{th.remove()}};if(th.complete&&th.naturalWidth>1)b.classList.add('has-thumb')}
-var v=document.querySelector('.eh-p[data-k="0"] .eh-v'),o=document.getElementById('evid-open');
-if(v&&o){var bt=document.createElement('button');bt.type='button';bt.className='ev-poster';bt.setAttribute('aria-label','Lire la vidéo Code the world');
-var im=new Image();im.alt='';im.decoding='async';im.src=U+'maxresdefault.jpg';
-im.onerror=function(){if(im.src.indexOf('hqdefault')<0){im.src=U+'hqdefault.jpg'}else{bt.remove();v.classList.remove('has-poster')}};
-bt.appendChild(im);bt.insertAdjacentHTML('beforeend','<i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></i>');
-bt.addEventListener('click',function(){o.click()});v.appendChild(bt);v.classList.add('has-poster')}
 })()</script>
 <script id="kpi-scroll-js">(function(){
 /* KPI animés dès l'apparition de la carte au scroll (et plus seulement dans la fenêtre agrandie) */
