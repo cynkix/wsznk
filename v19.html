@@ -4213,4 +4213,8 @@ html[data-theme="dark"] .h2v-c .c-eye{color:#A7ADBA}
 @media(max-width:900px){.h2v-c .c-top{grid-template-columns:1fr}.h2v-c .c-chips li:not(:last-child){margin-right:26px}}
 @media(prefers-reduced-motion:reduce){.h2v-c .c-chips li{transition:none !important;opacity:1 !important;transform:none !important}}
 </style>
+<style id="v3k-keep-pictos">
+/* Les pictos ✕ / ✓ restent affichés pendant la superposition (état sombre v3-neg) */
+html body .svc.v3-neg .v3k-tags li::before,html body .svc.v3-neg .v3k-tags>div:first-child li::before,html body .svc.v3-neg .v3k-tags>div:last-child li::before{opacity:1 !important;transform:none !important;animation:none !important}
+</style>
 </body></html>
