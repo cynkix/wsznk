@@ -4549,4 +4549,14 @@ html body .thm svg,html body .mm-thm svg,html body .mm-x svg,html body .mm-bt sv
 html body #culture .cv-grid li .cv-ic{padding:8px !important;box-sizing:border-box}
 html body #culture.cult:is([data-cv="b"],[data-cv="c"]) .cv-grid li .cv-ic{width:var(--ic-l) !important;height:var(--ic-l) !important;padding:0 !important}
 </style>
+<style id="svc-rythme">
+/* Rythme unique pour « Nous maîtrisons… » et le bloc offres : même marge extérieure, même écart entre colonnes, même espace avant le bouton */
+.svc{--svs:clamp(32px,3.9vw,56px)}
+@media(max-width:900px){.svc{--svs:clamp(20px,5.6vw,32px)}}
+html body .svc .v3k-card{padding:var(--svs) !important}
+html body .svc .v3k-card .v3k-hd,html body .svc .v3k-card .v3k-tags{column-gap:var(--svs) !important}
+html body .svc .svc-off.svb-card{padding:var(--svs) !important;row-gap:var(--svs) !important}
+html body .svc .svc-off .svb-cols{column-gap:var(--svs) !important;row-gap:var(--svs) !important;margin-top:0 !important}
+html body .svc .svc-off .svc-cta{margin-top:0 !important}
+</style>
 </body></html>
