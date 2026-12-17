@@ -4417,10 +4417,15 @@ html body .svc .svc-off.svo-t .svc-sep{display:none !important}
 @media(prefers-reduced-motion:no-preference){html body .svc .svc-off.svo-t .svb-cols>.svc-col{will-change:translate}}
 /* V4 : les listes du panneau sombre « Nous maîtrisons » s'effacent à mesure que les blocs glissent dessus (variable --cov posée par le script) ; bloc de gauche opaque en mode sombre */
 html body .svc .v3k-card>*{transition:none}
-html body .svc.svo-t4 .v3k-card .v3k-tags{opacity:calc(1 - .88*var(--cov,0))}/* seules les listes s'effacent ; les titres restent nets */
 html[data-theme="dark"][data-theme="dark"][data-theme="dark"] body .svc .svc-off.svo-dark.svo-dark.svo-dark.svo-v4.svo-t.svo-t .svc-col.v3x-bb ul.sv-offs.pl{background:#14161C !important;background-color:#14161C !important;background-image:none !important}
-/* V4 : le fond sombre descend sous les deux blocs superposés (il couvre la hauteur visible, sous l'en-tête) */
-@media(min-width:901px){html body .svc.svo-t4 .v3k-card{min-height:calc(100vh - 100px) !important;min-height:calc(100svh - 100px) !important;box-sizing:border-box}}
+/* V4 : même mise en page que V3 pour les deux blocs ; le « + » passe devant le titre (comme les ✗ / ✓ du panneau) */
+html body .svc .svc-off.svo-t .svc-col.v3x-bb .sv-off::after{display:none !important}
+html body .svc .svc-off.svo-t .svc-col.v3x-bb .sv-off .sv-lk{position:relative;padding-left:52px !important}
+html body .svc .svc-off.svo-t .svc-col.v3x-bb .sv-off .sv-lk::before{content:"";position:absolute;left:22px;top:17px;width:20px;height:20px;background:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23E60039%22 stroke-width=%222.6%22 stroke-linecap=%22round%22%3E%3Cpath d=%22M12 4.5v15M4.5 12h15%22/%3E%3C/svg%3E") center/100% 100% no-repeat}
+html[data-theme="dark"] body .svc .svc-off.svo-t .svc-col.v3x-bb .sv-off .sv-lk::before{background-image:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23FF4A5E%22 stroke-width=%222.6%22 stroke-linecap=%22round%22%3E%3Cpath d=%22M12 4.5v15M4.5 12h15%22/%3E%3C/svg%3E")}
+/* V4 : le panneau sombre est calé à la hauteur exacte (--pin-h, mesurée) : titre + blocs + bouton, sans espace en trop ; les listes disparaissent sous les blocs (--cov) */
+@media(min-width:901px){html body .svc.svo-t4 .v3k-card{height:var(--pin-h,auto) !important;min-height:0 !important;box-sizing:border-box}}
+html body .svc.svo-t4 .v3k-card .v3k-tags{opacity:clamp(0,calc(1 - 2.2*var(--cov,0)),1)}
 </style>
 <style id="h20-v3-final">
 /* 20 ans : même ombre que le panneau des convictions (le filet 1 px est conservé) */
@@ -4631,16 +4636,25 @@ function req(){if(!ticking){ticking=true;requestAnimationFrame(upd)}}
 addEventListener('scroll',req,{passive:true});addEventListener('resize',req);setTimeout(upd,900);
 })();</script>
 <script id="svo-par-js">(function(){
-var o,tick=false,rm=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches;
-function cols(){o=o||document.querySelector('.svc-off');return o?o.querySelectorAll('.svb-cols>.svc-col'):[]}
-function upd(){tick=false;if(!o)cols();if(!o)return;var C=cols(),i,sv=o.closest('.svc'),dk=sv&&sv.querySelector('.v3k-card');
-var on=o.classList.contains('svo-t');if(sv)sv.classList.toggle('svo-t4',on);
-if(on&&dk){var a=o.getBoundingClientRect(),d=dk.getBoundingClientRect();sv.style.setProperty('--cov',Math.max(0,Math.min(1,(d.bottom-a.top)/Math.max(1,d.height))).toFixed(3))}else if(sv)sv.style.removeProperty('--cov');
-if(rm||!on){for(i=0;i<C.length;i++)C[i].style.translate='';return}
-var r=o.getBoundingClientRect(),vh=innerHeight||800;if(r.bottom<-200||r.top>vh+200)return;
-var p=((r.top+r.height/2)-vh/2)/vh;p=Math.max(-1,Math.min(1,p)),k=innerWidth<=900?10:26;
-for(i=0;i<C.length;i++)C[i].style.translate='0 '+(p*k*(i%2?1:-1)).toFixed(1)+'px'}
+/* Offres V4 : hauteur calée du panneau sombre, effacement des listes sous les blocs, léger « aimant » au point calé (sans bloquer le défilement) */
+var o,tick=false,rm=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches,idle=null,nudging=false,force=true;
+function els(){o=o||document.querySelector('.svc-off');if(!o)return null;var sv=o.closest('.svc');return sv?{o:o,sv:sv,dk:sv.querySelector('.v3k-card'),cols:o.querySelectorAll('.svc-col.v3x-bb,.svc-col.v3x-of'),tags:sv.querySelector('.v3k-tags'),hd:sv.querySelector('.v3k-hd')}:null}
+function geom(E){var on=E.o.classList.contains('svo-t');E.sv.classList.toggle('svo-t4',on);
+if(!on||!E.dk){E.sv.style.removeProperty('--pin-h');E.sv.style.removeProperty('--cov');return null}
+var big=innerWidth>900,bt=1e9;[].forEach.call(E.cols,function(c){bt=Math.min(bt,c.getBoundingClientRect().top)});
+var dk=E.dk.getBoundingClientRect(),hd=E.hd.getBoundingClientRect(),or=E.o.getBoundingClientRect(),tg=E.tags.getBoundingClientRect();
+if(big){var tb=0;[].forEach.call(E.hd.querySelectorAll('h3'),function(h){var r=document.createRange();r.selectNodeContents(h);tb=Math.max(tb,r.getBoundingClientRect().bottom)});var a=(tb||hd.bottom)-dk.top+18,H=Math.round(a+(or.bottom-bt));
+/* hauteur = (haut du panneau jusqu'aux blocs) + (blocs + bouton) : à la fin du collage, titre + blocs sont exactement calés */
+var cur=parseFloat(E.sv.style.getPropertyValue('--pin-h'));if((force||isNaN(cur))&&dk.top>-1&&dk.top<innerHeight*.5&&!(Math.abs(cur-H)<=1))E.sv.style.setProperty('--pin-h',H+'px');
+var top0=parseFloat(getComputedStyle(E.dk).top)||0;return{on:true,big:true,delta:or.bottom-(top0+H),bt:bt,tg:tg}}
+return{on:true,big:false,bt:bt,tg:tg}}
+function upd(){tick=false;var E=els();if(!E)return;var g=geom(E);if(!g)return;
+var cov=Math.max(0,Math.min(1,(g.tg.bottom-g.bt)/Math.max(1,g.tg.height)));E.sv.style.setProperty('--cov',cov.toFixed(3));
+if(g.big&&!rm&&!nudging){clearTimeout(idle);if(g.delta>4&&g.delta<90)idle=setTimeout(function(){var E2=els();var g2=E2&&geom(E2);if(g2&&g2.big&&g2.delta>4&&g2.delta<90){nudging=true;scrollBy({top:g2.delta,behavior:'smooth'});setTimeout(function(){nudging=false},700)}},220)}}
 function req(){if(!tick){tick=true;requestAnimationFrame(upd)}}
-addEventListener('scroll',req,{passive:true});addEventListener('resize',req);document.addEventListener('svo-change',function(){setTimeout(upd,30)});
+/* résistance : autour du point calé, la molette avance plus lentement ; le défilement n'est jamais bloqué */
+addEventListener('wheel',function(e){if(rm||innerWidth<=900||e.ctrlKey||!o||!o.classList.contains('svo-t'))return;var E=els();if(!E)return;var g=geom(E);if(!g||!g.big)return;
+if(g.delta>-12&&g.delta<60&&e.deltaY>0&&Math.abs(e.deltaY)<400&&e.deltaMode===0){e.preventDefault();scrollBy(0,e.deltaY*.4)}},{passive:false});
+addEventListener('scroll',req,{passive:true});addEventListener('resize',function(){force=true;req()});document.addEventListener('svo-change',function(){force=true;setTimeout(upd,30)});setTimeout(function(){force=true;upd()},900);setTimeout(function(){force=true;upd()},2500);
 })();</script>
 </body></html>
