@@ -1647,6 +1647,54 @@ var mo=new MutationObserver(sync);[].forEach.call(src,function(f){mo.observe(f,{
 #hxb .hxc-z img[src*="diversity"]{position:absolute!important;left:19.4%!important;top:-17.6%!important;width:61%!important;height:auto!important}
 #hxb .hxc-c figure:has(img[src*="diversity"]){background:#E4E6EC}</style>
 <style id="hxl-2026">#hxb img[src*="img/2026"]{object-position:50% 50%!important}</style>
+<style id="hxm-3d-css">#hxb .hxc .hxc-3d{position:absolute;left:.14%;top:21.13%;width:99.72%;height:57.22%;pointer-events:none;z-index:3;opacity:0;transition:opacity .4s}
+#hxb .hxc .hxc-3d canvas{position:absolute;left:-12%;top:-12%;width:124%;height:124%;display:block}
+#hxb .hxc.z3d .hxc-3d{opacity:1}
+#hxb .hxc.z3d .hxc-z{background:#0E1016!important}
+#hxb .hxc .hxc-z{transition:opacity .4s}</style>
+<script id="hxm-3d-js">(function(){
+var w=document.querySelector('#hxb .hxc'),zEl=w&&w.querySelector('.hxc-z');if(!w||!zEl)return;
+var src=document.querySelectorAll('#hxb .hxb-zi figure'),IDX=18;
+var host=document.createElement('div');host.className='hxc-3d';host.setAttribute('aria-hidden','true');w.appendChild(host);
+var rm=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+var T=null,loading=false,ready=false,run=false,raf=0,R,scene,cam,grp,mx=0,my=0,sx=0,sy=0,t0=0;
+function active(){return !!(src[IDX]&&src[IDX].classList.contains('on'))}
+function pathD(){var m=getComputedStyle(zEl).webkitMaskImage||getComputedStyle(zEl).maskImage||'';var u=decodeURIComponent((m.match(/data:image\/svg\+xml,([\s\S]*?)"\)/)||m.match(/data:image\/svg\+xml,([^)]*)/)||[])[1]||'');var d=u.match(/ d='([^']*)'/);return d&&d[1]}
+function size(){var cw=host.clientWidth||1,ch=host.clientHeight||1;var W=cw*1.24,H=ch*1.24;R.setPixelRatio(Math.min(2,window.devicePixelRatio||1));R.setSize(W,H,false);if(cam){var hh=37.64*1.24/2,hw=hh*(W/H);cam.left=-hw;cam.right=hw;cam.top=hh;cam.bottom=-hh;cam.updateProjectionMatrix()}}
+function build(){
+  var d=pathD();if(!d)return false;
+  var ns='http://www.w3.org/2000/svg',s=document.createElementNS(ns,'svg'),p=document.createElementNS(ns,'path');p.setAttribute('d',d);s.appendChild(p);
+  var L=p.getTotalLength(),N=420,pts=[];for(var i=0;i<N;i++){var q=p.getPointAtLength(L*i/N);pts.push(new T.Vector2(q.x-32.805,18.82-q.y))}
+  var sh=new T.Shape(pts);
+  var geo=new T.ExtrudeGeometry(sh,{depth:7,bevelEnabled:true,bevelThickness:1.1,bevelSize:.7,bevelSegments:4,curveSegments:8});geo.translate(0,0,-3.5);
+  var front=new T.MeshStandardMaterial({color:0xEE2238,roughness:.38,metalness:.12,emissive:0x5a0a2c,emissiveIntensity:.35});
+  var side=new T.MeshStandardMaterial({color:0x8B1A5E,roughness:.5,metalness:.1});
+  var mesh=new T.Mesh(geo,[front,side]);
+  scene=new T.Scene();grp=new T.Group();grp.add(mesh);scene.add(grp);
+  scene.add(new T.AmbientLight(0xffffff,.75));
+  var k=new T.DirectionalLight(0xffffff,2.1);k.position.set(-30,40,60);scene.add(k);
+  var f=new T.DirectionalLight(0xff8fb0,1.1);f.position.set(40,-20,30);scene.add(f);
+  // caméra orthographique : au repos la face avant se superpose exactement au Z du masque (cadre +12 % de marge)
+  var hw=65.61*1.24/2,hh=37.64*1.24/2;cam=new T.OrthographicCamera(-hw,hw,hh,-hh,-200,200);cam.position.set(0,0,100);cam.lookAt(0,0,0);
+  return true}
+function frame(now){
+  raf=requestAnimationFrame(frame);if(!run)return;
+  var t=(now-t0)/1000;sx+=(mx-sx)*.06;sy+=(my-sy)*.06;
+  grp.rotation.y=rm?0:Math.sin(t*.7)*.5+sx*.4;
+  grp.rotation.x=rm?0:Math.sin(t*.5)*.16+sy*.25;
+  R.render(scene,cam)}
+function start(){
+  if(ready){run=true;return}
+  if(loading)return;loading=true;
+  import(new URL('three.module.js',document.baseURI).href).then(function(m){
+    T=m;try{R=new T.WebGLRenderer({antialias:true,alpha:true});R.setClearColor(0,0);host.appendChild(R.domElement)}catch(e){return}
+    if(!build())return;size();ready=true;t0=performance.now();run=true;raf=requestAnimationFrame(frame);
+    new ResizeObserver(size).observe(host)}).catch(function(){})}
+window.addEventListener('pointermove',function(e){var b=host.getBoundingClientRect();mx=Math.max(-1,Math.min(1,((e.clientX-b.left)/(b.width||1))*2-1));my=Math.max(-1,Math.min(1,((e.clientY-b.top)/(b.height||1))*2-1))},{passive:true});
+function sync(){var a=active();w.classList.toggle('z3d',a);if(a)start();else run=false}
+var mo=new MutationObserver(sync);[].forEach.call(src,function(f){mo.observe(f,{attributes:true,attributeFilter:['class']})});sync();
+})();</script>
+
 <script id="hxd-js">(function(){
 var w=document.querySelector('#hxb .hxc');if(!w)return;
 var items=document.querySelectorAll('#hx .hx-i');var DS=["Carl Azoury fonde Zenika avec une conviction : l'expertise technique d'abord.", "Zenika se forge une expertise de référence sur l'écosystème Java et Spring.", "Les Meetups Zenika font naître une culture du partage ouvert à toute la communauté.", "Pionniers de l'agilité, nous ouvrons aussi l'agence de Lyon.", "L'agilité change d'échelle : de l'équipe à l'organisation entière.", "Zenika s'implante partout en France, au plus près des clients.", "Cloud et conteneurs Docker transforment les SI : nous accompagnons le virage.", "NightClass et Devoxx France : la communauté tech se rassemble.", "10 ans d'existence et un premier pas à l'international, à Singapour.", "Un pôle Design et Data rejoint l'expertise technique.", "De nouvelles agences ouvrent à Bordeaux et Toulouse.", "Zenika se classe n°1 au palmarès Great Place to Work.", "Un modèle de travail hybride et solidaire s'installe durablement.", "L'aventure continue avec Casablanca et Montréal.", "Nouvelles expertises : cybersécurité et FinOps.", "L'ère des LLM et des agents : nous apprenons à les mettre en production.", "Projet DecenZ et écoconception : une tech plus responsable.", "Plus de 500 experts et une communauté toujours plus vivante.", "20 ans : nouveau cap GoToMarket et IA agentique."];
