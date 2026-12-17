@@ -4425,7 +4425,7 @@ html body .svc .svc-off.svo-t .svc-col.v3x-bb .sv-off .sv-lk::before{content:"";
 html[data-theme="dark"] body .svc .svc-off.svo-t .svc-col.v3x-bb .sv-off .sv-lk::before{background-image:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23FF4A5E%22 stroke-width=%222.6%22 stroke-linecap=%22round%22%3E%3Cpath d=%22M12 4.5v15M4.5 12h15%22/%3E%3C/svg%3E")}
 /* V4 : le panneau sombre est calé à la hauteur exacte (--pin-h, mesurée) : titre + blocs + bouton, sans espace en trop ; les listes disparaissent sous les blocs (--cov) */
 @media(min-width:901px){html body .svc.svo-t4 .v3k-card{height:var(--pin-h,auto) !important;min-height:0 !important;box-sizing:border-box}}
-html body .svc.svo-t4 .v3k-card .v3k-tags{opacity:clamp(0,calc(1 - 2.2*var(--cov,0)),1)}
+html body .svc.svo-t4 .v3k-card .v3k-tags{opacity:clamp(0,calc((1 - var(--cov,0))*3.4),1)}
 /* V4 compact : moins d'espace vertical pour voir la phrase ET les deux blocs dans l'écran */
 @media(min-width:901px){
 html body .svc.svo-t4 .v3k-card{padding-top:40px !important}
@@ -4655,10 +4655,10 @@ function geom(E){var on=E.o.classList.contains('svo-t');E.sv.classList.toggle('s
 if(!on||!E.dk){E.sv.style.removeProperty('--pin-h');E.sv.style.removeProperty('--cov');return null}
 var big=innerWidth>900,bt=1e9;[].forEach.call(E.cols,function(c){bt=Math.min(bt,c.getBoundingClientRect().top)});
 var dk=E.dk.getBoundingClientRect(),hd=E.hd.getBoundingClientRect(),or=E.o.getBoundingClientRect(),tg=E.tags.getBoundingClientRect();
-if(big){var tb=0;[].forEach.call(E.hd.querySelectorAll('h3'),function(h){var r=document.createRange();r.selectNodeContents(h);tb=Math.max(tb,r.getBoundingClientRect().bottom)});var a=(tb||hd.bottom)-dk.top+18,H=Math.round(a+(or.bottom-bt));
-/* hauteur = (haut du panneau jusqu'aux blocs) + (blocs + bouton) : à la fin du collage, titre + blocs sont exactement calés */
+if(big){var tb=0;[].forEach.call(E.hd.querySelectorAll('h3'),function(h){var r=document.createRange();r.selectNodeContents(h);tb=Math.max(tb,r.getBoundingClientRect().bottom)});var a=(tb||hd.bottom)-dk.top+18,H=Math.round(tg.bottom-dk.top+40);
+/* hauteur = contenu du panneau (phrase + mots-clés) + marge : aucun vide en bas ; aimant quand les blocs arrivent sous la phrase */
 var cur=parseFloat(E.sv.style.getPropertyValue('--pin-h'));if((force||isNaN(cur))&&dk.top>-1&&dk.top<innerHeight*.5&&!(Math.abs(cur-H)<=1))E.sv.style.setProperty('--pin-h',H+'px');
-var top0=parseFloat(getComputedStyle(E.dk).top)||0;return{on:true,big:true,delta:or.bottom-(top0+H),bt:bt,tg:tg}}
+var top0=parseFloat(getComputedStyle(E.dk).top)||0;return{on:true,big:true,delta:bt-(top0+a),bt:bt,tg:tg}}
 return{on:true,big:false,bt:bt,tg:tg}}
 function upd(){tick=false;var E=els();if(!E)return;var g=geom(E);if(!g)return;
 var cov=Math.max(0,Math.min(1,(g.tg.bottom-g.bt)/Math.max(1,g.tg.height)));E.sv.style.setProperty('--cov',cov.toFixed(3));
