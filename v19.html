@@ -4438,6 +4438,8 @@ html body .svc .svc-off.svo-t.svo-t{row-gap:32px !important;padding-bottom:40px 
 @media(min-width:901px){html body .svc.svo-t4 .v3k-card{align-content:start !important;grid-template-rows:auto auto !important;row-gap:0 !important}
 html body .svc.svo-t4 .v3k-card .v3k-hd,html body .svc.svo-t4 .v3k-card .v3k-hd h3{align-self:start !important;height:auto !important}
 html body .svc.svo-t4 .v3k-card .v3k-tags{align-self:start !important;margin-top:28px !important}}
+@media(min-width:901px){html body .svc.svo-t4 .svc-off.svo-t.svo-t.svo-t{top:var(--off-top,284px) !important}}
+@media(min-width:901px){html body .svc.svo-t4 .svc-off.svo-t .svc-cta{margin-top:26px !important}}
 </style>
 <style id="h20-v3-final">
 /* 20 ans : même ombre que le panneau des convictions (le filet 1 px est conservé) */
@@ -4659,15 +4661,15 @@ if(big){var tb=0;[].forEach.call(E.hd.querySelectorAll('h3'),function(h){var r=d
 /* le panneau s'allonge au fil du défilement : compact au départ (pas de vide), puis il englobe les blocs (phrase + blocs + marge) quand ils arrivent */
 var Hfull=Math.round(a+(bb-bt)+36),pm=parseFloat(E.sv.style.getPropertyValue('--pin-min'));
 if((force||isNaN(pm))&&dk.top>-1&&dk.top<innerHeight*.5){E.sv.style.setProperty('--pin-min',Hmin+'px');E.sv.style.setProperty('--pin-full',Hfull+'px');pm=Hmin}
-var top0=T0;E.sv.style.setProperty('--pin-top',(top0-Math.max(0,top0+a-bt)).toFixed(1)+'px');return{on:true,big:true,delta:bt-(top0+a),bt:bt,tg:tg}}
+var top0=T0;var padc=bt-or.top;if(padc>0&&padc<140&&!E.sv.__pad)E.sv.__pad=padc;E.sv.style.setProperty('--off-top',Math.round(top0+a-(E.sv.__pad||56))+'px');E.sv.style.setProperty('--pin-top',(top0-Math.max(0,top0+a-bt)).toFixed(1)+'px');return{on:true,big:true,bb:bb,dkTop:dk.top,delta:bt-(top0+a),bt:bt,tg:tg}}
 return{on:true,big:false,bt:bt,tg:tg}}
 function upd(){tick=false;var E=els();if(!E)return;var g=geom(E);if(!g)return;
-var cov=Math.max(0,Math.min(1,(g.tg.bottom-g.bt)/Math.max(1,g.tg.height)));E.sv.style.setProperty('--cov',cov.toFixed(3));if(g.big){var mn=parseFloat(E.sv.style.getPropertyValue('--pin-min')),fl=parseFloat(E.sv.style.getPropertyValue('--pin-full'));if(mn&&fl)E.sv.style.setProperty('--pin-h',Math.round(mn+Math.min(1,cov)*Math.max(0,fl-mn))+'px')}
-if(g.big&&!rm&&!nudging){clearTimeout(idle);if(g.delta>3&&g.delta<14)idle=setTimeout(function(){var E2=els();var g2=E2&&geom(E2);if(g2&&g2.big&&g2.delta>3&&g2.delta<14){nudging=true;scrollBy({top:g2.delta,behavior:'smooth'});setTimeout(function(){nudging=false},700)}},220)}}
+var cov=Math.max(0,Math.min(1,(g.tg.bottom-g.bt)/Math.max(1,g.tg.height)));E.sv.style.setProperty('--cov',cov.toFixed(3));if(g.big){var mn=parseFloat(E.sv.style.getPropertyValue('--pin-min'));if(mn)E.sv.style.setProperty('--pin-h',Math.round(Math.max(mn,g.bb+26-g.dkTop))+'px')}
+if(g.big&&!rm&&!nudging){clearTimeout(idle);if(g.delta>3&&g.delta<260)idle=setTimeout(function(){var E2=els();var g2=E2&&geom(E2);if(g2&&g2.big&&g2.delta>3&&g2.delta<260){nudging=true;scrollBy({top:g2.delta,behavior:'smooth'});setTimeout(function(){nudging=false},700)}},220)}}
 function req(){if(!tick){tick=true;requestAnimationFrame(upd)}}
 /* résistance : autour du point calé, la molette avance plus lentement ; le défilement n'est jamais bloqué */
 addEventListener('wheel',function(e){if(rm||innerWidth<=900||e.ctrlKey||!o||!o.classList.contains('svo-t'))return;var E=els();if(!E)return;var g=geom(E);if(!g||!g.big)return;
-if(false&&g.delta>-4&&g.delta<22&&e.deltaY>0&&Math.abs(e.deltaY)<400&&e.deltaMode===0){e.preventDefault();scrollBy(0,e.deltaY*.6)}},{passive:false});
+if(g.delta>-4&&g.delta<90&&e.deltaY>0&&Math.abs(e.deltaY)<400&&e.deltaMode===0){e.preventDefault();scrollBy(0,e.deltaY*.45)}},{passive:false});
 addEventListener('scroll',req,{passive:true});addEventListener('resize',function(){force=true;req()});document.addEventListener('svo-change',function(){force=true;setTimeout(upd,30)});setTimeout(function(){force=true;upd()},900);setTimeout(function(){force=true;upd()},2500);
 })();</script>
 </body></html>
