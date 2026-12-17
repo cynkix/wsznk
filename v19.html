@@ -4488,7 +4488,7 @@ function init(){var s=document.getElementById('culture');if(!s||s.querySelector(
 var g=s.querySelector('.cv-grid');if(!g)return;
 s.setAttribute('data-cv','a');
 var sw=document.createElement('div');sw.className='cvs-sw';
-sw.innerHTML='<div role="group" aria-label="Affichage des convictions"><button type="button" data-v="a" aria-pressed="true">A · Liste</button><button type="button" data-v="b" aria-pressed="false">B · Mosaïque</button><button type="button" data-v="c" aria-pressed="false">C · Carrousel</button></div>';
+sw.innerHTML='<div role="group" aria-label="Affichage des convictions"><button type="button" data-v="a" aria-pressed="true">A · Liste</button><button type="button" data-v="b" aria-pressed="false">B · Mosaïque</button><button type="button" data-v="c" aria-pressed="false">C · Carrousel</button><button type="button" data-v="d" aria-pressed="false">D · Mosaïque sans fond</button></div>';
 var head=s.querySelector('.cv-head');head.parentNode.insertBefore(sw,head.nextSibling);
 var nav=document.createElement('div');nav.className='cvs-nav';
 var ar='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
@@ -4523,6 +4523,21 @@ html body #culture.cult:is([data-cv="b"],[data-cv="c"]) .cv-grid li .cv-ic{width
 html body #culture.cult[data-cv="c"] .cv-grid li{box-shadow:0 10px 26px -14px rgba(20,24,40,.35) !important;border:1px solid rgba(20,24,40,.1) !important}
 html[data-theme="dark"] body #culture.cult[data-cv="c"] .cv-grid li{box-shadow:0 12px 30px -14px rgba(0,0,0,.7) !important}
 </style>
+<style id="cv-ver3">
+/* D : même mosaïque que B, sans panneau dégradé : le fond de la page reste visible (transparent), cartes en relief */
+html body #culture.cult[data-cv="d"] .cv-grid{display:grid !important;grid-template-columns:repeat(4,minmax(0,1fr)) !important;gap:clamp(14px,1.6vw,22px) !important;margin-top:clamp(24px,3vw,38px) !important;padding:0 !important;border:0 !important;border-radius:0 !important;background:none !important;box-shadow:none !important;-webkit-backdrop-filter:none !important;backdrop-filter:none !important}
+@media(max-width:1100px) and (min-width:641px){html body #culture.cult[data-cv="d"] .cv-grid{grid-template-columns:repeat(2,minmax(0,1fr)) !important}}
+@media(max-width:640px){html body #culture.cult[data-cv="d"] .cv-grid{grid-template-columns:minmax(0,1fr) !important}}
+html body #culture.cult[data-cv="d"] .cv-grid li{display:block !important;position:relative;padding:26px 24px 28px !important;border:1px solid rgba(20,24,40,.12) !important;border-radius:22px;background:#fff !important;box-shadow:0 10px 28px -16px rgba(20,24,40,.28) !important;opacity:1 !important;transform:none !important;transition:transform .25s,box-shadow .25s !important;text-align:left !important;min-width:0}
+html body #culture.cult[data-cv="d"] .cv-grid li:hover{transform:translateY(-4px) !important;box-shadow:0 18px 36px -16px rgba(20,24,40,.36) !important}
+html body #culture.cult[data-cv="d"] .cv-grid li .cv-ic{display:block;margin:0 0 16px !important;background:none !important}
+html body #culture.cult[data-cv="d"] .cv-grid li h3{font-size:var(--fs-h4,17px) !important;line-height:var(--lh-h4,1.25) !important;margin:0 !important;white-space:normal !important;max-width:none !important;color:#14171F !important}
+html body #culture.cult[data-cv="d"] .cv-grid li p{margin:8px 0 0 !important;font-size:var(--fs-bm,16px) !important;line-height:var(--lh-bm,1.5) !important;color:#5B6475 !important}
+html[data-theme="dark"] body #culture.cult[data-cv="d"] .cv-grid li{background:rgba(255,255,255,.06) !important;border-color:rgba(255,255,255,.16) !important;box-shadow:0 12px 30px -16px rgba(0,0,0,.6) !important}
+html[data-theme="dark"] body #culture.cult[data-cv="d"] .cv-grid li h3{color:#fff !important}
+html[data-theme="dark"] body #culture.cult[data-cv="d"] .cv-grid li p{color:rgba(255,255,255,.74) !important}
+@media(max-width:640px){#culture .cvs-sw>div{flex-wrap:wrap;justify-content:center;border-radius:22px}#culture .cvs-sw button{padding:8px 12px;font-size:12px}}
+</style>
 <script id="cv-par-js">(function(){
 var s,g,ticking=false,rm=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches;
 function upd(){ticking=false;s=s||document.getElementById('culture');if(!s)return;g=g||s.querySelector('.cv-grid');if(!g)return;
@@ -4531,7 +4546,7 @@ if(rm||v==='a'){for(i=0;i<L.length;i++)L[i].style.translate='';g.style.removePro
 var r=s.getBoundingClientRect(),vh=window.innerHeight||800;
 if(r.bottom<-200||r.top>vh+200)return;
 var p=((r.top+r.height/2)-vh/2)/vh;p=Math.max(-1,Math.min(1,p));
-if(v==='b'){var cols=getComputedStyle(g).gridTemplateColumns.split(' ').length||1,f=[-16,10,-8,14];
+if(v==='b'||v==='d'){var cols=getComputedStyle(g).gridTemplateColumns.split(' ').length||1,f=[-16,10,-8,14];
 for(i=0;i<L.length;i++)L[i].style.translate='0 '+(p*f[(i%cols)%4]).toFixed(1)+'px';
 g.style.setProperty('--cvbg',(p*-60).toFixed(0)+'px')}
 else{for(i=0;i<L.length;i++)L[i].style.translate='0 '+(p*(i%2?10:-10)).toFixed(1)+'px';g.style.removeProperty('--cvbg')}}
@@ -4548,12 +4563,8 @@ html body .ext-ic{width:var(--ic-xs) !important;height:var(--ic-xs) !important}
 html body .h2v-ghost>svg,html body .h2v-btn>svg,html body .hct>svg,html body .eh-more>svg,html body .eh-more svg,html body .sv-go svg,html body .evid-btn svg,html body .dz-ghost svg,html body .mm-cta svg,html body .fcta svg,html body .eg-kp{width:var(--ic-s) !important;height:var(--ic-s) !important}
 html body .thm svg,html body .mm-thm svg,html body .mm-x svg,html body .mm-bt svg,html body .fsoc a svg,html body .fsoc svg{width:var(--ic-m) !important;height:var(--ic-m) !important}
 html body #culture .cv-grid li .cv-ic{padding:8px !important;box-sizing:border-box}
-html body #culture.cult:is([data-cv="b"],[data-cv="c"]) .cv-grid li .cv-ic{width:var(--ic-l) !important;height:var(--ic-l) !important;padding:0 !important}
-/* test : le carrousel C utilise l'icône XL (44) pour comparer avec L (28) de la mosaïque B */
-html body #culture.cult[data-cv="c"] .cv-grid li .cv-ic{width:var(--ic-xl) !important;height:var(--ic-xl) !important}
-/* carrousel C : cartes carrées, icône XL au-dessus */
-html body #culture.cult[data-cv="c"] .cv-grid li{aspect-ratio:1/1;padding:clamp(22px,2.2vw,30px) !important;display:flex !important;flex-direction:column;justify-content:flex-start}
-html body #culture.cult[data-cv="c"] .cv-grid li .cv-ic{flex:none;margin-bottom:clamp(18px,2vw,26px) !important}
+html body #culture.cult:is([data-cv="b"],[data-cv="c"],[data-cv="d"]) .cv-grid li .cv-ic{width:var(--ic-l) !important;height:var(--ic-l) !important;padding:0 !important}
+/* carrousel C : cartes rectangulaires, icône L (28) comme la mosaïque ; l'icône XL (44) reste dans l'échelle pour les tests */
 </style>
 <style id="svc-rythme">
 /* Rythme unique pour « Nous maîtrisons… » et le bloc offres : même marge extérieure, même écart entre colonnes, même espace avant le bouton */
