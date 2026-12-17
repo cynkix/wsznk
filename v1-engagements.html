@@ -1675,8 +1675,8 @@ ctx.clearRect(0,0,D,D);
 var g=ctx.createRadialGradient(D*.22,D*.2,0,D*.22,D*.2,D*.8);g.addColorStop(0,'rgba(150,22,42,.55)');g.addColorStop(1,'rgba(11,11,16,0)');ctx.fillStyle=g;ctx.fillRect(0,0,D,D);
 var g2=ctx.createRadialGradient(D*.8,D*.95,0,D*.8,D*.95,D*.7);g2.addColorStop(0,'rgba(120,20,90,.5)');g2.addColorStop(1,'rgba(11,11,16,0)');ctx.fillStyle=g2;ctx.fillRect(0,0,D,D);
 sx+=(mx-sx)*.07;sy+=(my-sy)*.07;
-var S=D*1.12,cx=D/2,cy=D/2,RR=D/2,N=90,zp=zRound(S);
-var tx=cx+S*(.42+.08*Math.sin(t*.4))+sx*D*.04,ty=cy+S*(.3+.06*Math.cos(t*.35))+sy*D*.04,vx=tx-cx,vy=ty-cy,rot0=.03*Math.sin(t*.5)+sx*.04;
+var S=D*1.0,cx=D*.56+sx*D*.02,cy=D*.44+sy*D*.02,RR=D/2,N=90,zp=zRound(S);
+var tx=D/2+D*.012*Math.sin(t*.4),ty=D/2+D*.012*Math.cos(t*.35),vx=tx-cx,vy=ty-cy,rot0=.03*Math.sin(t*.5)+sx*.04;
 for(var i=N-1;i>=0;i--){
 var k=i/(N-1),e=Math.pow(k,.8),s=Math.pow(1-k,1.35),wv=Math.sin(t*1.1-k*6);
 var x=cx+vx*e+S*.012*k*Math.sin(t*.8+k*7),y=cy+vy*e+S*.012*k*Math.cos(t*.7+k*6);
