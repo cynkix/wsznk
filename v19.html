@@ -4540,4 +4540,13 @@ window.addEventListener('scroll',req,{passive:true});window.addEventListener('re
 document.addEventListener('click',function(e){if(e.target.closest('.cvs-sw'))setTimeout(upd,30)});
 setTimeout(upd,900);
 })();</script>
+<style id="ic-scale">
+/* Échelle d'icônes : XS 12 (indicateurs, lien externe) · S 16 (flèches et chevrons des boutons et liens) · M 20 (icônes d'interface : menu, thème, réseaux) · L 28 (pictogrammes de cartes) */
+:root{--ic-xs:12px;--ic-s:16px;--ic-m:20px;--ic-l:28px}
+html body .ext-ic{width:var(--ic-xs) !important;height:var(--ic-xs) !important}
+html body .h2v-ghost>svg,html body .h2v-btn>svg,html body .hct>svg,html body .eh-more>svg,html body .eh-more svg,html body .sv-go svg,html body .evid-btn svg,html body .dz-ghost svg,html body .mm-cta svg,html body .fcta svg,html body .eg-kp{width:var(--ic-s) !important;height:var(--ic-s) !important}
+html body .thm svg,html body .mm-thm svg,html body .mm-x svg,html body .mm-bt svg,html body .fsoc a svg,html body .fsoc svg{width:var(--ic-m) !important;height:var(--ic-m) !important}
+html body #culture .cv-grid li .cv-ic{padding:8px !important;box-sizing:border-box}
+html body #culture.cult:is([data-cv="b"],[data-cv="c"]) .cv-grid li .cv-ic{width:var(--ic-l) !important;height:var(--ic-l) !important;padding:0 !important}
+</style>
 </body></html>
