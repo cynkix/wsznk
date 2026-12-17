@@ -4424,8 +4424,8 @@ html body .svc .svc-off.svo-t .svc-col.v3x-bb .sv-off .sv-lk{position:relative;p
 html body .svc .svc-off.svo-t .svc-col.v3x-bb .sv-off .sv-lk::before{content:"";position:absolute;left:22px;top:17px;width:20px;height:20px;background:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23E60039%22 stroke-width=%222.6%22 stroke-linecap=%22round%22%3E%3Cpath d=%22M12 4.5v15M4.5 12h15%22/%3E%3C/svg%3E") center/100% 100% no-repeat}
 html[data-theme="dark"] body .svc .svc-off.svo-t .svc-col.v3x-bb .sv-off .sv-lk::before{background-image:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23FF4A5E%22 stroke-width=%222.6%22 stroke-linecap=%22round%22%3E%3Cpath d=%22M12 4.5v15M4.5 12h15%22/%3E%3C/svg%3E")}
 /* V4 : le panneau sombre est calé à la hauteur exacte (--pin-h, mesurée) : titre + blocs + bouton, sans espace en trop ; les listes disparaissent sous les blocs (--cov) */
-@media(min-width:901px){html body .svc.svo-t4 .v3k-card{height:var(--pin-h,auto) !important;min-height:0 !important;box-sizing:border-box}}
-html body .svc.svo-t4 .v3k-card .v3k-tags{opacity:clamp(0,calc((1 - var(--cov,0))*3.4),1)}
+@media(min-width:901px){html body .svc.svo-t4 .v3k-card{height:var(--pin-h,auto) !important;min-height:0 !important;box-sizing:border-box;margin-bottom:calc(var(--pin-min,0px) - var(--pin-h,0px)) !important;top:var(--pin-top,92px) !important}}
+html body .svc.svo-t4 .v3k-card .v3k-tags{opacity:clamp(0,calc((0.97 - var(--cov,0))*20),1)}
 /* V4 compact : moins d'espace vertical pour voir la phrase ET les deux blocs dans l'écran */
 @media(min-width:901px){
 html body .svc.svo-t4 .v3k-card{padding-top:40px !important}
@@ -4651,22 +4651,23 @@ addEventListener('scroll',req,{passive:true});addEventListener('resize',req);set
 /* Offres V4 : hauteur calée du panneau sombre, effacement des listes sous les blocs, léger « aimant » au point calé (sans bloquer le défilement) */
 var o,tick=false,rm=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches,idle=null,nudging=false,force=true;
 function els(){o=o||document.querySelector('.svc-off');if(!o)return null;var sv=o.closest('.svc');return sv?{o:o,sv:sv,dk:sv.querySelector('.v3k-card'),cols:o.querySelectorAll('.svc-col.v3x-bb,.svc-col.v3x-of'),tags:sv.querySelector('.v3k-tags'),hd:sv.querySelector('.v3k-hd')}:null}
-function geom(E){var on=E.o.classList.contains('svo-t');E.sv.classList.toggle('svo-t4',on);
+var T0=92;function geom(E){var on=E.o.classList.contains('svo-t');if(!E.sv.classList.contains('svo-t4')&&E.dk){var c0=parseFloat(getComputedStyle(E.dk).top);if(c0>0)T0=c0}E.sv.classList.toggle('svo-t4',on);
 if(!on||!E.dk){E.sv.style.removeProperty('--pin-h');E.sv.style.removeProperty('--cov');return null}
 var big=innerWidth>900,bt=1e9;[].forEach.call(E.cols,function(c){bt=Math.min(bt,c.getBoundingClientRect().top)});
 var dk=E.dk.getBoundingClientRect(),hd=E.hd.getBoundingClientRect(),or=E.o.getBoundingClientRect(),tg=E.tags.getBoundingClientRect();
-if(big){var tb=0;[].forEach.call(E.hd.querySelectorAll('h3'),function(h){var r=document.createRange();r.selectNodeContents(h);tb=Math.max(tb,r.getBoundingClientRect().bottom)});var a=(tb||hd.bottom)-dk.top+18,H=Math.round(tg.bottom-dk.top+40);
-/* hauteur = contenu du panneau (phrase + mots-clés) + marge : aucun vide en bas ; aimant quand les blocs arrivent sous la phrase */
-var cur=parseFloat(E.sv.style.getPropertyValue('--pin-h'));if((force||isNaN(cur))&&dk.top>-1&&dk.top<innerHeight*.5&&!(Math.abs(cur-H)<=1))E.sv.style.setProperty('--pin-h',H+'px');
-var top0=parseFloat(getComputedStyle(E.dk).top)||0;return{on:true,big:true,delta:bt-(top0+a),bt:bt,tg:tg}}
+if(big){var tb=0;[].forEach.call(E.hd.querySelectorAll('h3'),function(h){var r=document.createRange();r.selectNodeContents(h);tb=Math.max(tb,r.getBoundingClientRect().bottom)});var a=(tb||hd.bottom)-dk.top+18,Hmin=Math.round(tg.bottom-dk.top+40),bb=0;[].forEach.call(E.cols,function(c){bb=Math.max(bb,c.getBoundingClientRect().bottom)});
+/* le panneau s'allonge au fil du défilement : compact au départ (pas de vide), puis il englobe les blocs (phrase + blocs + marge) quand ils arrivent */
+var Hfull=Math.round(a+(bb-bt)+36),pm=parseFloat(E.sv.style.getPropertyValue('--pin-min'));
+if((force||isNaN(pm))&&dk.top>-1&&dk.top<innerHeight*.5){E.sv.style.setProperty('--pin-min',Hmin+'px');E.sv.style.setProperty('--pin-full',Hfull+'px');pm=Hmin}
+var top0=T0;E.sv.style.setProperty('--pin-top',(top0-Math.max(0,top0+a-bt)).toFixed(1)+'px');return{on:true,big:true,delta:bt-(top0+a),bt:bt,tg:tg}}
 return{on:true,big:false,bt:bt,tg:tg}}
 function upd(){tick=false;var E=els();if(!E)return;var g=geom(E);if(!g)return;
-var cov=Math.max(0,Math.min(1,(g.tg.bottom-g.bt)/Math.max(1,g.tg.height)));E.sv.style.setProperty('--cov',cov.toFixed(3));
-if(g.big&&!rm&&!nudging){clearTimeout(idle);if(g.delta>3&&g.delta<26)idle=setTimeout(function(){var E2=els();var g2=E2&&geom(E2);if(g2&&g2.big&&g2.delta>3&&g2.delta<26){nudging=true;scrollBy({top:g2.delta,behavior:'smooth'});setTimeout(function(){nudging=false},700)}},220)}}
+var cov=Math.max(0,Math.min(1,(g.tg.bottom-g.bt)/Math.max(1,g.tg.height)));E.sv.style.setProperty('--cov',cov.toFixed(3));if(g.big){var mn=parseFloat(E.sv.style.getPropertyValue('--pin-min')),fl=parseFloat(E.sv.style.getPropertyValue('--pin-full'));if(mn&&fl)E.sv.style.setProperty('--pin-h',Math.round(mn+Math.min(1,cov)*Math.max(0,fl-mn))+'px')}
+if(g.big&&!rm&&!nudging){clearTimeout(idle);if(g.delta>3&&g.delta<14)idle=setTimeout(function(){var E2=els();var g2=E2&&geom(E2);if(g2&&g2.big&&g2.delta>3&&g2.delta<14){nudging=true;scrollBy({top:g2.delta,behavior:'smooth'});setTimeout(function(){nudging=false},700)}},220)}}
 function req(){if(!tick){tick=true;requestAnimationFrame(upd)}}
 /* résistance : autour du point calé, la molette avance plus lentement ; le défilement n'est jamais bloqué */
 addEventListener('wheel',function(e){if(rm||innerWidth<=900||e.ctrlKey||!o||!o.classList.contains('svo-t'))return;var E=els();if(!E)return;var g=geom(E);if(!g||!g.big)return;
-if(g.delta>-4&&g.delta<22&&e.deltaY>0&&Math.abs(e.deltaY)<400&&e.deltaMode===0){e.preventDefault();scrollBy(0,e.deltaY*.6)}},{passive:false});
+if(false&&g.delta>-4&&g.delta<22&&e.deltaY>0&&Math.abs(e.deltaY)<400&&e.deltaMode===0){e.preventDefault();scrollBy(0,e.deltaY*.6)}},{passive:false});
 addEventListener('scroll',req,{passive:true});addEventListener('resize',function(){force=true;req()});document.addEventListener('svo-change',function(){force=true;setTimeout(upd,30)});setTimeout(function(){force=true;upd()},900);setTimeout(function(){force=true;upd()},2500);
 })();</script>
 </body></html>
