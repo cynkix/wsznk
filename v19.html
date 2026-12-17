@@ -4415,9 +4415,9 @@ html[data-theme="dark"] body .svc .svc-off.svo-dark.svo-dark.svo-v4.svo-pl .v3x-
 html body .svc .svc-off.svo-t.svo-t.svo-t,html[data-theme="dark"][data-dk] body .svc .svc-off.svo-t.svo-t.svo-t{background:transparent !important;box-shadow:none !important;border-color:transparent !important;-webkit-backdrop-filter:none !important;backdrop-filter:none !important}
 html body .svc .svc-off.svo-t .svc-sep{display:none !important}
 @media(prefers-reduced-motion:no-preference){html body .svc .svc-off.svo-t .svb-cols>.svc-col{will-change:translate}}
-/* V4 : le panneau sombre « Nous maîtrisons » s'efface à mesure que les blocs glissent dessus (variable --cov posée par le script) ; bloc de gauche opaque en mode sombre */
+/* V4 : les listes du panneau sombre « Nous maîtrisons » s'effacent à mesure que les blocs glissent dessus (variable --cov posée par le script) ; bloc de gauche opaque en mode sombre */
 html body .svc .v3k-card>*{transition:none}
-html body .svc.svo-t4 .v3k-card>*{opacity:calc(1 - .88*var(--cov,0));filter:blur(calc(var(--cov,0)*3px))}
+html body .svc.svo-t4 .v3k-card .v3k-tags{opacity:calc(1 - .88*var(--cov,0))}/* seules les listes s'effacent ; les titres restent nets */
 html[data-theme="dark"][data-theme="dark"][data-theme="dark"] body .svc .svc-off.svo-dark.svo-dark.svo-dark.svo-v4.svo-t.svo-t .svc-col.v3x-bb ul.sv-offs.pl{background:#14161C !important;background-color:#14161C !important;background-image:none !important}
 </style>
 <style id="h20-v3-final">
