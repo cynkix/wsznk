@@ -4426,6 +4426,18 @@ html[data-theme="dark"] body .svc .svc-off.svo-t .svc-col.v3x-bb .sv-off .sv-lk:
 /* V4 : le panneau sombre est calé à la hauteur exacte (--pin-h, mesurée) : titre + blocs + bouton, sans espace en trop ; les listes disparaissent sous les blocs (--cov) */
 @media(min-width:901px){html body .svc.svo-t4 .v3k-card{height:var(--pin-h,auto) !important;min-height:0 !important;box-sizing:border-box}}
 html body .svc.svo-t4 .v3k-card .v3k-tags{opacity:clamp(0,calc(1 - 2.2*var(--cov,0)),1)}
+/* V4 compact : moins d'espace vertical pour voir la phrase ET les deux blocs dans l'écran */
+@media(min-width:901px){
+html body .svc.svo-t4 .v3k-card{padding-top:40px !important}
+html body .svc .svc-off.svo-t.svo-t .svc-col.v3x-of .sv-offs{gap:12px !important}
+html body .svc .svc-off.svo-t.svo-t .svc-col.v3x-of .sv-lk{padding-top:14px !important;padding-bottom:14px !important}
+html body .svc .svc-off.svo-t.svo-t .svc-col.v3x-bb ul.sv-offs{gap:14px !important;padding-top:14px !important;padding-bottom:14px !important}
+html body .svc .svc-off.svo-t.svo-t{row-gap:32px !important;padding-bottom:40px !important}
+}
+/* V4 : les mots-clés restent juste sous la phrase (comme les autres versions) ; le vide est en bas, sous les blocs qui glissent dessus */
+@media(min-width:901px){html body .svc.svo-t4 .v3k-card{align-content:start !important;grid-template-rows:auto auto !important;row-gap:0 !important}
+html body .svc.svo-t4 .v3k-card .v3k-hd,html body .svc.svo-t4 .v3k-card .v3k-hd h3{align-self:start !important;height:auto !important}
+html body .svc.svo-t4 .v3k-card .v3k-tags{align-self:start !important;margin-top:28px !important}}
 </style>
 <style id="h20-v3-final">
 /* 20 ans : même ombre que le panneau des convictions (le filet 1 px est conservé) */
