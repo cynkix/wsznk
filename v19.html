@@ -3878,15 +3878,11 @@ document.querySelectorAll('.h20-sw button').forEach(function(b){b.addEventListen
 upd()})();</script>
 <script id="svc-cta">(function(){var c=document.querySelector('.svc-off');if(!c||c.querySelector('.svc-cta'))return;var d=document.createElement('div');d.className='svc-cta';d.innerHTML='<a class="zx-btn" href="#contact">Parlons-en</a>';c.appendChild(d)})();</script>
  <script id="svo-js">(function(){
-function init(){var o=document.querySelector('.svc-off');if(!o||o.querySelector('.svo-sw'))return;
-var s=document.createElement('div');s.className='svo-sw';
-s.innerHTML='<div role="group" aria-label="Affichage des offres"><button type="button" data-n="0" aria-pressed="false">V1</button><button type="button" data-n="1" aria-pressed="true">V2</button></div>';
-var cta=o.querySelector('.svc-cta');if(cta)cta.appendChild(s);else o.appendChild(s);o.classList.add('svo-dark','svo-v4','svo-v5','svo-n');
-s.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;o.classList.toggle('svo-n',b.dataset.n==='1');
-s.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed',String(x===b))})});}
+/* Offres : une seule version (l'ancienne V2 est devenue la V1) */
+function init(){var o=document.querySelector('.svc-off');if(!o)return;o.classList.add('svo-dark','svo-v4','svo-v5','svo-n')}
 if(document.readyState!=='loading')init();else document.addEventListener('DOMContentLoaded',init);
 setTimeout(init,800);setTimeout(init,2500);
-new MutationObserver(function(){if(!document.querySelector('.svc-off .svo-sw'))init()}).observe(document.body,{childList:true,subtree:true});
+new MutationObserver(function(){var o=document.querySelector('.svc-off');if(o&&!o.classList.contains('svo-n'))init()}).observe(document.body,{childList:true,subtree:true});
 })();</script>
 <script>(function(){
 var KEY='zk-cookies',bar,ov,last=null;
@@ -4392,6 +4388,7 @@ window.addEventListener('scroll',req,{passive:true});window.addEventListener('re
 var sw=document.querySelector('.h20-sw');if(sw)sw.addEventListener('click',function(){setTimeout(upd,120)});
 upd()})();</script>
 <style id="offers-v2">
+.svc-off .svo-sw{display:none !important}
 /* Offres V2 = V1 (ancienne V5) dupliquée + modifications : cartes plus aérées, bloc blanc centré et mieux délimité */
 @media(min-width:901px){
 html body .svc .svc-off.svo-n .svc-col.v3x-of .sv-offs{justify-content:flex-start !important;gap:14px !important;align-content:stretch !important}
