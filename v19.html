@@ -4551,6 +4551,9 @@ html body #culture .cv-grid li .cv-ic{padding:8px !important;box-sizing:border-b
 html body #culture.cult:is([data-cv="b"],[data-cv="c"]) .cv-grid li .cv-ic{width:var(--ic-l) !important;height:var(--ic-l) !important;padding:0 !important}
 /* test : le carrousel C utilise l'icône XL (44) pour comparer avec L (28) de la mosaïque B */
 html body #culture.cult[data-cv="c"] .cv-grid li .cv-ic{width:var(--ic-xl) !important;height:var(--ic-xl) !important}
+/* carrousel C : cartes carrées, icône XL au-dessus */
+html body #culture.cult[data-cv="c"] .cv-grid li{aspect-ratio:1/1;padding:clamp(22px,2.2vw,30px) !important;display:flex !important;flex-direction:column;justify-content:flex-start}
+html body #culture.cult[data-cv="c"] .cv-grid li .cv-ic{flex:none;margin-bottom:clamp(18px,2vw,26px) !important}
 </style>
 <style id="svc-rythme">
 /* Rythme unique pour « Nous maîtrisons… » et le bloc offres : même marge extérieure, même écart entre colonnes, même espace avant le bouton */
