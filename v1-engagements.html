@@ -1624,6 +1624,18 @@ html[data-theme="dark"] #hxb .hxc-t p{color:rgba(255,255,255,.75)!important}
 <style id="hxf-zop">#hxb .hxc-z figure{display:block!important}#hxb .hxc-z figure.on{opacity:.4!important}#hxb .hxc-z img{filter:none!important}#hxb .hxc-z .yc{display:none!important}</style>
 <style id="hxh-drive">#hxb img[src*="drive/dev"]{object-position:62% 40%}#hxb img[src*="drive/kube"]{object-position:50% 35%}#hxb img[src*="drive/greenit"]{object-position:50% 30%}#hxb img[src*="drive/lego"]{object-position:50% 40%}#hxb img[src*="drive/archi"]{object-position:60% 40%}</style>
 <style id="hxg-nosw">.hxsw{display:none!important}</style>
+<style id="hxi-eco">#hxb .hxc .hxc-eco{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity .35s;pointer-events:none;z-index:2}
+#hxb .hxc .hxc-eco img{width:100%;height:100%;object-fit:contain;display:block}
+#hxb .hxc.eco .hxc-eco{opacity:1}
+#hxb .hxc .hxc-c,#hxb .hxc .hxc-z{transition:opacity .35s}
+#hxb .hxc.eco .hxc-c,#hxb .hxc.eco .hxc-z{opacity:0!important}</style>
+<script id="hxi-eco-js">(function(){
+var w=document.querySelector('#hxb .hxc');if(!w)return;
+var e=document.createElement('div');e.className='hxc-eco';e.setAttribute('aria-hidden','true');e.innerHTML='<img src="img/eco-logo.png" alt="" loading="lazy">';w.appendChild(e);
+var src=document.querySelectorAll('#hxb .hxb-zi figure');
+function sync(){w.classList.toggle('eco',!!(src[16]&&src[16].classList.contains('on')))}
+var mo=new MutationObserver(sync);[].forEach.call(src,function(f){mo.observe(f,{attributes:true,attributeFilter:['class']})});sync();
+})();</script>
 <script id="hxd-js">(function(){
 var w=document.querySelector('#hxb .hxc');if(!w)return;
 var items=document.querySelectorAll('#hx .hx-i');var DS=["Carl Azoury fonde Zenika avec une conviction : l'expertise technique d'abord.", "Zenika se forge une expertise de référence sur l'écosystème Java et Spring.", "Les Meetups Zenika font naître une culture du partage ouvert à toute la communauté.", "Pionniers de l'agilité, nous ouvrons aussi l'agence de Lyon.", "L'agilité change d'échelle : de l'équipe à l'organisation entière.", "Zenika s'implante partout en France, au plus près des clients.", "Cloud et conteneurs Docker transforment les SI : nous accompagnons le virage.", "NightClass et Devoxx France : la communauté tech se rassemble.", "10 ans d'existence et un premier pas à l'international, à Singapour.", "Un pôle Design et Data rejoint l'expertise technique.", "De nouvelles agences ouvrent à Bordeaux et Toulouse.", "Zenika se classe n°1 au palmarès Great Place to Work.", "Un modèle de travail hybride et solidaire s'installe durablement.", "L'aventure continue avec Casablanca et Montréal.", "Nouvelles expertises : cybersécurité et FinOps.", "L'ère des LLM et des agents : nous apprenons à les mettre en production.", "Projet DecenZ et écoconception : une tech plus responsable.", "Plus de 500 experts et une communauté toujours plus vivante.", "20 ans : nouveau cap GoToMarket et IA agentique."];
