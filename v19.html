@@ -4440,11 +4440,22 @@ html[data-theme="dark"] body .h2v-c .c-chips li.c-trail::after{background-image:
 html body .svc .svc-off.svo-dark.svo-dark.svo-v4.svo-v5:not(.svo-n) .v3x-bb .sv-offs{box-shadow:0 18px 40px -14px rgba(11,12,16,.45),0 3px 8px rgba(11,12,16,.10) !important}
 </style>
 <script id="h20-v3-final-js">(function(){
-/* la flèche rouge après IA va jusqu'au bouton « Rejoignez-nous » quand ils sont sur la même ligne */
-var c=document.getElementById('ct20c');if(!c)return;var ol=c.querySelector('.c-chips'),b=c.querySelector('.c-cta');if(!ol||!b)return;
-function fit(){ol.style.width='';if(innerWidth<=900||c.offsetParent===null)return;var o=ol.getBoundingClientRect(),r=b.getBoundingClientRect();
-if(Math.abs((o.top+o.height/2)-(r.top+r.height/2))>24||r.left<=o.left)return;ol.style.width=Math.round(r.left-o.left-7)+'px'}
-fit();addEventListener('resize',fit);addEventListener('load',fit);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);setTimeout(fit,600);setTimeout(fit,2000);
+/* 20 ans : « IA » centré dans la carte ; la flèche rouge va de IA jusqu'à juste avant le bouton « Rejoignez-nous » (lien externe) */
+var c=document.getElementById('ct20c');if(!c)return;var ol=c.querySelector('.c-chips'),b=c.querySelector('.c-cta'),tr=ol&&ol.querySelector('.c-trail');if(!ol||!b||!tr)return;
+function ab(e){var x=0,y=0;while(e){x+=e.offsetLeft;y+=e.offsetTop;e=e.offsetParent}return{x:x,y:y}}/* positions hors transformations (les blocs arrivent en glissant) */
+function fit(){c.style.removeProperty('--g');['width','gridArea','pointerEvents'].forEach(function(k){ol.style[k]=''});tr.style.flex='';tr.style.width='';tr.style.minWidth='';
+if(innerWidth<=900||c.offsetParent===null)return;
+var li=[].slice.call(ol.querySelectorAll('li:not(.c-trail)')),ia=ol.querySelector('.c-on');if(!ia)return;
+var cs=getComputedStyle(c),ca=ab(c),cx=ca.x+parseFloat(cs.paddingLeft)+(c.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight))/2;
+/* la ligne occupe toute la largeur de la carte : sa taille ne dépend plus de la position du bouton */
+ol.style.gridArea='3/1/4/3';ol.style.width='100%';ol.style.pointerEvents='none';
+var oa=ab(ol),sum=0,n=0;li.forEach(function(x){if(x!==ia){sum+=x.offsetWidth;n++}});
+var g=(cx-ia.offsetWidth/2-oa.x-sum)/n;
+if(g>=34&&g<=130)c.style.setProperty('--g',Math.round(g)+'px');
+var ba=ab(b),ta=ab(tr);oa=ab(ol);
+if(Math.abs((oa.y+ol.offsetHeight/2)-(ba.y+b.offsetHeight/2))>24||ba.x<=ta.x)return;
+tr.style.flex='none';tr.style.minWidth='0';tr.style.width=Math.max(40,Math.round(ba.x-ta.x-7))+'px'}
+fit();addEventListener('resize',fit);addEventListener('load',fit);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);setTimeout(fit,600);setTimeout(fit,2000);setTimeout(fit,4000);
 new MutationObserver(function(){setTimeout(fit,60)}).observe(document.getElementById('histoire')||c,{attributes:true,attributeFilter:['data-h20']});
 })()</script>
 <style id="cv-ver">
