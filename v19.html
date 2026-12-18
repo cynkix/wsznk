@@ -4647,4 +4647,17 @@ function full(){force=true;upd();var E=els();if(E)snapPos(E)}
 function req(){if(!tick){tick=true;requestAnimationFrame(upd)}}
 addEventListener('scroll',req,{passive:true});addEventListener('resize',function(){setTimeout(full,50)});document.addEventListener('svo-change',function(){setTimeout(full,60)});setTimeout(full,900);setTimeout(full,2500);
 })();</script>
+<style id="soft-snap-css">html.v4-snap{scroll-snap-type:none !important}</style>
+<script id="soft-snap-js">(function(){
+/* aimantation douce : remplace le scroll-snap natif (trop brutal) par un recalage animé, plus lent et progressif */
+var raf=0,tm=0,busy=false,rm=matchMedia('(prefers-reduced-motion:reduce)');
+function target(){var m=document.getElementById('v4-snap-mk');if(!m||!document.documentElement.classList.contains('v4-snap'))return null;var y=parseFloat(m.style.top);return y>=0?y:null}
+function ease(t){return t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2}
+function stop(){if(raf){cancelAnimationFrame(raf);raf=0}busy=false}
+function go(y){var from=scrollY,d=y-from,dist=Math.abs(d),dur=Math.min(1100,Math.max(600,420+dist*1.6)),t0=performance.now();busy=true;
+ (function step(now){var k=Math.min(1,(now-t0)/dur);window.scrollTo(0,from+d*ease(k));if(k<1)raf=requestAnimationFrame(step);else{raf=0;setTimeout(function(){busy=false},60)}})(t0)}
+function check(){tm=0;if(busy||rm.matches||innerWidth<=900)return;var y=target();if(y===null)return;var d=Math.abs(scrollY-y);if(d>2&&d<innerHeight*.22)go(y)}
+addEventListener('scroll',function(){if(busy)return;clearTimeout(tm);tm=setTimeout(check,220)},{passive:true});
+['wheel','touchstart','keydown','pointerdown'].forEach(function(e){addEventListener(e,function(){if(busy)stop()},{passive:true})});
+})();</script>
 </body></html>
