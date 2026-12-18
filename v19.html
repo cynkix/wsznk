@@ -4680,4 +4680,9 @@ html body .svc .svc-off.svo-dark.svo-v4 .v3x-of .sv-off span:not(.sv-go),html[da
 html body #culture.cult .cv-grid{grid-auto-rows:1fr !important;align-items:stretch !important}
 html body #culture.cult .cv-grid li{translate:none !important;height:100% !important;box-sizing:border-box}
 </style>
+<style id="cv-nohover">
+html body #culture.cult .cv-grid li{cursor:default !important;transition:none !important}
+html body #culture.cult[data-cv="d"] .cv-grid li:hover,html body #culture.cult:is([data-cv="b"],[data-cv="c"]) .cv-grid li:hover{transform:none !important;box-shadow:0 10px 28px -16px rgba(20,24,40,.28) !important}
+html[data-theme="dark"] body #culture.cult[data-cv="d"] .cv-grid li:hover{box-shadow:0 12px 30px -16px rgba(0,0,0,.6) !important}
+</style>
 </body></html>
