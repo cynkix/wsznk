@@ -1433,8 +1433,8 @@ body:not([data-hxv="b"]) #hxb{display:none}
 #hxb .hxb-st{position:sticky;top:0;height:100vh;overflow:hidden;display:grid;grid-template-columns:1fr minmax(260px,34vw) 1fr;align-items:center;gap:0 clamp(12px,2vw,32px);padding:0 clamp(16px,4vw,72px);box-sizing:border-box}
 #hxb .hxb-hd{position:absolute;left:0;right:0;top:clamp(18px,4vh,44px);text-align:center;pointer-events:none}
 #hxb .hxb-hd .hx-ey{display:block;margin-bottom:6px}
-#hxb .hxb-hd h2{font-size:clamp(24px,3.2vw,40px);line-height:1.1;letter-spacing:-.02em;margin:0}
-#hxb .hxb-hd h2 span{color:#EE2238}
+#hxb .hxb-hd h1{font-size:clamp(24px,3.2vw,40px);line-height:1.1;letter-spacing:-.02em;margin:0}
+#hxb .hxb-hd h1 span{color:#EE2238}
 #hxb .hxb-col{position:relative;height:100%;list-style:none;margin:0;padding:0}
 #hxb .hxb-col li{position:absolute;left:0;right:0;top:50%;margin-top:-30px;height:60px;display:flex;align-items:center;will-change:transform,opacity;white-space:nowrap}
 #hxb .hxb-l li{justify-content:flex-end;text-align:right;gap:14px;cursor:pointer}
@@ -1468,7 +1468,7 @@ html[data-theme="dark"] #hxb li.on .hxb-y,html[data-theme="dark"] #hxb li.on .hx
 @media(prefers-reduced-motion:reduce){#hxb .hxb-zi figure{transition:none}}
 </style>
 <section class="hx hxb" id="hxb" aria-labelledby="hxb-h"><div class="hxb-wrap"><div class="hxb-st">
-<header class="hxb-hd"><span class="hx-ey">2006 → 2026</span><h2 id="hxb-h">20 ans de <span>transformation des SI</span></h2></header>
+<header class="hxb-hd"><span class="hx-ey">2006 → 2026</span><h1 id="hxb-h">20 ans de <span>transformation des SI</span></h1></header>
 <ol class="hxb-col hxb-l" aria-label="Les étapes de 2006 à 2026"></ol>
 <div class="hxb-z" aria-hidden="true"><i></i><div class="hxb-zi"></div></div>
 <ol class="hxb-col hxb-r" aria-hidden="true"></ol>
@@ -2046,7 +2046,7 @@ dlg.addEventListener('close',function(){fr.innerHTML='';});
 <!-- composant « Nos 20 ans » (version V1 d'origine, avec carrousel) -->
 <style>
 /* Titres : H2 de section = taille du H1 d'intro */
-body h2,body .cband h2,body .dz .dz-h,body .dz2 .dz-h,body .clients .cl-head h2,body .cult .cv-head h2{font-size:clamp(30px,3.75vw,48px) !important;line-height:1.12 !important;font-weight:700 !important;letter-spacing:-.02em !important}
+body h2,body h1#hxb-h,body .cband h2,body .dz .dz-h,body .dz2 .dz-h,body .clients .cl-head h2,body .cult .cv-head h2{font-size:clamp(30px,3.75vw,48px) !important;line-height:1.12 !important;font-weight:700 !important;letter-spacing:-.02em !important}
 body .dz .dz-h,body .dz2 .dz-h{font-size:clamp(30px,3.75vw,48px) !important;line-height:1.12 !important;letter-spacing:-.02em !important}
 .dem-card.dz{text-align:center;padding:clamp(36px,5vw,72px) clamp(20px,4vw,56px)}
 .dz .dz-h{margin:0 auto;max-width:22em;font-family:var(--display);font-weight:700;font-size:clamp(26px,3.3vw,46px);line-height:1.14;letter-spacing:-.02em;color:var(--ink)}
