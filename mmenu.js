@@ -29,7 +29,7 @@
     '.mm-sub a{display:flex !important;align-items:center;gap:8px;margin:0 !important;padding:14px 0;font-weight:600;font-size:16px;color:#55586a;text-decoration:none}' +
     '.mm-sub::before{content:"Sites externes";font:700 12px/1 inherit;letter-spacing:.08em;text-transform:uppercase;color:#8a8da0;margin:2px 0 10px}' +
     '.mm-sub a{border:1.5px solid rgba(11,15,25,.18);border-radius:999px;padding:13px 18px !important;margin:0 0 10px !important;justify-content:space-between;color:#0B0C10 !important}' +
-    '.mm-sub a::after{content:"Site externe";font-size:12px;font-weight:600;color:#8a8da0;order:3}' +
+    '.mm-sub a::after{content:attr(data-host);font-size:12px;font-weight:600;color:#8a8da0;order:3}' +
     '.mm-sub a svg{order:2;margin-left:auto}' +
     '.mm-sub a svg{width:14px;height:14px;stroke:currentColor;stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round}' +
     '.mm-sub .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}' +
@@ -50,6 +50,8 @@
     'html[data-theme="dark"] .mm-x,html[data-theme="dark"] .mm-foot button,html[data-theme="dark"] .mm-foot select{border-color:rgba(255,255,255,.22)}' +
     'html[data-theme="dark"] .mm-foot select{background:#1B1E26}' +
     'html[data-theme="dark"] .mm-nav a{border-bottom-color:rgba(255,255,255,.12)}' +
+    'html[data-theme="dark"] .mm-sub a{color:#F2F3F7 !important;border-color:rgba(255,255,255,.26)}' +
+    'html[data-theme="dark"] .mm-sub::before,html[data-theme="dark"] .mm-sub a::after{color:#A7ADBA}' +
     'html[data-theme="dark"] .mm-nav a[aria-current="page"]{color:#ff5a70}' +
     'html[data-theme="dark"] .mm-sub a{color:#b6bccb}' +
     '@media (prefers-reduced-motion:reduce){.mm{transition:none}}';
@@ -107,7 +109,7 @@
     if (ext.length) {
       var sub = document.createElement('div');
       sub.className = 'mm-sub';
-      [].forEach.call(ext, function (a) { sub.appendChild(a.cloneNode(true)); });
+      [].forEach.call(ext, function (a) { var c = a.cloneNode(true); try { c.setAttribute('data-host', new URL(a.href).hostname.replace(/^www\./, '')); } catch (e) {} sub.appendChild(c); });
       p.appendChild(sub);
     }
 
