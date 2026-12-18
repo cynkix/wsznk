@@ -4687,4 +4687,16 @@ html[data-theme="dark"] body .cult h2 .r,html[data-theme="dark"] body #histoire 
 html body .svc .v3k-hd h3 em{background:linear-gradient(90deg,#FF4D63,#E0338A) !important;-webkit-background-clip:text !important;background-clip:text !important;-webkit-text-fill-color:transparent !important;color:transparent !important}
 </style>
 <style id="zk-vpick-css">.hact .vpick{order:99;margin-left:6px}.hact .vpick .vcur{height:26px;padding:0 8px 0 10px;font-size:11px}@media(max-width:900px){.hact .vpick{display:none}}</style><script id="zk-vpick-js">(function(){var sel=document.getElementById('vpick');if(!sel)return;var files={"v1-1": "v1-1.html", "v19": "v19.html", "v7": "v7.html", "v18": "v18.html", "v17": "v17.html", "v12": "v12.html", "v14": "v14.html", "v15": "v15.html", "v16": "v16.html", "vo2": "v1-offres-v2.html", "vopy": "v1-offres-pyramide.html", "v9": "v9.html", "v8": "v8.html", "v11": "v11.html", "v2": "v2.html", "v4": "v4.html", "v3": "v3.html", "v6": "v6.html", "voffres": "v1-solutions-archive.html", "vpy1": "v12-pyramide.html", "vpy5": "v14-offres-archive.html", "vval1": "v1-engagements-archive-2026-12-17.html", "vjan1": "archive-v3-janvier-2026-12-18/index.html", "vpy2": "v12-pyramide2.html", "home": "index.html#home"};var cur=document.querySelector('.vpick .vcur');function sync(){if(cur)cur.textContent='V1.1'}sync();addEventListener('pageshow',function(){sel.value='v1-1';sync()});sel.addEventListener('change',function(){var id=sel.value;try{if(window.parent!==window&&typeof window.parent.zkShow==='function'){window.parent.zkShow(id);return}}catch(e){}location.href=files[id]||'index.html#home'})})();</script>
+<style id="zk-offer-hover">
+/* V1.1 : les offres et building blocks sont cliquables -> retour visuel au survol / focus */
+.svc-off a.sv-lk{cursor:pointer;position:relative;transition:transform .25s cubic-bezier(.22,1,.36,1),box-shadow .25s,background-color .25s}
+.svc-off .sv-off{transition:transform .25s cubic-bezier(.22,1,.36,1),box-shadow .25s,filter .25s}
+.svc-off .sv-off:hover,.svc-off .sv-off:focus-within{transform:translateY(-3px)}
+.svc-off .svb-cols .v3x-of .sv-off:hover,.svc-off .svb-cols .v3x-of .sv-off:focus-within{box-shadow:0 16px 30px -14px rgba(226,0,26,.55) !important;filter:brightness(1.12)}
+.svc-off .svb-cols .v3x-bb .sv-off:hover b,.svc-off .svb-cols .v3x-bb .sv-off:focus-within b{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px;text-decoration-color:#E2001A}
+.svc-off .svb-cols .v3x-of .sv-off:hover b,.svc-off .svb-cols .v3x-of .sv-off:focus-within b{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px;text-decoration-color:#fff}
+.svc-off a.sv-lk:focus-visible{outline:3px solid #E2001A;outline-offset:3px;border-radius:14px}
+html[data-theme="dark"] .svc-off a.sv-lk:focus-visible{outline-color:#fff}
+@media (prefers-reduced-motion:reduce){.svc-off .sv-off,.svc-off a.sv-lk{transition:none}.svc-off .sv-off:hover,.svc-off .sv-off:focus-within{transform:none}}
+</style>
 </body></html>
