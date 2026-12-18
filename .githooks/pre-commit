@@ -1,0 +1,8 @@
+#!/bin/sh
+# V1 Janvier figée : refuse toute modification de ces fichiers (voir FIGE.md). Pour dégeler : ZK_DEGEL=1 git commit ...
+FIGES="v19.html v1-engagements.html v1-20-ans.html confidentialite.html mentions-legales.html img/film-poster.jpg img/logo-zenika.png img/logo-ecovadis.png"
+[ -n "$ZK_DEGEL" ] && exit 0
+bad=""
+for f in $FIGES; do git diff --cached --name-only --diff-filter=MDR | grep -qx "$f" && bad="$bad $f"; done
+git diff --cached --name-only --diff-filter=MDR | grep -q '^fonts/' && bad="$bad fonts/"
+if [ -n "$bad" ]; then echo "COMMIT REFUSÉ : la V1 Janvier est figée. Fichiers touchés :$bad"; echo "Travaillez dans la version suivante. (Dégeler volontairement : ZK_DEGEL=1)"; exit 1; fi
