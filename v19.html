@@ -4674,6 +4674,10 @@ addEventListener('scroll',function(){if(busy)return;clearTimeout(tm);tm=setTimeo
 <style id="dk-fix-cards">
 html[data-theme="dark"] body #culture.cult[data-cv="d"] .cv-grid li{background:#000 !important;border-color:rgba(255,255,255,.14) !important}
 html[data-theme="dark"] body #culture.cult[data-cv="d"] .cv-grid li p{color:#fff !important}
-html body .svc .svc-off.svo-dark.svo-v4 :is(.v3x-bb,.v3x-of) .sv-off span:not(.sv-go),html[data-theme="dark"] body .svc .svc-off.svo-dark.svo-v4 :is(.v3x-bb,.v3x-of) .sv-off span:not(.sv-go){color:#fff !important;opacity:1 !important}
+html body .svc .svc-off.svo-dark.svo-v4 .v3x-of .sv-off span:not(.sv-go),html[data-theme="dark"] body .svc .svc-off.svo-dark.svo-v4 .v3x-bb .sv-off span:not(.sv-go){color:#fff !important;opacity:1 !important}
+</style>
+<style id="cv-align">
+html body #culture.cult .cv-grid{grid-auto-rows:1fr !important;align-items:stretch !important}
+html body #culture.cult .cv-grid li{translate:none !important;height:100% !important;box-sizing:border-box}
 </style>
 </body></html>
