@@ -4660,4 +4660,15 @@ function check(){tm=0;if(busy||rm.matches||innerWidth<=900)return;var y=target()
 addEventListener('scroll',function(){if(busy)return;clearTimeout(tm);tm=setTimeout(check,220)},{passive:true});
 ['wheel','touchstart','keydown','pointerdown'].forEach(function(e){addEventListener(e,function(){if(busy)stop()},{passive:true})});
 })();</script>
+<style id="h20-mob-center">
+/* 20 ans sur mobile : même design, tout est centré dans la section (titres, frise Agilité → IA, textes, boutons) */
+@media(max-width:900px){
+ html body .h2v-c{--lx:50%;text-align:center}
+ html body .h2v-c .c-h,html body .h2v-c .c-s,html body .h2v-c .c-p,html body .h2v-c .c-top,html body .h2v-c .c-rcol,html body .h2v-c .c-bt{text-align:center}
+ html body .h2v-c .c-chips{align-items:center}
+ html body .h2v-c .c-rcol,html body .h2v-c .c-bt{display:flex;flex-direction:column;align-items:center}
+ html body .h2v-c .c-top{justify-items:center}
+ html body .h2v-c .c-cta,html body .h2v-c .d-btn,html body .h2v-c .h2v-btn{justify-self:center;align-self:center}
+}
+</style>
 </body></html>
