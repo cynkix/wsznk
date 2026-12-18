@@ -4527,33 +4527,9 @@ html[data-theme="dark"] #culture .cvs-nav button{border-color:rgba(255,255,255,.
 html[data-theme="dark"] #culture .cvs-nav .cvs-count{color:rgba(255,255,255,.7)}
 @media(prefers-reduced-motion:reduce){html body #culture.cult[data-cv="c"] .cv-grid{scroll-behavior:auto}}
 </style>
-<script id="cv-ver-js">(function(){
-function init(){var s=document.getElementById('culture');if(!s||s.querySelector('.cvs-sw'))return;
-var g=s.querySelector('.cv-grid');if(!g)return;
-s.setAttribute('data-cv','d');
-var sw=document.createElement('div');sw.className='cvs-sw';
-sw.innerHTML='<div role="group" aria-label="Affichage des convictions"><button type="button" data-v="a" aria-pressed="false">A · Liste</button><button type="button" data-v="b" aria-pressed="false">B · Mosaïque</button><button type="button" data-v="c" aria-pressed="false">C · Carrousel</button><button type="button" data-v="d" aria-pressed="true">D · Mosaïque sans fond</button></div>';
-var head=s.querySelector('.cv-head');head.parentNode.insertBefore(sw,head.nextSibling);
-var nav=document.createElement('div');nav.className='cvs-nav';
-var ar='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
-nav.innerHTML='<button type="button" class="cvs-prev" aria-label="Précédent">'+ar+'</button><span class="cvs-count" aria-live="polite"></span><button type="button" class="cvs-next" aria-label="Suivant">'+ar+'</button>';
-g.parentNode.insertBefore(nav,g.nextSibling);
-var prev=nav.querySelector('.cvs-prev'),next=nav.querySelector('.cvs-next'),cnt=nav.querySelector('.cvs-count');
-function step(){var l=g.children[0],l2=g.children[1];return (l2?l2.offsetLeft-l.offsetLeft:l.offsetWidth)||1}
-function upd(){var max=g.scrollWidth-g.clientWidth;prev.disabled=g.scrollLeft<=2;next.disabled=g.scrollLeft>=max-2;
-var i=Math.min(g.children.length,Math.round(g.scrollLeft/step())+1);cnt.textContent=i+' / '+g.children.length}
-g.addEventListener('scroll',function(){requestAnimationFrame(upd)},{passive:true});
-window.addEventListener('resize',upd);
-prev.addEventListener('click',function(){g.scrollBy({left:-step(),behavior:'smooth'})});
-next.addEventListener('click',function(){g.scrollBy({left:step(),behavior:'smooth'})});
-g.addEventListener('keydown',function(e){if(e.key==='ArrowRight'){e.preventDefault();next.click()}else if(e.key==='ArrowLeft'){e.preventDefault();prev.click()}});
-sw.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;
-s.setAttribute('data-cv',b.dataset.v);
-sw.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed',String(x===b))});
-g.scrollLeft=0;g.setAttribute('tabindex',b.dataset.v==='c'?'0':'-1');setTimeout(upd,60)});
-upd()}
+<script id="cv-ver-js">(function(){function init(){var s=document.getElementById('culture');if(s)s.setAttribute('data-cv','d')}
 if(document.readyState!=='loading')init();else document.addEventListener('DOMContentLoaded',init);
-setTimeout(init,800);setTimeout(init,2500);
+setTimeout(init,800);
 })();</script>
 <style id="cv-ver2">
 /* B : fond dégradé de marque, toutes les cartes sur fond blanc ; icônes et textes aux tailles de la charte (H4 17 / Body M 16) */
