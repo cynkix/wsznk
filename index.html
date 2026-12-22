@@ -179,6 +179,15 @@ window.zkShow=show;
 .hubsw button[aria-current="page"]{background:linear-gradient(90deg,#EE2238,#BF1D67);color:#fff}
 .hubsw button:focus-visible{outline:2px solid #E2001A;outline-offset:2px}
 @media(max-width:700px){.hubsw{left:10px;bottom:10px}.hubsw span{display:none}}
+
+.hubsw{left:auto !important;right:14px !important;bottom:14px !important;padding:2px !important;gap:0 !important;font-size:11px !important;background:rgba(255,255,255,.55) !important;box-shadow:0 0 0 1px rgba(11,12,16,.08) !important;backdrop-filter:blur(6px);opacity:.4;transition:opacity .2s}
+.hubsw:hover,.hubsw:focus-within{opacity:1}
+.hubsw span{padding:0 6px 0 8px !important;font-size:11px !important;letter-spacing:.03em}
+.hubsw button{padding:5px 9px !important;font-size:11px !important}
+.hubsw button[aria-current="page"]{background:rgba(11,12,16,.78) !important;color:#fff !important}
+html[data-theme="dark"] .hubsw{background:rgba(20,22,28,.55) !important;box-shadow:0 0 0 1px rgba(255,255,255,.14) !important}
+html[data-theme="dark"] .hubsw button[aria-current="page"]{background:rgba(255,255,255,.85) !important;color:#0B0C10 !important}
+@media(max-width:700px){.hubsw{right:8px !important;bottom:8px !important}}
 </style>
 <nav class="hubsw" id="zk-hubsw" aria-label="Comparer les deux versions de la page Valeurs"><span>Valeurs</span><button type="button" data-f="v1-engagements.html" aria-current="page">V1</button><button type="button" data-f="v2-valeurs.html">V2</button></nav>
 <script id="zk-hubsw-js">
