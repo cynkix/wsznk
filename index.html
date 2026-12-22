@@ -170,5 +170,23 @@ show(start||'home');
 window.addEventListener('hashchange',function(){var h=(location.hash||'').slice(1);if(h&&find(h)&&!body.classList.contains('in-proto'))show(h);});
 window.zkShow=show;
 </script>
+<style id="zk-hubsw-css">
+.hubsw{position:fixed;left:18px;bottom:18px;z-index:70;display:none;align-items:center;gap:4px;padding:5px;border-radius:999px;background:rgba(255,255,255,.94);box-shadow:0 8px 28px -8px rgba(11,12,16,.35),0 0 0 1px rgba(11,12,16,.08);font:600 13px/1 system-ui,sans-serif}
+.hubsw.on{display:flex}
+.hubsw span{padding:0 10px 0 12px;color:#5B6475;letter-spacing:.04em}
+.hubsw button{all:unset;cursor:pointer;padding:9px 16px;border-radius:999px;color:#0B0C10;font:inherit}
+.hubsw button:hover{background:rgba(11,12,16,.07)}
+.hubsw button[aria-current="page"]{background:linear-gradient(90deg,#EE2238,#BF1D67);color:#fff}
+.hubsw button:focus-visible{outline:2px solid #E2001A;outline-offset:2px}
+@media(max-width:700px){.hubsw{left:10px;bottom:10px}.hubsw span{display:none}}
+</style>
+<nav class="hubsw" id="zk-hubsw" aria-label="Comparer les deux versions de la page Valeurs"><span>Valeurs</span><button type="button" data-f="v1-engagements.html" aria-current="page">V1</button><button type="button" data-f="v2-valeurs.html">V2</button></nav>
+<script id="zk-hubsw-js">
+(function(){var fr=document.getElementById('frame'),bar=document.getElementById('zk-hubsw');if(!fr||!bar)return;
+fr.addEventListener('load',function(){var p='';try{p=fr.contentWindow.location.pathname}catch(e){}
+ bar.classList.toggle('on',/\/v1-engagements\.html$/.test(p))});
+bar.addEventListener('click',function(e){var b=e.target.closest('button[data-f]');if(b)fr.contentWindow.location.href=b.getAttribute('data-f')});
+})();
+</script>
 </body>
 </html>
