@@ -189,11 +189,11 @@ html[data-theme="dark"] .hubsw{background:rgba(20,22,28,.55) !important;box-shad
 html[data-theme="dark"] .hubsw button[aria-current="page"]{background:rgba(255,255,255,.85) !important;color:#0B0C10 !important}
 @media(max-width:700px){.hubsw{right:8px !important;bottom:8px !important}}
 </style>
-<nav class="hubsw" id="zk-hubsw" aria-label="Comparer les deux versions de la page Valeurs"><span>Valeurs</span><button type="button" data-f="v1-engagements.html" aria-current="page">V1</button><button type="button" data-f="v2-valeurs.html">V2</button></nav>
+<nav class="hubsw" id="zk-hubsw" aria-label="Comparer les deux versions de la page Valeurs"><span>Valeurs</span><button type="button" data-f="v1-engagements.html" aria-current="page">V1</button><button type="button" data-f="v1-engagements-v2.html">V2</button></nav>
 <script id="zk-hubsw-js">
 (function(){var fr=document.getElementById('frame'),bar=document.getElementById('zk-hubsw');if(!fr||!bar)return;
 fr.addEventListener('load',function(){var p='';try{p=fr.contentWindow.location.pathname}catch(e){}
- bar.classList.toggle('on',/\/v1-engagements\.html$/.test(p))});
+ var on=/\/v1-engagements(-v2)?\.html$/.test(p);bar.classList.toggle('on',on);[].forEach.call(bar.querySelectorAll('button[data-f]'),function(b){var v2=/-v2\.html$/.test(p),isV2=/-v2\.html$/.test(b.getAttribute('data-f'));if(v2===isV2)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')})});
 bar.addEventListener('click',function(e){var b=e.target.closest('button[data-f]');if(b)fr.contentWindow.location.href=b.getAttribute('data-f')});
 })();
 </script>
