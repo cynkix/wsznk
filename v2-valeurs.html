@@ -2492,9 +2492,9 @@ html[data-theme="dark"] .valsw a:hover{background:rgba(255,255,255,.12)}
 .dv-s{font-size:14px;font-weight:600;fill:rgba(255,255,255,.88)}
 </style>
 <style id="zk-sub3">
-/* Valeurs V2 : sous-titre en 3 colonnes alignées à gauche, Body L (18 px, interligne 1,55) */
-.eg-sub.eg-sub3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px;max-width:1080px;width:100%;margin:36px auto 0;text-align:left;font-size:18px;line-height:1.55}
+/* Valeurs V2 : sous-titre en un bloc de texte aligné à gauche, Body L (18 px, interligne 1,55) */
+.eg-sub.eg-sub3{max-width:40em;width:100%;margin:36px auto 0;text-align:left;font-size:18px;line-height:1.55}
 .eg-sub3 p{margin:0}
-@media(max-width:900px){.eg-sub.eg-sub3{grid-template-columns:1fr;gap:16px;max-width:36em}}
+.eg-sub3 p+p{margin-top:14px}
 </style>
 </body></html>
